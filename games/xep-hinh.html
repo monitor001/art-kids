@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xếp Hình Vào Bóng - Bé Vui Học</title>
+  <style>
+    :root {
+      --bg1: #FFF7D6;
+      --bg2: #E8F7FF;
+      --ink: #3b2f2f;
+      --card: #ffffff;
+      --accent: #FF8A5B;
+      --accent2: #6EC6A8;
+      --shadow: rgba(60, 40, 20, 0.12);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Trebuchet MS", "Baloo 2", "Segoe UI", rounded, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, #fff1a8 0 8%, transparent 9%),
+        radial-gradient(circle at 85% 15%, #ffd6e7 0 10%, transparent 11%),
+        radial-gradient(circle at 20% 85%, #d6f5e6 0 9%, transparent 10%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: #5a4a42;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 0 #eadfd2, 0 8px 18px var(--shadow);
+      border: 2px solid #f3e6d8;
+      min-height: 46px;
+      touch-action: manipulation;
+    }
+    .back-link:active { transform: translateY(2px); box-shadow: 0 2px 0 #eadfd2, 0 4px 10px var(--shadow); }
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .sound-btn {
+      appearance: none;
+      background: #fff;
+      color: #5a4a42;
+      border: 2px solid #f3e6d8;
+      border-radius: 999px;
+      min-width: 46px;
+      min-height: 46px;
+      padding: 0 12px;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #eadfd2, 0 8px 18px var(--shadow);
+      touch-action: manipulation;
+    }
+    .sound-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #eadfd2; }
+    .sound-btn[aria-pressed="false"] { opacity: 0.72; background: #f8f4ef; }
+    .title-wrap {
+      flex: 1 1 240px;
+      text-align: center;
+      min-width: 0;
+      order: 3;
+    }
+    @media (min-width: 640px) {
+      .title-wrap { order: 0; }
+    }
+    h1 {
+      margin: 4px 0 2px;
+      font-size: clamp(24px, 5vw, 42px);
+      line-height: 1.1;
+      color: #e85d75;
+      text-shadow: 2px 3px 0 #fff, 0 6px 14px rgba(232,93,117,0.15);
+      letter-spacing: 0.4px;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: clamp(14px, 2.8vw, 18px);
+      color: #6b5b53;
+      font-weight: 700;
+    }
+    .score-pill {
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 16px;
+      color: #5a7a52;
+      border: 2px solid #dff0d8;
+      box-shadow: 0 4px 0 #e8efe4, 0 8px 18px var(--shadow);
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .score-pill .star { font-size: 19px; }
+
+    /* Set Selector Bar */
+    .set-bar {
+      background: rgba(255,255,255,0.88);
+      border: 3px solid #fff;
+      border-radius: 22px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(90, 70, 50, 0.08);
+    }
+    .set-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 4px 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #8a5a3a;
+      flex-wrap: wrap;
+    }
+    .set-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    .set-tabs::-webkit-scrollbar { height: 7px; }
+    .set-tabs::-webkit-scrollbar-thumb { background: #ebd3b8; border-radius: 99px; }
+    @media (min-width: 720px) {
+      .set-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+      }
+    }
+    .set-tab {
+      appearance: none;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffdf8;
+      color: #5a4a42;
+      border: 2.5px solid #efd9c2;
+      border-radius: 16px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+      white-space: nowrap;
+      scroll-snap-align: start;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      touch-action: manipulation;
+    }
+    .set-tab:active { transform: scale(0.96); }
+    .set-tab .emo { font-size: 19px; line-height: 1; }
+    .set-tab[aria-pressed="true"] {
+      background: linear-gradient(180deg, #fff1ea, #ffe2d4);
+      border-color: #ff8a5b;
+      color: #a63a17;
+      box-shadow: 0 4px 12px rgba(255, 138, 91, 0.24);
+    }
+    .set-tab.solved::after {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #58c28a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      margin-left: 2px;
+    }
+
+    .board {
+      background: rgba(255,255,255,0.82);
+      border: 3px solid #fff;
+      border-radius: 28px;
+      padding: 16px 14px 18px;
+      box-shadow: 0 10px 30px rgba(90, 70, 50, 0.10);
+      backdrop-filter: blur(2px);
+    }
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 2px 4px 10px;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: #fff6d9;
+      color: #8a5a2b;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 15px;
+      border: 2px dashed #f2d48a;
+    }
+    .set-badge {
+      font-size: 14px;
+      font-weight: 900;
+      color: #e85d75;
+      background: #fff0f4;
+      border: 2px solid #ffd1de;
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+    .targets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 4px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 700px) {
+      .targets { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .target {
+      background: linear-gradient(180deg, #fbfdff, #f0f6fb);
+      border: 3px dashed #cfdbe8;
+      border-radius: 22px;
+      min-height: 128px;
+      padding: 10px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #e9eff5;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+    .target .slot {
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      pointer-events: none;
+    }
+    .target .slot svg {
+      width: 82px;
+      height: 82px;
+      display: block;
+      filter: drop-shadow(0 2px 0 rgba(0,0,0,0.04));
+    }
+    .target .label {
+      font-size: 13px;
+      font-weight: 900;
+      color: #4f9460;
+      letter-spacing: 0.2px;
+      min-height: 18px;
+      line-height: 1.2;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .target.hint {
+      border-color: #ffcf7a;
+      background: linear-gradient(180deg, #fffaf0, #fff3d9);
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 8px 18px rgba(255, 183, 77, 0.25);
+    }
+    .target.drop-hover {
+      border-style: solid;
+      border-color: #ff8a5b;
+      background: linear-gradient(180deg, #fff6ee, #ffe7d6);
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(255, 138, 91, 0.22), 0 10px 22px rgba(255, 138, 91, 0.28);
+    }
+    .target.filled {
+      border-style: solid;
+      border-color: #bfe7c9;
+      background: linear-gradient(180deg, #f7fff9, #ecfbf0);
+      box-shadow: 0 4px 0 #dceddf;
+    }
+    .target.filled .label { opacity: 1; }
+    .target.wrong {
+      animation: shake 0.35s ease;
+      border-color: #ffb3b3;
+      background: #fff6f6;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+    .placed-pop {
+      animation: popIn 0.35s cubic-bezier(.2,1.2,.5,1) both;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.4) rotate(-10deg); opacity: 0.2; }
+      70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 6px 10px;
+      color: #b08a6a;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #f2d9c2 0 10px, transparent 10px 16px);
+      flex: 1;
+      border-radius: 99px;
+    }
+
+    .pieces {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 4px;
+      min-height: 136px;
+    }
+    @media (min-width: 700px) {
+      .pieces { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .piece {
+      background: linear-gradient(180deg, #ffffff, #fffaf2);
+      border: 3px solid #f0e2cf;
+      border-radius: 22px;
+      min-height: 124px;
+      padding: 10px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: grab;
+      box-shadow: 0 5px 0 #efe2d2, 0 10px 18px rgba(90,60,30,0.06);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease, opacity 0.15s ease;
+      position: relative;
+      touch-action: none;
+      font-family: inherit;
+    }
+    .piece:active { cursor: grabbing; transform: translateY(2px) scale(0.99); box-shadow: 0 2px 0 #efe2d2; }
+    .piece.dragging {
+      opacity: 0.3;
+      transform: scale(0.95);
+      box-shadow: none;
+    }
+    .piece .shape-wrap {
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .piece svg {
+      width: 82px;
+      height: 82px;
+      display: block;
+      filter: drop-shadow(0 4px 2px rgba(0,0,0,0.10));
+    }
+    .piece .label {
+      font-size: 13px;
+      font-weight: 900;
+      color: #6a5a52;
+      line-height: 1.2;
+      text-align: center;
+      pointer-events: none;
+    }
+    .piece.selected {
+      border-color: #ff9f7a;
+      background: linear-gradient(180deg, #fff7f2, #ffece2);
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 10px 0 #ffd8c8, 0 18px 24px rgba(255, 138, 91, 0.22);
+    }
+    .piece.selected::after {
+      content: "Đã chọn!";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff8a5b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(255,138,91,0.35);
+    }
+    .piece.placed {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .drag-ghost {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 96px;
+      height: 96px;
+      transform: translate(-50%, -50%) scale(1.12);
+      pointer-events: none;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 14px 18px rgba(60, 40, 20, 0.26));
+      will-change: left, top;
+    }
+    .drag-ghost svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 18px;
+      padding: 13px 20px;
+      font-size: 17px;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 52px;
+      min-width: 146px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      touch-action: manipulation;
+    }
+    .btn:active { transform: translateY(3px); }
+    .btn-next {
+      background: linear-gradient(180deg, #ff9e6d, #ff7a45);
+      color: #fff;
+      box-shadow: 0 6px 0 #d95b2b, 0 12px 20px rgba(255, 122, 69, 0.28);
+      text-shadow: 0 1px 0 rgba(0,0,0,0.12);
+    }
+    .btn-next:active { box-shadow: 0 2px 0 #d95b2b; }
+    .btn-replay {
+      background: linear-gradient(180deg, #7fd9a8, #58c28a);
+      color: #fff;
+      box-shadow: 0 6px 0 #3fa972, 0 12px 20px rgba(88, 194, 138, 0.28);
+      text-shadow: 0 1px 0 rgba(0,0,0,0.12);
+    }
+    .btn-replay:active { box-shadow: 0 2px 0 #3fa972; }
+    .btn-home {
+      background: linear-gradient(180deg, #ffd27a, #ffbe4f);
+      color: #6a4a1a;
+      box-shadow: 0 6px 0 #e6a83a, 0 12px 20px rgba(255, 190, 79, 0.28);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-home:active { box-shadow: 0 2px 0 #e6a83a; }
+
+    .help {
+      text-align: center;
+      margin: 12px 6px 0;
+      font-size: 15px;
+      color: #7a6a62;
+      font-weight: 700;
+      min-height: 24px;
+    }
+    .help strong { color: #e86a5a; }
+
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(70, 50, 40, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .win-overlay.show { display: flex; }
+    .win-card {
+      background: linear-gradient(180deg, #fffef9, #fff6dc);
+      border: 4px solid #ffe08a;
+      border-radius: 32px;
+      padding: 26px 22px 22px;
+      max-width: 470px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+      animation: popIn 0.45s cubic-bezier(.2,1.2,.5,1) both;
+      position: relative;
+      overflow: hidden;
+    }
+    .win-stars {
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: 6px;
+    }
+    .win-card h2 {
+      margin: 6px 0 8px;
+      font-size: clamp(28px, 6vw, 40px);
+      color: #e85d75;
+      line-height: 1.1;
+    }
+    .win-card p {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: #6b5b53;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .win-badge {
+      display: inline-block;
+      background: #eaf9ef;
+      color: #4a9a6a;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 2px solid #cdeed7;
+      font-size: 15px;
+    }
+    .win-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .win-actions .btn { min-width: 132px; font-size: 16px; }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 18px;
+      border-radius: 3px;
+      z-index: 60;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+    }
+
+    @media (max-width: 420px) {
+      .app { padding: 10px 10px 24px; }
+      .board { padding: 12px 10px 14px; border-radius: 22px; }
+      .targets, .pieces { gap: 8px; padding: 2px; }
+      .target, .piece { min-height: 104px; padding: 8px 4px 6px; border-radius: 16px; gap: 4px; }
+      .target .slot, .target .slot svg, .piece .shape-wrap, .piece svg { width: 62px; height: 62px; }
+      .target .label, .piece .label { font-size: 11.5px; }
+      .drag-ghost { width: 78px; height: 78px; }
+      .btn { min-width: 130px; font-size: 15px; padding: 11px 14px; min-height: 48px; }
+      .score-pill { font-size: 14px; padding: 7px 11px; }
+      .back-link { font-size: 14px; padding: 8px 12px; }
+      .set-tab { font-size: 13.5px; padding: 7px 10px; min-height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <a class="back-link" href="../index.html#games" aria-label="Quay lại danh sách trò chơi">&#8592; Trò chơi</a>
+      <div class="title-wrap">
+        <h1>Xếp Hình Vào Bóng</h1>
+        <p class="subtitle">Kéo hình vào bóng, hoặc chạm chọn rồi chạm bóng nhé!</p>
+      </div>
+      <div class="topbar-right">
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Bật hoặc tắt âm thanh" aria-pressed="true">🔊</button>
+        <div class="score-pill" aria-live="polite"><span class="star">&#11088;</span> <span id="scoreText">0/6</span></div>
+      </div>
+    </div>
+
+    <div class="set-bar">
+      <div class="set-bar-head">
+        <span>🎨 Chọn bộ hình bé muốn xếp:</span>
+        <span id="setsDoneText">🏆 0/6 bộ</span>
+      </div>
+      <div class="set-tabs" id="setTabs" role="group" aria-label="Chọn bộ chủ đề xếp hình"></div>
+    </div>
+
+    <div class="board">
+      <div class="section-row">
+        <div class="section-label"><span aria-hidden="true">&#128161;</span> Bóng hình ở đây</div>
+        <div class="set-badge" id="currentSetBadge">🔷 Hình khối</div>
+      </div>
+      <div class="targets" id="targets" aria-label="Các bóng hình cần xếp"></div>
+
+      <div class="divider">kéo hoặc chạm chọn hình ở dưới</div>
+
+      <div class="section-row">
+        <div class="section-label"><span aria-hidden="true">&#129513;</span> Các mảnh hình</div>
+      </div>
+      <div class="pieces" id="pieces" aria-label="Các mảnh hình để chọn"></div>
+
+      <p class="help" id="helpText">Bé hãy <strong>kéo một hình</strong> lên bóng giống nó, hoặc chạm chọn nhé!</p>
+
+      <div class="controls">
+        <button class="btn btn-next" id="nextSetBtn" type="button">&#10145;&#65039; Bộ tiếp theo</button>
+        <button class="btn btn-replay" id="replayBtn" type="button">&#8635; Chơi lại</button>
+        <a class="btn btn-home" href="../index.html#games">&#127968; Về trò chơi</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="win-overlay" id="winOverlay" role="dialog" aria-modal="true" aria-label="Chúc mừng">
+    <div class="win-card">
+      <div class="win-stars" aria-hidden="true">&#127775; &#11088; &#127775;</div>
+      <h2>Giỏi lắm!</h2>
+      <p id="winMessage">Bé đã xếp đúng hết tất cả các hình rồi. Tuyệt quá!</p>
+      <div class="win-badge" id="savedBadge">Đã lưu kết quả của bé</div>
+      <div class="win-actions">
+        <button class="btn btn-next" id="nextSetBtn2" type="button">&#10145;&#65039; Bộ tiếp theo</button>
+        <button class="btn btn-replay" id="replayBtn2" type="button">&#8635; Chơi lại</button>
+        <a class="btn btn-home" href="../index.html#games">&#127968; Về trò chơi</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORE_KEY = 'art-kids-games-v1';
+      var GAME_ID = 'xep-hinh';
+
+      // 6 distinct themed silhouette sets, 6 unmistakable silhouettes per set (36 custom SVGs)
+      var SETS = [
+        {
+          id: 'basic',
+          name: 'Hình khối',
+          emoji: '🔷',
+          items: [
+            { id: 'circle',   name: 'Hình tròn' },
+            { id: 'square',   name: 'Hình vuông' },
+            { id: 'triangle', name: 'Tam giác' },
+            { id: 'star',     name: 'Ngôi sao' },
+            { id: 'heart',    name: 'Trái tim' },
+            { id: 'diamond',  name: 'Kim cương' }
+          ]
+        },
+        {
+          id: 'nature',
+          name: 'Thiên nhiên',
+          emoji: '🌸',
+          items: [
+            { id: 'sun',       name: 'Mặt trời' },
+            { id: 'cloud',     name: 'Đám mây' },
+            { id: 'flower',    name: 'Bông hoa' },
+            { id: 'pine',      name: 'Cây thông' },
+            { id: 'butterfly', name: 'Con bướm' },
+            { id: 'moon',      name: 'Trăng khuyết' }
+          ]
+        },
+        {
+          id: 'vehicles',
+          name: 'Phương tiện',
+          emoji: '🚗',
+          items: [
+            { id: 'car',        name: 'Ô tô' },
+            { id: 'plane',      name: 'Máy bay' },
+            { id: 'rocket',     name: 'Tên lửa' },
+            { id: 'sailboat',   name: 'Thuyền buồm' },
+            { id: 'train',      name: 'Tàu hỏa' },
+            { id: 'helicopter', name: 'Trực thăng' }
+          ]
+        },
+        {
+          id: 'animals',
+          name: 'Động vật',
+          emoji: '🐾',
+          items: [
+            { id: 'cat',    name: 'Mèo con' },
+            { id: 'bunny',  name: 'Thỏ con' },
+            { id: 'fish',   name: 'Cá nhỏ' },
+            { id: 'bird',   name: 'Chim nhỏ' },
+            { id: 'snail',  name: 'Ốc sên' },
+            { id: 'turtle', name: 'Rùa con' }
+          ]
+        },
+        {
+          id: 'space',
+          name: 'Vũ trụ',
+          emoji: '🚀',
+          items: [
+            { id: 'saturn',    name: 'Sao Thổ' },
+            { id: 'ufo',       name: 'Đĩa bay' },
+            { id: 'astronaut', name: 'Phi hành gia' },
+            { id: 'comet',     name: 'Sao chổi' },
+            { id: 'telescope', name: 'Kính thiên văn' },
+            { id: 'satellite', name: 'Vệ tinh' }
+          ]
+        },
+        {
+          id: 'food',
+          name: 'Đồ ăn & Quả',
+          emoji: '🍓',
+          items: [
+            { id: 'strawberry', name: 'Dâu tây' },
+            { id: 'banana',     name: 'Quả chuối' },
+            { id: 'watermelon', name: 'Dưa hấu' },
+            { id: 'icecream',   name: 'Kem ốc quế' },
+            { id: 'cake',       name: 'Bánh kem' },
+            { id: 'apple',      name: 'Quả táo' }
+          ]
+        }
+      ];
+
+      var targetsEl = document.getElementById('targets');
+      var piecesEl = document.getElementById('pieces');
+      var setTabsEl = document.getElementById('setTabs');
+      var setsDoneText = document.getElementById('setsDoneText');
+      var currentSetBadge = document.getElementById('currentSetBadge');
+      var scoreText = document.getElementById('scoreText');
+      var helpText = document.getElementById('helpText');
+      var winOverlay = document.getElementById('winOverlay');
+      var winMessage = document.getElementById('winMessage');
+      var replayBtn = document.getElementById('replayBtn');
+      var replayBtn2 = document.getElementById('replayBtn2');
+      var nextSetBtn = document.getElementById('nextSetBtn');
+      var nextSetBtn2 = document.getElementById('nextSetBtn2');
+      var savedBadge = document.getElementById('savedBadge');
+      var soundBtn = document.getElementById('soundBtn');
+
+      var currentSetIdx = 0;
+      var solvedSets = {};
+      var selectedId = null;
+      var placedCount = 0;
+      var total = 6;
+      var done = false;
+
+      var winTimer = null;
+      var confettiTimers = [];
+      var soundTimers = [];
+      var activeDrag = null;
+
+      var audioCtx = null;
+      var soundOn = true;
+
+      function currentSet() {
+        return SETS[currentSetIdx];
+      }
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function playTone(freq, dur, type, vol) {
+        if (!soundOn) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.value = freq;
+          var t = audioCtx.currentTime;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.03);
+        } catch (e) {}
+      }
+
+      function playSnapSound() {
+        playTone(587.33, 0.11, 'triangle', 0.16);
+        var id = setTimeout(function () {
+          playTone(880, 0.16, 'triangle', 0.15);
+        }, 90);
+        soundTimers.push(id);
+      }
+
+      function playWrongSound() {
+        playTone(260, 0.12, 'sine', 0.11);
+        var id = setTimeout(function () {
+          playTone(210, 0.14, 'sine', 0.10);
+        }, 100);
+        soundTimers.push(id);
+      }
+
+      function playWinMelody() {
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) {
+          (function (freq, delay) {
+            var id = setTimeout(function () {
+              playTone(freq, 0.18, 'triangle', 0.16);
+            }, delay);
+            soundTimers.push(id);
+          })(notes[i], i * 120);
+        }
+      }
+
+      function toggleSound() {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? '🔊' : '🔇';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
+        if (soundOn) playTone(660, 0.08, 'sine', 0.12);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function nameFor(id) {
+        var items = currentSet().items;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].id === id) return items[i].name;
+        }
+        return '';
+      }
+
+      // Crisp silhouette + colorful piece SVG generator for all 36 shapes
+      function svgFor(id, mode) {
+        var isShadow = mode === 'shadow';
+        var SF = '#CFD9E3';
+        var SS = '#B4C3D2';
+        var c = function (col) { return isShadow ? SF : col; };
+        var st = function (col) { return isShadow ? SS : col; };
+
+        var draw = {
+          // --- SET 1: BASIC ---
+          circle: function () {
+            var out = '<circle cx="50" cy="50" r="36" fill="' + c('#FF8A80') + '" stroke="' + st('#FFFFFF') + '" stroke-width="3"/>';
+            if (!isShadow) out += '<circle cx="38" cy="38" r="10" fill="rgba(255,255,255,0.38)"/>';
+            return out;
+          },
+          square: function () {
+            var out = '<rect x="16" y="16" width="68" height="68" rx="14" fill="' + c('#64B5F6') + '" stroke="' + st('#FFFFFF') + '" stroke-width="3"/>';
+            if (!isShadow) out += '<rect x="25" y="25" width="18" height="18" rx="6" fill="rgba(255,255,255,0.36)"/>';
+            return out;
+          },
+          triangle: function () {
+            var out = '<path d="M50 14 L88 82 Q86 86 80 86 L20 86 Q14 86 12 82 Z" fill="' + c('#FFD966') + '" stroke="' + st('#FFFFFF') + '" stroke-width="3" stroke-linejoin="round"/>';
+            if (!isShadow) out += '<circle cx="48" cy="46" r="7" fill="rgba(255,255,255,0.4)"/>';
+            return out;
+          },
+          star: function () {
+            var out = '<polygon points="50,10 61,38 90,38 67,56 76,86 50,68 24,86 33,56 10,38 39,38" fill="' + c('#BA86E0') + '" stroke="' + st('#FFFFFF') + '" stroke-width="3" stroke-linejoin="round"/>';
+            if (!isShadow) out += '<circle cx="46" cy="45" r="6.5" fill="rgba(255,255,255,0.35)"/>';
+            return out;
+          },
+          heart: function () {
+            var out = '<path d="M50 86 C50 86 14 62 14 36 C14 21 25 12 37 12 C44 12 48 16 50 22 C52 16 56 12 63 12 C75 12 86 21 86 36 C86 62 50 86 50 86 Z" fill="' + c('#F48FB1') + '" stroke="' + st('#FFFFFF') + '" stroke-width="3" stroke-linejoin="round"/>';
+            if (!isShadow) out += '<circle cx="34" cy="34" r="6.5" fill="rgba(255,255,255,0.38)"/>';
+            return out;
+          },
+          diamond: function () {
+            var out = '<polygon points="50,10 84,50 50,90 16,50" fill="' + c('#5BC8B8') + '" stroke="' + st('#FFFFFF') + '" stroke-width="3" stroke-linejoin="round"/>';
+            if (!isShadow) out += '<polygon points="50,28 64,50 50,72 36,50" fill="rgba(255,255,255,0.32)"/>';
+            return out;
+          },
+
+          // --- SET 2: NATURE ---
+          sun: function () {
+            var rays = '<polygon points="50,6 58,24 76,12 72,30 92,28 80,44 96,54 78,62 88,80 68,76 68,94 50,82 32,94 32,76 12,80 22,62 4,54 20,44 8,28 28,30 24,12 42,24" fill="' + c('#FFB703') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2" stroke-linejoin="round"/>';
+            if (isShadow) return rays;
+            return rays +
+              '<circle cx="50" cy="50" r="24" fill="#FFD94A"/>' +
+              '<circle cx="42" cy="46" r="3" fill="#7C4A03"/>' +
+              '<circle cx="58" cy="46" r="3" fill="#7C4A03"/>' +
+              '<path d="M42 56 Q50 63 58 56" fill="none" stroke="#7C4A03" stroke-width="3" stroke-linecap="round"/>';
+          },
+          cloud: function () {
+            var out = '<path d="M24 74 H76 A16 16 0 0 0 78 42 A22 22 0 0 0 36 32 A18 18 0 0 0 24 74 Z" fill="' + c('#7DD3FC') + '" stroke="' + st('#FFFFFF') + '" stroke-width="3" stroke-linejoin="round"/>';
+            if (!isShadow) {
+              out += '<path d="M27 70 H74 A13 13 0 0 0 76 46 A18 18 0 0 0 40 37 A14 14 0 0 0 27 70 Z" fill="#E0F7FF"/>' +
+                     '<circle cx="43" cy="54" r="2.6" fill="#3B6E8C"/><circle cx="59" cy="54" r="2.6" fill="#3B6E8C"/>' +
+                     '<path d="M46 61 Q51 65 56 61" fill="none" stroke="#3B6E8C" stroke-width="2.5" stroke-linecap="round"/>';
+            }
+            return out;
+          },
+          flower: function () {
+            var out =
+              '<rect x="46" y="54" width="8" height="36" rx="4" fill="' + c('#4CAF50') + '"/>' +
+              '<ellipse cx="36" cy="76" rx="11" ry="6" transform="rotate(-24 36 76)" fill="' + c('#66BB6A') + '"/>' +
+              '<ellipse cx="64" cy="74" rx="11" ry="6" transform="rotate(24 64 74)" fill="' + c('#66BB6A') + '"/>' +
+              '<circle cx="50" cy="20" r="13" fill="' + c('#FF7597') + '"/>' +
+              '<circle cx="67" cy="32" r="13" fill="' + c('#FF7597') + '"/>' +
+              '<circle cx="60" cy="50" r="13" fill="' + c('#FF7597') + '"/>' +
+              '<circle cx="40" cy="50" r="13" fill="' + c('#FF7597') + '"/>' +
+              '<circle cx="33" cy="32" r="13" fill="' + c('#FF7597') + '"/>';
+            if (!isShadow) {
+              out += '<circle cx="50" cy="37" r="12" fill="#FFD54F"/>' +
+                     '<circle cx="46" cy="35" r="2" fill="#7A4F00"/><circle cx="54" cy="35" r="2" fill="#7A4F00"/>' +
+                     '<path d="M46 41 Q50 44 54 41" fill="none" stroke="#7A4F00" stroke-width="2" stroke-linecap="round"/>';
+            }
+            return out;
+          },
+          pine: function () {
+            var out =
+              '<rect x="42" y="72" width="16" height="19" rx="3" fill="' + c('#8D5B3C') + '"/>' +
+              '<polygon points="50,10 76,42 64,42 82,62 68,62 86,78 14,78 32,62 18,62 36,42 24,42" fill="' + c('#38A169') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2.5" stroke-linejoin="round"/>';
+            if (!isShadow) {
+              out += '<circle cx="50" cy="32" r="4" fill="#FFD54F"/>' +
+                     '<circle cx="38" cy="56" r="4" fill="#FF6B8A"/>' +
+                     '<circle cx="60" cy="64" r="4" fill="#60A5FA"/>';
+            }
+            return out;
+          },
+          butterfly: function () {
+            var out =
+              '<path d="M48 44 C32 14, 8 18, 12 44 C15 56, 30 58, 46 54 C24 58, 16 74, 28 84 C40 90, 48 74, 48 60 Z" fill="' + c('#C084FC') + '"/>' +
+              '<path d="M52 44 C68 14, 92 18, 88 44 C85 56, 70 58, 54 54 C76 58, 84 74, 72 84 C60 90, 52 74, 52 60 Z" fill="' + c('#C084FC') + '"/>' +
+              '<ellipse cx="50" cy="54" rx="6" ry="24" fill="' + c('#6D28D9') + '"/>' +
+              '<path d="M47 32 Q40 16 34 16 M53 32 Q60 16 66 16" fill="none" stroke="' + c('#6D28D9') + '" stroke-width="3.5" stroke-linecap="round"/>';
+            if (!isShadow) {
+              out += '<circle cx="28" cy="38" r="7" fill="#FDE047"/><circle cx="72" cy="38" r="7" fill="#FDE047"/>' +
+                     '<circle cx="34" cy="70" r="5" fill="#FF9EC7"/><circle cx="66" cy="70" r="5" fill="#FF9EC7"/>';
+            }
+            return out;
+          },
+          moon: function () {
+            var out = '<path d="M64 14 A36 36 0 1 0 78 76 A28 28 0 1 1 64 14 Z" fill="' + c('#FACC15') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2.5" stroke-linejoin="round"/>';
+            if (!isShadow) {
+              out += '<circle cx="36" cy="48" r="3" fill="#854D0E"/>' +
+                     '<path d="M32 58 Q38 64 44 59" fill="none" stroke="#854D0E" stroke-width="2.6" stroke-linecap="round"/>' +
+                     '<circle cx="70" cy="36" r="4" fill="#FEF08A"/>';
+            }
+            return out;
+          },
+
+          // --- SET 3: VEHICLES ---
+          car: function () {
+            var out =
+              '<path d="M12 56 L18 56 L28 34 Q31 28 38 28 H64 Q71 28 74 34 L82 54 Q90 55 90 64 V72 Q90 76 84 76 H16 Q10 76 10 70 V62 Q10 56 12 56 Z" fill="' + c('#FF6B6B') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2.5"/>' +
+              '<circle cx="28" cy="76" r="11" fill="' + c('#334155') + '"/>' +
+              '<circle cx="72" cy="76" r="11" fill="' + c('#334155') + '"/>';
+            if (!isShadow) {
+              out += '<path d="M33 35 H48 V52 H25 Z" fill="#D9F6FF"/>' +
+                     '<path d="M53 35 H68 L75 52 H53 Z" fill="#D9F6FF"/>' +
+                     '<circle cx="28" cy="76" r="5" fill="#E2E8F0"/><circle cx="72" cy="76" r="5" fill="#E2E8F0"/>' +
+                     '<circle cx="85" cy="64" r="4" fill="#FFE066"/>';
+            }
+            return out;
+          },
+          plane: function () {
+            var out = '<path d="M50 10 C56 10 58 24 58 38 L92 56 L92 66 L58 56 L58 76 L72 84 L72 91 L50 86 L28 91 L28 84 L42 76 L42 56 L8 66 L8 56 L42 38 C42 24 44 10 50 10 Z" fill="' + c('#38BDF8') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2.5" stroke-linejoin="round"/>';
+            if (!isShadow) {
+              out += '<ellipse cx="50" cy="30" rx="5" ry="9" fill="#E0F2FE"/>' +
+                     '<circle cx="50" cy="48" r="3.5" fill="#FEF08A"/>' +
+                     '<circle cx="50" cy="60" r="3.5" fill="#FEF08A"/>';
+            }
+            return out;
+          },
+          rocket: function () {
+            var out =
+              '<path d="M50 8 C64 20 68 42 66 68 L80 80 L64 80 L58 88 L42 88 L36 80 L20 80 L34 68 C32 42 36 20 50 8 Z" fill="' + c('#F8FAFC') + '" stroke="' + st('#CBD5E1') + '" stroke-width="2.5" stroke-linejoin="round"/>';
+            if (!isShadow) {
+              out += '<path d="M50 8 C58 16 62 24 64 32 H36 C38 24 42 16 50 8 Z" fill="#EF4444"/>' +
+                     '<polygon points="34,64 20,80 36,78" fill="#EF4444"/>' +
+                     '<polygon points="66,64 80,80 64,78" fill="#EF4444"/>' +
+                     '<circle cx="50" cy="48" r="10" fill="#60A5FA" stroke="#94A3B8" stroke-width="3"/>' +
+                     '<polygon points="43,80 57,80 50,94" fill="#FF9F1C"/>';
+            }
+            return out;
+          },
+          sailboat: function () {
+            var out =
+              '<rect x="47" y="12" width="5" height="54" fill="' + c('#8B5A3C') + '"/>' +
+              '<polygon points="52,14 84,60 52,60" fill="' + c('#FF9F43') + '"/>' +
+              '<polygon points="47,22 20,60 47,60" fill="' + c('#FFE066') + '"/>' +
+              '<path d="M12 66 H88 L76 86 H24 Z" fill="' + c('#3B82F6') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2" stroke-linejoin="round"/>';
+            if (!isShadow) {
+              out += '<circle cx="38" cy="76" r="3.5" fill="#FFFFFF"/><circle cx="50" cy="76" r="3.5" fill="#FFFFFF"/><circle cx="62" cy="76" r="3.5" fill="#FFFFFF"/>';
+            }
+            return out;
+          },
+          train: function () {
+            var out =
+              '<rect x="20" y="24" width="12" height="22" rx="3" fill="' + c('#334155') + '"/>' +
+              '<rect x="52" y="22" width="32" height="28" rx="5" fill="' + c('#22C55E') + '"/>' +
+              '<rect x="14" y="42" width="72" height="30" rx="6" fill="' + c('#16A34A') + '"/>' +
+              '<polygon points="14,72 6,78 22,78" fill="' + c('#EF4444') + '"/>' +
+              '<circle cx="28" cy="78" r="10" fill="' + c('#1E293B') + '"/>' +
+              '<circle cx="52" cy="78" r="10" fill="' + c('#1E293B') + '"/>' +
+              '<circle cx="74" cy="78" r="10" fill="' + c('#1E293B') + '"/>';
+            if (!isShadow) {
+              out += '<rect x="58" y="28" width="20" height="15" rx="3" fill="#D9F6FF"/>' +
+                     '<rect x="48" y="18" width="40" height="6" rx="3" fill="#EF4444"/>' +
+                     '<circle cx="28" cy="78" r="4" fill="#FDE047"/><circle cx="52" cy="78" r="4" fill="#FDE047"/><circle cx="74" cy="78" r="4" fill="#FDE047"/>';
+            }
+            return out;
+          },
+          helicopter: function () {
+            var out =
+              '<rect x="16" y="18" width="68" height="7" rx="3.5" fill="' + c('#64748B') + '"/>' +
+              '<rect x="47" y="22" width="6" height="16" fill="' + c('#64748B') + '"/>' +
+              '<ellipse cx="44" cy="52" rx="28" ry="20" fill="' + c('#A855F7') + '"/>' +
+              '<path d="M66 48 L92 42 L92 52 L68 58 Z" fill="' + c('#9333EA') + '"/>' +
+              '<rect x="88" y="34" width="6" height="22" rx="3" fill="' + c('#64748B') + '"/>' +
+              '<path d="M22 82 H68 M34 70 V82 M56 70 V82" stroke="' + c('#475569') + '" stroke-width="5" stroke-linecap="round"/>';
+            if (!isShadow) {
+              out += '<path d="M22 48 A20 14 0 0 1 44 36 V54 H22 Z" fill="#BAE6FD"/>' +
+                     '<rect x="48" y="42" width="12" height="10" rx="3" fill="#FDE047"/>';
+            }
+            return out;
+          },
+
+          // --- SET 4: ANIMALS ---
+          cat: function () {
+            var out =
+              '<polygon points="20,44 18,14 44,30" fill="' + c('#FB923C') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2" stroke-linejoin="round"/>' +
+              '<polygon points="80,44 82,14 56,30" fill="' + c('#FB923C') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2" stroke-linejoin="round"/>' +
+              '<ellipse cx="50" cy="58" rx="34" ry="28" fill="' + c('#FDBA74') + '"/>';
+            if (!isShadow) {
+              out += '<polygon points="24,39 23,22 38,32" fill="#FDA4AF"/>' +
+                     '<polygon points="76,39 77,22 62,32" fill="#FDA4AF"/>' +
+                     '<circle cx="38" cy="54" r="4" fill="#1E293B"/><circle cx="62" cy="54" r="4" fill="#1E293B"/>' +
+                     '<polygon points="46,62 54,62 50,67" fill="#FB7185"/>' +
+                     '<path d="M42 70 Q50 76 58 70" fill="none" stroke="#7C2D12" stroke-width="2.5" stroke-linecap="round"/>' +
+                     '<path d="M12 58 L28 60 M12 66 L28 65 M88 58 L72 60 M88 66 L72 65" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>';
+            }
+            return out;
+          },
+          bunny: function () {
+            var out =
+              '<ellipse cx="36" cy="28" rx="9" ry="22" transform="rotate(-8 36 28)" fill="' + c('#F9A8D4') + '"/>' +
+              '<ellipse cx="64" cy="28" rx="9" ry="22" transform="rotate(8 64 28)" fill="' + c('#F9A8D4') + '"/>' +
+              '<circle cx="50" cy="64" r="26" fill="' + c('#FCE7F3') + '" stroke="' + st('#F9A8D4') + '" stroke-width="3"/>';
+            if (!isShadow) {
+              out += '<ellipse cx="36" cy="28" rx="4.5" ry="14" transform="rotate(-8 36 28)" fill="#F472B6"/>' +
+                     '<ellipse cx="64" cy="28" rx="4.5" ry="14" transform="rotate(8 64 28)" fill="#F472B6"/>' +
+                     '<circle cx="40" cy="60" r="3.6" fill="#1E293B"/><circle cx="60" cy="60" r="3.6" fill="#1E293B"/>' +
+                     '<ellipse cx="50" cy="67" rx="4" ry="3" fill="#EC4899"/>' +
+                     '<path d="M44 74 Q50 79 56 74" fill="none" stroke="#831843" stroke-width="2.4" stroke-linecap="round"/>';
+            }
+            return out;
+          },
+          fish: function () {
+            var out =
+              '<polygon points="66,50 92,26 88,50 92,74" fill="' + c('#38BDF8') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2" stroke-linejoin="round"/>' +
+              '<ellipse cx="42" cy="50" rx="32" ry="22" fill="' + c('#0EA5E9') + '"/>' +
+              '<polygon points="38,28 54,14 56,30" fill="' + c('#38BDF8') + '"/>' +
+              '<polygon points="38,72 52,84 54,70" fill="' + c('#38BDF8') + '"/>';
+            if (!isShadow) {
+              out += '<path d="M46 30 Q54 50 46 70" fill="none" stroke="#BAE6FD" stroke-width="6" stroke-linecap="round"/>' +
+                     '<circle cx="24" cy="45" r="4.5" fill="#FFFFFF"/><circle cx="23" cy="45" r="2.4" fill="#0F172A"/>' +
+                     '<path d="M16 56 Q24 61 30 56" fill="none" stroke="#0369A1" stroke-width="2.5" stroke-linecap="round"/>';
+            }
+            return out;
+          },
+          bird: function () {
+            var out =
+              '<polygon points="10,42 26,36 26,48" fill="' + c('#F59E0B') + '"/>' +
+              '<circle cx="38" cy="40" r="18" fill="' + c('#FACC15') + '"/>' +
+              '<ellipse cx="56" cy="58" rx="26" ry="18" fill="' + c('#FDE047') + '"/>' +
+              '<polygon points="74,50 94,38 86,62" fill="' + c('#F59E0B') + '"/>' +
+              '<path d="M48 74 V88 M60 74 V88" stroke="' + c('#D97706') + '" stroke-width="4" stroke-linecap="round"/>';
+            if (!isShadow) {
+              out += '<ellipse cx="56" cy="58" rx="14" ry="9" fill="#F59E0B"/>' +
+                     '<circle cx="33" cy="37" r="3.5" fill="#1E293B"/>' +
+                     '<circle cx="32" cy="36" r="1.2" fill="#FFFFFF"/>';
+            }
+            return out;
+          },
+          snail: function () {
+            var out =
+              '<path d="M16 74 H82 Q90 74 90 66 Q90 58 80 58 H36 Q24 58 20 46 Q16 58 12 66 Q10 74 16 74 Z" fill="' + c('#FDE68A') + '"/>' +
+              '<circle cx="54" cy="44" r="24" fill="' + c('#F97316') + '"/>' +
+              '<path d="M22 48 L14 26 M28 48 L26 24" stroke="' + c('#D97706') + '" stroke-width="4" stroke-linecap="round"/>' +
+              '<circle cx="14" cy="24" r="4.5" fill="' + c('#F59E0B') + '"/>' +
+              '<circle cx="26" cy="22" r="4.5" fill="' + c('#F59E0B') + '"/>';
+            if (!isShadow) {
+              out += '<path d="M54 44 m0,-14 a14,14 0 1,1 -12,18 a8,8 0 1,1 10,-10" fill="none" stroke="#FED7AA" stroke-width="4" stroke-linecap="round"/>' +
+                     '<circle cx="22" cy="60" r="2.2" fill="#78350F"/>';
+            }
+            return out;
+          },
+          turtle: function () {
+            var out =
+              '<path d="M20 62 A30 28 0 0 1 80 62 Z" fill="' + c('#22C55E') + '"/>' +
+              '<circle cx="84" cy="54" r="11" fill="' + c('#4ADE80') + '"/>' +
+              '<polygon points="10,60 22,56 22,64" fill="' + c('#4ADE80') + '"/>' +
+              '<rect x="26" y="62" width="12" height="18" rx="6" fill="' + c('#16A34A') + '"/>' +
+              '<rect x="62" y="62" width="12" height="18" rx="6" fill="' + c('#16A34A') + '"/>' +
+              '<rect x="18" y="60" width="64" height="8" rx="4" fill="' + c('#86EFAC') + '"/>';
+            if (!isShadow) {
+              out += '<polygon points="50,38 62,48 56,58 44,58 38,48" fill="#15803D"/>' +
+                     '<circle cx="87" cy="52" r="2.6" fill="#064E3B"/>';
+            }
+            return out;
+          },
+
+          // --- SET 5: SPACE ---
+          saturn: function () {
+            var out =
+              '<ellipse cx="50" cy="50" rx="44" ry="13" transform="rotate(-22 50 50)" fill="none" stroke="' + c('#FACC15') + '" stroke-width="9"/>' +
+              '<circle cx="50" cy="50" r="24" fill="' + c('#FB923C') + '"/>';
+            if (!isShadow) {
+              out += '<path d="M28 45 Q50 38 72 45" fill="none" stroke="#FED7AA" stroke-width="5" opacity="0.8"/>' +
+                     '<path d="M12 65 A44 13 -22 0 0 88 35" fill="none" stroke="#FEF08A" stroke-width="7"/>';
+            }
+            return out;
+          },
+          ufo: function () {
+            var out =
+              '<path d="M30 48 A20 20 0 0 1 70 48 Z" fill="' + c('#93C5FD') + '"/>' +
+              '<ellipse cx="50" cy="52" rx="40" ry="14" fill="' + c('#A855F7') + '"/>' +
+              '<path d="M32 64 L24 82 M50 66 V84 M68 64 L76 82" stroke="' + c('#7E22CE') + '" stroke-width="5" stroke-linecap="round"/>';
+            if (!isShadow) {
+              out += '<circle cx="50" cy="40" r="8" fill="#86EFAC"/>' +
+                     '<circle cx="47" cy="39" r="1.8" fill="#14532D"/><circle cx="53" cy="39" r="1.8" fill="#14532D"/>' +
+                     '<circle cx="28" cy="52" r="4" fill="#FDE047"/><circle cx="50" cy="55" r="4" fill="#FDE047"/><circle cx="72" cy="52" r="4" fill="#FDE047"/>';
+            }
+            return out;
+          },
+          astronaut: function () {
+            var out =
+              '<rect x="26" y="42" width="48" height="28" rx="10" fill="' + c('#CBD5E1') + '"/>' +
+              '<circle cx="50" cy="28" r="19" fill="' + c('#F8FAFC') + '" stroke="' + st('#CBD5E1') + '" stroke-width="2.5"/>' +
+              '<rect x="34" y="44" width="32" height="30" rx="8" fill="' + c('#F1F5F9') + '"/>' +
+              '<rect x="14" y="46" width="22" height="11" rx="5.5" transform="rotate(-18 25 51)" fill="' + c('#F1F5F9') + '"/>' +
+              '<rect x="64" y="46" width="22" height="11" rx="5.5" transform="rotate(18 75 51)" fill="' + c('#F1F5F9') + '"/>' +
+              '<rect x="35" y="70" width="12" height="20" rx="6" fill="' + c('#E2E8F0') + '"/>' +
+              '<rect x="53" y="70" width="12" height="20" rx="6" fill="' + c('#E2E8F0') + '"/>';
+            if (!isShadow) {
+              out += '<rect x="37" y="18" width="26" height="18" rx="8" fill="#38BDF8"/>' +
+                     '<rect x="42" y="52" width="16" height="10" rx="3" fill="#FB923C"/>' +
+                     '<circle cx="46" cy="57" r="2.2" fill="#FEF08A"/><circle cx="54" cy="57" r="2.2" fill="#4ADE80"/>';
+            }
+            return out;
+          },
+          comet: function () {
+            var out =
+              '<path d="M56 38 L92 14 L76 46 L94 42 L62 62 Z" fill="' + c('#38BDF8') + '"/>' +
+              '<polygon points="34,26 42,46 62,46 46,58 52,78 34,66 16,78 22,58 6,46 26,46" fill="' + c('#FACC15') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2" stroke-linejoin="round"/>';
+            if (!isShadow) {
+              out += '<circle cx="34" cy="54" r="7" fill="#FEF08A"/>';
+            }
+            return out;
+          },
+          telescope: function () {
+            var out =
+              '<g transform="rotate(-24 50 42)">' +
+              '<rect x="14" y="34" width="66" height="18" rx="5" fill="' + c('#3B82F6') + '"/>' +
+              '<rect x="74" y="30" width="14" height="26" rx="4" fill="' + c('#1D4ED8') + '"/>' +
+              '</g>' +
+              '<path d="M50 52 L28 88 M50 52 L72 88 M50 52 V86" stroke="' + c('#475569') + '" stroke-width="6" stroke-linecap="round"/>';
+            if (!isShadow) {
+              out += '<circle cx="50" cy="50" r="6" fill="#FACC15"/>';
+            }
+            return out;
+          },
+          satellite: function () {
+            var out =
+              '<rect x="8" y="34" width="26" height="32" rx="4" fill="' + c('#38BDF8') + '"/>' +
+              '<rect x="66" y="34" width="26" height="32" rx="4" fill="' + c('#38BDF8') + '"/>' +
+              '<rect x="34" y="46" width="32" height="8" fill="' + c('#94A3B8') + '"/>' +
+              '<rect x="38" y="28" width="24" height="44" rx="6" fill="' + c('#F59E0B') + '"/>' +
+              '<path d="M50 72 V84 M40 84 Q50 92 60 84" fill="none" stroke="' + c('#64748B') + '" stroke-width="4" stroke-linecap="round"/>';
+            if (!isShadow) {
+              out += '<line x1="21" y1="34" x2="21" y2="66" stroke="#E0F2FE" stroke-width="2"/>' +
+                     '<line x1="8" y1="50" x2="34" y2="50" stroke="#E0F2FE" stroke-width="2"/>' +
+                     '<line x1="79" y1="34" x2="79" y2="66" stroke="#E0F2FE" stroke-width="2"/>' +
+                     '<line x1="66" y1="50" x2="92" y2="50" stroke="#E0F2FE" stroke-width="2"/>' +
+                     '<circle cx="50" cy="48" r="6" fill="#FEF08A"/>';
+            }
+            return out;
+          },
+
+          // --- SET 6: FOOD & FRUIT ---
+          strawberry: function () {
+            var out =
+              '<path d="M50 88 C32 82 18 56 22 36 C25 22 40 20 50 24 C60 20 75 22 78 36 C82 56 68 82 50 88 Z" fill="' + c('#EF4444') + '"/>' +
+              '<polygon points="50,10 58,24 72,18 62,30 50,26 38,30 28,18 42,24" fill="' + c('#22C55E') + '"/>';
+            if (!isShadow) {
+              out += '<circle cx="36" cy="44" r="2.6" fill="#FEF08A"/><circle cx="50" cy="40" r="2.6" fill="#FEF08A"/><circle cx="64" cy="44" r="2.6" fill="#FEF08A"/>' +
+                     '<circle cx="42" cy="58" r="2.6" fill="#FEF08A"/><circle cx="58" cy="58" r="2.6" fill="#FEF08A"/><circle cx="50" cy="72" r="2.6" fill="#FEF08A"/>';
+            }
+            return out;
+          },
+          banana: function () {
+            var out = '<path d="M74 16 C82 48 64 82 22 86 C14 86 12 78 18 72 C46 68 62 48 62 20 C62 12 72 10 74 16 Z" fill="' + c('#FACC15') + '" stroke="' + st('#EAB308') + '" stroke-width="2.5"/>';
+            if (!isShadow) {
+              out += '<path d="M68 14 L74 18" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>' +
+                     '<path d="M26 76 C48 70 64 52 66 28" fill="none" stroke="#FEF08A" stroke-width="4" stroke-linecap="round"/>';
+            }
+            return out;
+          },
+          watermelon: function () {
+            var out = '<path d="M12 34 A42 42 0 0 0 88 34 Z" fill="' + c('#22C55E') + '" stroke="' + st('#FFFFFF') + '" stroke-width="2.5"/>';
+            if (!isShadow) {
+              out += '<path d="M18 34 A36 36 0 0 0 82 34 Z" fill="#DCFCE7"/>' +
+                     '<path d="M22 34 A32 32 0 0 0 78 34 Z" fill="#FB7185"/>' +
+                     '<circle cx="38" cy="46" r="2.6" fill="#1E293B"/><circle cx="50" cy="52" r="2.6" fill="#1E293B"/><circle cx="62" cy="46" r="2.6" fill="#1E293B"/>';
+            }
+            return out;
+          },
+          icecream: function () {
+            var out =
+              '<polygon points="30,48 70,48 50,92" fill="' + c('#F59E0B') + '"/>' +
+              '<circle cx="36" cy="42" r="14" fill="' + c('#F472B6') + '"/>' +
+              '<circle cx="64" cy="42" r="14" fill="' + c('#38BDF8') + '"/>' +
+              '<circle cx="50" cy="28" r="16" fill="' + c('#FEF08A') + '"/>';
+            if (!isShadow) {
+              out += '<circle cx="50" cy="12" r="5" fill="#EF4444"/>' +
+                     '<line x1="37" y1="58" x2="63" y2="58" stroke="#D97706" stroke-width="2"/>' +
+                     '<line x1="42" y1="70" x2="58" y2="70" stroke="#D97706" stroke-width="2"/>';
+            }
+            return out;
+          },
+          cake: function () {
+            var out =
+              '<ellipse cx="50" cy="14" rx="5" ry="8" fill="' + c('#FF9F1C') + '"/>' +
+              '<rect x="46" y="20" width="8" height="18" rx="2" fill="' + c('#60A5FA') + '"/>' +
+              '<rect x="20" y="38" width="60" height="44" rx="8" fill="' + c('#FDE68A') + '"/>' +
+              '<rect x="12" y="80" width="76" height="8" rx="4" fill="' + c('#CBD5E1') + '"/>';
+            if (!isShadow) {
+              out += '<path d="M20 46 Q30 58 40 46 T60 46 T80 46 V38 H20 Z" fill="#FB7185"/>' +
+                     '<circle cx="34" cy="68" r="4" fill="#EC4899"/><circle cx="50" cy="68" r="4" fill="#38BDF8"/><circle cx="66" cy="68" r="4" fill="#4ADE80"/>';
+            }
+            return out;
+          },
+          apple: function () {
+            var out =
+              '<path d="M50 30 C32 22 16 36 20 58 C24 78 38 88 50 82 C62 88 76 78 80 58 C84 36 68 22 50 30 Z" fill="' + c('#EF4444') + '"/>' +
+              '<path d="M50 30 Q52 16 58 12" fill="none" stroke="' + c('#78350F') + '" stroke-width="5" stroke-linecap="round"/>' +
+              '<ellipse cx="64" cy="20" rx="11" ry="6" transform="rotate(-24 64 20)" fill="' + c('#22C55E') + '"/>';
+            if (!isShadow) {
+              out += '<ellipse cx="34" cy="46" rx="5" ry="10" transform="rotate(14 34 46)" fill="rgba(255,255,255,0.38)"/>';
+            }
+            return out;
+          }
+        };
+
+        var fn = draw[id] || draw.circle;
+        return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + escapeHtml(nameFor(id)) + '">' + fn() + '</svg>';
+      }
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function updateScore() {
+        scoreText.textContent = placedCount + '/' + total;
+      }
+
+      function updateSetTabs() {
+        var solvedCount = Object.keys(solvedSets).length;
+        setsDoneText.textContent = '🏆 ' + solvedCount + '/' + SETS.length + ' bộ';
+        var tabs = setTabsEl.querySelectorAll('.set-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var sid = tabs[i].getAttribute('data-set');
+          tabs[i].setAttribute('aria-pressed', i === currentSetIdx ? 'true' : 'false');
+          tabs[i].classList.toggle('solved', !!solvedSets[sid]);
+        }
+        var sc = currentSet();
+        currentSetBadge.textContent = sc.emoji + ' ' + sc.name;
+      }
+
+      function buildSetTabs() {
+        setTabsEl.innerHTML = '';
+        SETS.forEach(function (setObj, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'set-tab';
+          btn.setAttribute('data-set', setObj.id);
+          btn.setAttribute('aria-pressed', idx === currentSetIdx ? 'true' : 'false');
+          btn.innerHTML = '<span class="emo" aria-hidden="true">' + setObj.emoji + '</span><span>' + escapeHtml(setObj.name) + '</span>';
+          btn.addEventListener('click', function () {
+            if (currentSetIdx === idx) return;
+            currentSetIdx = idx;
+            playTone(540, 0.07, 'sine', 0.12);
+            buildBoard();
+          });
+          setTabsEl.appendChild(btn);
+        });
+      }
+
+      function setHelp(msg, strong) {
+        if (strong) {
+          helpText.innerHTML = '<strong>' + escapeHtml(msg) + '</strong>';
+        } else {
+          helpText.textContent = msg;
+        }
+      }
+
+      function clearDropHighlights() {
+        var targets = targetsEl.querySelectorAll('.target.drop-hover');
+        for (var i = 0; i < targets.length; i++) {
+          targets[i].classList.remove('drop-hover');
+        }
+      }
+
+      function clearSelection() {
+        selectedId = null;
+        var all = piecesEl.querySelectorAll('.piece');
+        for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+        var targets = targetsEl.querySelectorAll('.target:not(.filled)');
+        for (var j = 0; j < targets.length; j++) targets[j].classList.remove('hint');
+      }
+
+      function selectPiece(id, el) {
+        if (done) return;
+        if (el.classList.contains('placed')) return;
+        if (selectedId === id) {
+          clearSelection();
+          playTone(420, 0.06, 'sine', 0.1);
+          setHelp('Bé hãy kéo một hình lên bóng giống nó, hoặc chạm chọn nhé!');
+          return;
+        }
+        clearSelection();
+        selectedId = id;
+        el.classList.add('selected');
+        playTone(540, 0.07, 'sine', 0.12);
+        var targets = targetsEl.querySelectorAll('.target:not(.filled)');
+        for (var i = 0; i < targets.length; i++) targets[i].classList.add('hint');
+        setHelp('Giờ chạm vào bóng ' + nameFor(id).toLowerCase() + ' nhé!');
+      }
+
+      function triggerWrongTarget(targetEl, msg) {
+        targetEl.classList.remove('wrong');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('wrong');
+        playWrongSound();
+        setHelp(msg || 'Chưa đúng rồi, bé thử bóng khác nhé!', true);
+      }
+
+      function handleTargetClick(targetEl) {
+        if (done) return;
+        var targetId = targetEl.getAttribute('data-id');
+        if (targetEl.classList.contains('filled')) {
+          setHelp('Bóng này đã có hình rồi. Bé chọn hình khác nhé!');
+          return;
+        }
+        if (!selectedId) {
+          triggerWrongTarget(targetEl, 'Bé hãy chọn hoặc kéo một mảnh hình ở dưới nhé!');
+          return;
+        }
+
+        if (selectedId === targetId) {
+          placeCorrect(targetEl, selectedId);
+        } else {
+          triggerWrongTarget(targetEl, 'Chưa đúng rồi, bé thử bóng khác nhé!');
+        }
+      }
+
+      function placeCorrect(targetEl, id) {
+        targetEl.classList.add('filled');
+        targetEl.classList.remove('hint', 'drop-hover', 'wrong');
+        var slot = targetEl.querySelector('.slot');
+        slot.innerHTML = svgFor(id, 'piece');
+        var svg = slot.querySelector('svg');
+        if (svg) svg.classList.add('placed-pop');
+        var label = targetEl.querySelector('.label');
+        if (label) label.textContent = nameFor(id);
+
+        var piece = piecesEl.querySelector('.piece[data-id="' + id + '"]');
+        if (piece) {
+          piece.classList.remove('selected', 'dragging');
+          piece.classList.add('placed');
+          piece.setAttribute('aria-hidden', 'true');
+          piece.tabIndex = -1;
+        }
+
+        placedCount += 1;
+        updateScore();
+        selectedId = null;
+
+        var remainingHints = targetsEl.querySelectorAll('.target:not(.filled)');
+        for (var i = 0; i < remainingHints.length; i++) remainingHints[i].classList.remove('hint');
+
+        if (placedCount >= total) {
+          finishGame();
+        } else {
+          playSnapSound();
+          var cheers = [
+            'Đúng rồi! Đó là ' + nameFor(id).toLowerCase() + '! Bé giỏi quá!',
+            'Tuyệt lắm! Tiếp tục nhé!',
+            'Hay quá! Bé xếp đúng rồi!',
+            'Xuất sắc! Chọn hình tiếp theo nào!'
+          ];
+          setHelp(cheers[Math.floor(Math.random() * cheers.length)]);
+        }
+      }
+
+      function findSnapTarget(clientX, clientY, draggedId) {
+        var targets = targetsEl.querySelectorAll('.target:not(.filled)');
+        var bestEl = null;
+        var bestDist = Infinity;
+        var SNAP_PAD = 24;
+        var MAX_SNAP_DIST = 92;
+
+        for (var i = 0; i < targets.length; i++) {
+          var t = targets[i];
+          var r = t.getBoundingClientRect();
+          var cx = r.left + r.width / 2;
+          var cy = r.top + r.height / 2;
+          var dist = Math.hypot(clientX - cx, clientY - cy);
+          var insidePadded = (
+            clientX >= r.left - SNAP_PAD &&
+            clientX <= r.right + SNAP_PAD &&
+            clientY >= r.top - SNAP_PAD &&
+            clientY <= r.bottom + SNAP_PAD
+          );
+          if (insidePadded || dist <= MAX_SNAP_DIST) {
+            var scoreDist = (t.getAttribute('data-id') === draggedId) ? dist - 14 : dist;
+            if (scoreDist < bestDist) {
+              bestDist = scoreDist;
+              bestEl = t;
+            }
+          }
+        }
+        return bestEl;
+      }
+
+      function cleanupDrag() {
+        if (!activeDrag) return;
+        if (activeDrag.ghost && activeDrag.ghost.parentNode) {
+          activeDrag.ghost.parentNode.removeChild(activeDrag.ghost);
+        }
+        if (activeDrag.pieceEl) {
+          activeDrag.pieceEl.classList.remove('dragging');
+          if (activeDrag.pointerId !== null && activeDrag.pieceEl.releasePointerCapture) {
+            try { activeDrag.pieceEl.releasePointerCapture(activeDrag.pointerId); } catch (e) {}
+          }
+        }
+        clearDropHighlights();
+        activeDrag = null;
+      }
+
+      function bindPieceInteractions(btn, shape) {
+        if (window.PointerEvent) {
+          btn.addEventListener('pointerdown', function (e) {
+            if (done || btn.classList.contains('placed')) return;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (activeDrag) return;
+            ensureAudio();
+            activeDrag = {
+              id: shape.id,
+              pieceEl: btn,
+              pointerId: e.pointerId,
+              startX: e.clientX,
+              startY: e.clientY,
+              isDragging: false,
+              ghost: null,
+              hoverTarget: null
+            };
+            if (btn.setPointerCapture) {
+              try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+          });
+
+          btn.addEventListener('pointermove', function (e) {
+            if (!activeDrag || activeDrag.pieceEl !== btn || e.pointerId !== activeDrag.pointerId) return;
+            var dx = e.clientX - activeDrag.startX;
+            var dy = e.clientY - activeDrag.startY;
+            if (!activeDrag.isDragging && Math.hypot(dx, dy) > 8) {
+              activeDrag.isDragging = true;
+              clearSelection();
+              btn.classList.add('dragging');
+              var ghost = document.createElement('div');
+              ghost.className = 'drag-ghost';
+              ghost.innerHTML = svgFor(shape.id, 'piece');
+              document.body.appendChild(ghost);
+              activeDrag.ghost = ghost;
+              playTone(500, 0.05, 'sine', 0.1);
+              setHelp('Kéo ' + shape.name.toLowerCase() + ' vào bóng đúng rồi thả tay nhé!');
+            }
+            if (activeDrag.isDragging && activeDrag.ghost) {
+              activeDrag.ghost.style.left = e.clientX + 'px';
+              activeDrag.ghost.style.top = e.clientY + 'px';
+              var candidate = findSnapTarget(e.clientX, e.clientY, activeDrag.id);
+              if (candidate !== activeDrag.hoverTarget) {
+                clearDropHighlights();
+                if (candidate) candidate.classList.add('drop-hover');
+                activeDrag.hoverTarget = candidate;
+              }
+            }
+          });
+
+          function finishPointer(e, cancelled) {
+            if (!activeDrag || activeDrag.pieceEl !== btn || e.pointerId !== activeDrag.pointerId) return;
+            var wasDragging = activeDrag.isDragging;
+            var draggedId = activeDrag.id;
+            var dropTarget = cancelled ? null : findSnapTarget(e.clientX, e.clientY, draggedId);
+            cleanupDrag();
+            if (cancelled) return;
+
+            if (wasDragging) {
+              if (dropTarget) {
+                if (dropTarget.getAttribute('data-id') === draggedId) {
+                  placeCorrect(dropTarget, draggedId);
+                } else {
+                  triggerWrongTarget(dropTarget, 'Chưa đúng rồi, bé thử bóng khác nhé!');
+                }
+              } else {
+                setHelp('Bé kéo hình vào đúng bóng ở trên nhé!');
+              }
+            } else {
+              selectPiece(draggedId, btn);
+            }
+          }
+
+          btn.addEventListener('pointerup', function (e) { finishPointer(e, false); });
+          btn.addEventListener('pointercancel', function (e) { finishPointer(e, true); });
+
+          btn.addEventListener('click', function (e) {
+            if (e.detail === 0) {
+              selectPiece(shape.id, btn);
+            }
+          });
+        } else {
+          btn.addEventListener('click', function () {
+            selectPiece(shape.id, btn);
+          });
+        }
+      }
+
+      function clearAllTimers() {
+        if (winTimer) {
+          clearTimeout(winTimer);
+          winTimer = null;
+        }
+        for (var i = 0; i < confettiTimers.length; i++) {
+          clearTimeout(confettiTimers[i]);
+        }
+        confettiTimers = [];
+        for (var j = 0; j < soundTimers.length; j++) {
+          clearTimeout(soundTimers[j]);
+        }
+        soundTimers = [];
+        var oldConfetti = document.querySelectorAll('.confetti');
+        for (var k = 0; k < oldConfetti.length; k++) {
+          if (oldConfetti[k].parentNode) oldConfetti[k].parentNode.removeChild(oldConfetti[k]);
+        }
+      }
+
+      function finishGame() {
+        done = true;
+        clearSelection();
+        cleanupDrag();
+        var sc = currentSet();
+        solvedSets[sc.id] = true;
+        updateSetTabs();
+        setHelp('Bé đã xếp xong hết bộ ' + sc.name + ' rồi. Tuyệt vời!');
+        winMessage.textContent = 'Bé đã xếp đúng hết bộ ' + sc.emoji + ' ' + sc.name + '! Thử bộ tiếp theo nhé!';
+        saveProgress();
+        playWinMelody();
+        launchConfetti();
+        winTimer = setTimeout(function () {
+          winOverlay.classList.add('show');
+        }, 450);
+      }
+
+      function saveProgress() {
+        try {
+          var data = {};
+          var raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            try {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                data = parsed;
+              }
+            } catch (e) { data = {}; }
+          }
+          data[GAME_ID] = true;
+          localStorage.setItem(STORE_KEY, JSON.stringify(data));
+          savedBadge.textContent = 'Đã lưu kết quả của bé';
+          savedBadge.style.display = 'inline-block';
+        } catch (err) {
+          savedBadge.textContent = 'Bé đã hoàn thành trò chơi!';
+          savedBadge.style.display = 'inline-block';
+        }
+      }
+
+      function launchConfetti() {
+        var colors = ['#FF8A80', '#FFD54F', '#81D4FA', '#A5D6A7', '#CE93D8', '#FFCC80', '#F48FB1'];
+        var count = 36;
+        for (var i = 0; i < count; i++) {
+          (function (index) {
+            var t1 = setTimeout(function () {
+              var el = document.createElement('div');
+              el.className = 'confetti';
+              var size = 8 + Math.random() * 10;
+              el.style.left = (Math.random() * 100) + 'vw';
+              el.style.width = size + 'px';
+              el.style.height = (size * 1.4) + 'px';
+              el.style.background = colors[index % colors.length];
+              el.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+              el.style.animationDelay = (Math.random() * 0.2) + 's';
+              document.body.appendChild(el);
+              var t2 = setTimeout(function () {
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+              }, 4500);
+              confettiTimers.push(t2);
+            }, index * 40);
+            confettiTimers.push(t1);
+          })(i);
+        }
+      }
+
+      function buildBoard() {
+        clearAllTimers();
+        cleanupDrag();
+        var items = currentSet().items;
+        total = items.length;
+        targetsEl.innerHTML = '';
+        piecesEl.innerHTML = '';
+        selectedId = null;
+        placedCount = 0;
+        done = false;
+        winOverlay.classList.remove('show');
+        updateScore();
+        updateSetTabs();
+        setHelp('Bé hãy kéo một hình lên bóng giống nó, hoặc chạm chọn nhé!');
+
+        var targetOrder = shuffle(items.slice());
+        var pieceOrder = shuffle(items.slice());
+
+        targetOrder.forEach(function (shape) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'target';
+          btn.setAttribute('data-id', shape.id);
+          btn.setAttribute('aria-label', 'Bóng ' + shape.name);
+          btn.innerHTML =
+            '<div class="slot">' + svgFor(shape.id, 'shadow') + '</div>' +
+            '<div class="label" aria-hidden="true"></div>';
+          btn.addEventListener('click', function () { handleTargetClick(btn); });
+          targetsEl.appendChild(btn);
+        });
+
+        pieceOrder.forEach(function (shape) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'piece';
+          btn.setAttribute('data-id', shape.id);
+          btn.setAttribute('aria-label', 'Mảnh ' + shape.name);
+          btn.innerHTML =
+            '<div class="shape-wrap">' + svgFor(shape.id, 'piece') + '</div>' +
+            '<div class="label">' + escapeHtml(shape.name) + '</div>';
+          bindPieceInteractions(btn, shape);
+          piecesEl.appendChild(btn);
+        });
+      }
+
+      function goToNextSet() {
+        currentSetIdx = (currentSetIdx + 1) % SETS.length;
+        playTone(580, 0.08, 'sine', 0.12);
+        buildBoard();
+        var activeTab = setTabsEl.querySelector('.set-tab[aria-pressed="true"]');
+        if (activeTab && activeTab.scrollIntoView) {
+          try { activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+        }
+      }
+
+      replayBtn.addEventListener('click', function () {
+        playTone(520, 0.08, 'sine', 0.12);
+        buildBoard();
+      });
+      replayBtn2.addEventListener('click', function () {
+        playTone(520, 0.08, 'sine', 0.12);
+        buildBoard();
+      });
+      nextSetBtn.addEventListener('click', goToNextSet);
+      nextSetBtn2.addEventListener('click', goToNextSet);
+      soundBtn.addEventListener('click', toggleSound);
+
+      buildSetTabs();
+      buildBoard();
+    })();
+  </script>
+</body>
+</html>

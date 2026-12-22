@@ -1,0 +1,1702 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dán sticker trang trí - Nghệ Thuật Cho Bé</title>
+  <style>
+    :root{
+      --panel:#fffaf0; --ink:#2f3a4a; --accent:#ff8fb1; --accent2:#ffcf5a;
+      --good:#4ecb71; --shadow:0 8px 24px rgba(40,60,90,.15);
+      --radius:22px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;}
+    body{
+      font-family:"Baloo 2","Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#fff6d9 0%, #ffeec2 100%);
+      min-height:100%;
+      overflow-x:hidden;
+      touch-action:manipulation;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:12px 12px 28px;}
+    .top{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin-bottom:10px;flex-wrap:wrap;
+    }
+    .top-right{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;}
+    .back{
+      display:inline-flex;align-items:center;gap:6px;
+      background:#fff;border:3px solid #ffd7a6;color:#6a4a2a;
+      padding:8px 14px;border-radius:999px;font-size:15px;font-weight:800;
+      text-decoration:none;box-shadow:var(--shadow);min-height:44px;
+      touch-action:manipulation;
+    }
+    .back:active{transform:scale(.97)}
+    .sound-btn{
+      appearance:none;background:#fff;border:3px solid #ffd7a6;color:#6a4a2a;
+      border-radius:999px;min-width:44px;min-height:44px;padding:0 11px;font-size:20px;line-height:1;
+      display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+      box-shadow:var(--shadow);touch-action:manipulation;
+    }
+    .sound-btn:active{transform:scale(.96)}
+    .sound-btn[aria-pressed="false"]{opacity:.7;background:#f7f1e6;}
+    .title{
+      flex:1 1 220px;min-width:0;text-align:center;
+      font-size:clamp(20px,4.5vw,34px);font-weight:900;line-height:1.1;
+      color:#5a3b7a;text-shadow:2px 2px 0 #fff;
+      margin:2px 0;order:3;
+    }
+    @media (min-width:640px){.title{order:0;}}
+    .badge{
+      background:#fff;border:3px solid #ffd7a6;color:#b06a2a;
+      padding:7px 12px;border-radius:999px;font-weight:800;font-size:15px;
+      box-shadow:var(--shadow);white-space:nowrap;min-height:44px;
+      display:inline-flex;align-items:center;
+    }
+
+    .board{
+      background:var(--panel);border-radius:26px;padding:12px;
+      box-shadow:var(--shadow);border:4px solid #ffe0a8;
+    }
+    .hint{
+      text-align:center;
+      font-size:clamp(14px,2.8vw,17px);font-weight:800;
+      color:#6a5a7a;margin:0 0 8px;
+    }
+    .hint .step{display:inline-block;background:#fff0a8;color:#7a5a10;padding:1px 9px;border-radius:999px;margin:0 3px;}
+
+    /* Scene theme switcher */
+    .switcher-label{
+      font-size:13px;font-weight:900;color:#8a5a3a;margin:0 4px 5px;
+    }
+    .scene-switcher{
+      display:flex;gap:7px;overflow-x:auto;padding:2px 2px 7px;margin-bottom:8px;
+      -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+    }
+    .scene-switcher::-webkit-scrollbar{height:7px}
+    .scene-switcher::-webkit-scrollbar-thumb{background:#f2d7a5;border-radius:99px}
+    @media (min-width:740px){
+      .scene-switcher{flex-wrap:wrap;justify-content:center;overflow-x:visible;}
+    }
+    .bg-btn{
+      appearance:none;flex:0 0 auto;border:2.5px solid #f2d7a5;background:#fff;color:#6a4a2a;
+      border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:800;
+      cursor:pointer;min-height:40px;touch-action:manipulation;white-space:nowrap;
+      scroll-snap-align:start;display:inline-flex;align-items:center;gap:5px;
+      transition:transform .08s, border-color .15s, background .15s;
+    }
+    .bg-btn:active{transform:scale(.96)}
+    .bg-btn[aria-pressed="true"]{
+      background:linear-gradient(180deg,#fff3d1,#ffe5a6);
+      border-color:#ff9f5a;color:#7a4000;
+      box-shadow:0 3px 10px rgba(255,159,90,.24);
+    }
+
+    /* Scene */
+    .scene-wrap{
+      position:relative;width:100%;border-radius:22px;overflow:hidden;
+      border:5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.12);
+      background:#bfe9ff;
+      touch-action:none;
+      user-select:none;-webkit-user-select:none;
+    }
+    .scene{
+      position:relative;width:100%;aspect-ratio:4/3;
+      cursor:crosshair;overflow:hidden;
+      touch-action:none;
+      -webkit-user-select:none;user-select:none;
+    }
+    .scene-bg{
+      position:absolute;inset:0;width:100%;height:100%;display:block;
+      pointer-events:none;z-index:1;
+    }
+    .scene *{ -webkit-user-select:none;user-select:none; }
+
+    /* placed stickers */
+    .placed{
+      position:absolute;transform:translate(-50%,-50%);
+      font-size:clamp(32px,6.8vw,62px);line-height:1;
+      filter:drop-shadow(0 4px 4px rgba(0,0,0,.22));
+      cursor:grab;user-select:none;
+      padding:6px;border-radius:18px;
+      border:3px dashed transparent;
+      transition:border-color .12s ease, background .12s ease;
+      animation:pop .18s ease-out;
+      touch-action:none;
+      z-index:5;
+    }
+    .placed.active{
+      border-color:#ff6b9d;
+      background:rgba(255,255,255,.45);
+      box-shadow:0 0 0 3px rgba(255,107,157,.22);
+      z-index:12;
+    }
+    .placed.dragging{
+      cursor:grabbing;
+      z-index:20;
+    }
+    @keyframes pop{from{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:.4}to{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+
+    .scene-hint{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      background:rgba(255,255,255,.9);color:#6a4a7a;padding:10px 18px;border-radius:999px;
+      font-weight:800;font-size:clamp(14px,3vw,20px);pointer-events:none;
+      border:2px dashed #d8b4fe;text-align:center;z-index:3;
+      box-shadow:0 4px 14px rgba(0,0,0,.1);
+    }
+    .scene-hint.hide{display:none;}
+
+    /* Pack tabs & Size bar */
+    .tray-header{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+      margin:12px 4px 6px;
+    }
+    .tray-title{
+      font-size:17px;font-weight:900;color:#6a4a7a;
+      display:flex;align-items:center;gap:6px;
+    }
+    .size-group{
+      display:inline-flex;align-items:center;gap:5px;
+      background:#fff;border:2px solid #f2d7a5;border-radius:999px;padding:3px 6px;
+    }
+    .size-label{font-size:12px;font-weight:800;color:#8a6a4a;padding:0 4px;}
+    .size-btn{
+      appearance:none;border:0;background:transparent;color:#6a4a2a;
+      border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:800;
+      cursor:pointer;min-height:30px;touch-action:manipulation;
+    }
+    .size-btn[aria-pressed="true"]{
+      background:#ff8fb1;color:#fff;
+    }
+
+    .pack-tabs{
+      display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:4px;
+      -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+    }
+    .pack-tabs::-webkit-scrollbar{height:6px}
+    .pack-tabs::-webkit-scrollbar-thumb{background:#f2c6d4;border-radius:99px}
+    @media (min-width:700px){
+      .pack-tabs{flex-wrap:wrap;justify-content:center;overflow-x:visible;}
+    }
+    .pack-tab{
+      appearance:none;flex:0 0 auto;border:2.5px solid #f5d0de;background:#fff;color:#6a4a68;
+      border-radius:14px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:800;
+      cursor:pointer;min-height:40px;white-space:nowrap;scroll-snap-align:start;
+      display:inline-flex;align-items:center;gap:5px;touch-action:manipulation;
+    }
+    .pack-tab:active{transform:scale(.96)}
+    .pack-tab[aria-pressed="true"]{
+      background:linear-gradient(180deg,#fff0f6,#ffd9e8);
+      border-color:#ff7aa5;color:#8c2448;
+      box-shadow:0 3px 10px rgba(255,122,165,.22);
+    }
+
+    .tray{
+      display:flex;gap:8px;overflow-x:auto;padding:6px 4px 8px;
+      scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    }
+    .tray::-webkit-scrollbar{height:8px}
+    .tray::-webkit-scrollbar-thumb{background:#f2d7a5;border-radius:99px}
+    .sticker-btn{
+      flex:0 0 auto;width:78px;min-height:84px;border-radius:18px;padding:6px 4px 5px;
+      border:3px solid #ffe2b8;background:#fff;box-shadow:0 4px 0 #f2d7a5;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+      cursor:pointer;position:relative;scroll-snap-align:start;
+      transition:transform .08s;
+      touch-action:manipulation;user-select:none;-webkit-user-select:none;
+      font-family:inherit;
+    }
+    .sticker-btn .emo{font-size:36px;line-height:1.05;}
+    .sticker-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #f2d7a5}
+    .sticker-btn.selected{
+      border-color:#ff8fb1;background:#fff3f7;
+      box-shadow:0 0 0 3px rgba(255,143,177,.25), 0 4px 0 #f2b8cc;
+      transform:translateY(-3px);
+    }
+    .sticker-btn .label{
+      font-size:10px;font-weight:800;color:#8c6a78;
+      white-space:normal;line-height:1.15;text-align:center;
+      max-width:100%;overflow-wrap:break-word;
+      pointer-events:none;
+    }
+
+    /* Actions */
+    .actions{
+      display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center;
+    }
+    .btn{
+      border:none;border-radius:16px;padding:11px 16px;font-size:16px;font-weight:900;
+      font-family:inherit;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.08);
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+      touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    }
+    .btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+    .btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none;}
+    .btn-del-sel{background:#ffebf0;color:#b83b5e;border:3px solid #ffc2d4;}
+    .btn-undo{background:#fff0c9;color:#8a5a10;border:3px solid #ffd98a;}
+    .btn-clear{background:#ffe3e3;color:#b04a4a;border:3px solid #ffbcbc;}
+    .btn-save{background:#e3f6ff;color:#1b6ca8;border:3px solid #9fdcff;}
+    .btn-done{
+      background:linear-gradient(180deg,#7ee68f,#45c463);color:#fff;
+      border:3px solid #3ab058;font-size:19px;padding:12px 22px;
+      text-shadow:0 1px 0 rgba(0,0,0,.15);
+    }
+    .status{
+      text-align:center;margin-top:10px;font-size:15px;font-weight:800;color:#7a6a8a;min-height:22px;
+    }
+
+    /* Praise overlay */
+    .overlay{
+      position:fixed;inset:0;background:rgba(60,40,80,.35);
+      display:none;align-items:center;justify-content:center;padding:20px;z-index:50;
+    }
+    .overlay.show{display:flex;}
+    .modal{
+      background:#fffaf2;border-radius:30px;padding:26px 20px;max-width:420px;width:100%;
+      text-align:center;border:5px solid #ffd98a;box-shadow:0 20px 50px rgba(0,0,0,.2);
+      animation:modalPop .25s ease-out;
+    }
+    @keyframes modalPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+    .modal .big{font-size:66px;line-height:1;margin-bottom:6px;}
+    .modal h2{margin:6px 0 8px;font-size:clamp(26px,6vw,38px);color:#ff7aa5;}
+    .modal p{margin:0 0 18px;font-size:19px;color:#6a5a7a;font-weight:700;line-height:1.45;}
+    .modal-actions{display:flex;flex-direction:column;gap:10px;}
+    .modal .btn{width:100%;justify-content:center;}
+
+    @media (min-width:700px){
+      .tray{flex-wrap:wrap;overflow:visible;justify-content:center;}
+      .sticker-btn{width:84px;min-height:90px;}
+      .sticker-btn .emo{font-size:40px;}
+      .sticker-btn .label{font-size:11px;}
+    }
+    @media (max-width:420px){
+      .wrap{padding:8px 8px 24px;}
+      .board{padding:10px;border-radius:20px;}
+      .btn{font-size:14px;padding:10px 12px;min-height:44px;flex:1 1 calc(50% - 6px);}
+      .btn-done{flex:1 1 100%;font-size:18px;}
+      .bg-btn,.pack-tab{font-size:12.5px;padding:6px 10px;min-height:36px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="../index.html#games" aria-label="Quay lại danh sách trò chơi">⬅️ Trò chơi</a>
+      <div class="title">🌈 Dán sticker trang trí</div>
+      <div class="top-right">
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Tắt âm thanh" aria-pressed="true">🔊</button>
+        <div class="badge" id="countBadge">0 sticker</div>
+      </div>
+    </div>
+
+    <div class="board">
+      <p class="hint"><span class="step">1</span> Chọn cảnh nền & sticker <span class="step">2</span> Chạm tranh để dán • Kéo để di chuyển</p>
+
+      <div class="switcher-label">🖼️ Chọn cảnh nền (8 khung cảnh):</div>
+      <div class="scene-switcher" id="sceneSwitcher" role="group" aria-label="Chọn cảnh nền"></div>
+
+      <div class="scene-wrap">
+        <div class="scene" id="scene" aria-label="Bức tranh để dán và kéo sticker">
+          <canvas class="scene-bg" id="sceneBg" width="1200" height="900" aria-hidden="true"></canvas>
+          <div class="scene-hint" id="sceneHint">Chạm vào đây để dán nhé! 👆</div>
+        </div>
+      </div>
+
+      <div class="tray-header">
+        <div class="tray-title">🧺 Khay sticker của con</div>
+        <div class="size-group" role="group" aria-label="Chọn cỡ sticker">
+          <span class="size-label">Cỡ hình:</span>
+          <button class="size-btn" type="button" data-scale="0.72" aria-pressed="false">Nhỏ</button>
+          <button class="size-btn" type="button" data-scale="1" aria-pressed="true">Vừa</button>
+          <button class="size-btn" type="button" data-scale="1.38" aria-pressed="false">To</button>
+        </div>
+      </div>
+
+      <div class="pack-tabs" id="packTabs" role="group" aria-label="Chọn bộ sticker"></div>
+      <div class="tray" id="tray" aria-label="Khay sticker"></div>
+
+      <div class="actions">
+        <button class="btn btn-del-sel" id="btnDeleteSel" type="button" disabled>🗑️ Xóa hình đang chọn</button>
+        <button class="btn btn-undo" id="btnUndo" type="button">↩️ Xóa cái cuối</button>
+        <button class="btn btn-clear" id="btnClear" type="button">🧹 Xóa hết</button>
+        <button class="btn btn-save" id="btnSave" type="button">💾 Lưu tranh</button>
+        <button class="btn btn-done" id="btnDone" type="button">🌟 Con xong rồi!</button>
+      </div>
+      <div class="status" id="status" aria-live="polite">Mẹo: chạm tranh để dán, kéo sticker để dời chỗ nhé!</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Khen ngợi">
+    <div class="modal">
+      <div class="big">🎉</div>
+      <h2>Giỏi lắm!</h2>
+      <p id="praiseText">Con trang trí thật đẹp! Bức tranh của con rực rỡ quá nè!</p>
+      <div class="modal-actions">
+        <button class="btn btn-save" id="btnModalSave" type="button">💾 Lưu tranh về máy</button>
+        <button class="btn btn-done" id="btnPlayMore" type="button">Dán thêm nữa!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'art-kids-games-v1';
+      var GAME_KEY = 'dan-sticker';
+
+      var THEMES = [
+        { id: 'sunny',   emoji: '☀️', name: 'Đồng cỏ' },
+        { id: 'rainbow', emoji: '🌈', name: 'Cầu vồng' },
+        { id: 'beach',   emoji: '🏖️', name: 'Bãi biển' },
+        { id: 'ocean',   emoji: '🐠', name: 'Đại dương' },
+        { id: 'space',   emoji: '🚀', name: 'Vũ trụ' },
+        { id: 'forest',  emoji: '🌲', name: 'Khu rừng' },
+        { id: 'party',   emoji: '🎂', name: 'Sinh nhật' },
+        { id: 'winter',  emoji: '❄️', name: 'Đêm tuyết' }
+      ];
+
+      var STICKER_PACKS = [
+        {
+          id: 'nature',
+          emoji: '🌸',
+          name: 'Thiên nhiên',
+          items: [
+            { emoji: '☀️', name: 'Mặt trời' },
+            { emoji: '☁️', name: 'Mây trắng' },
+            { emoji: '🌈', name: 'Cầu vồng' },
+            { emoji: '🌸', name: 'Hoa đào' },
+            { emoji: '🌻', name: 'Hướng dương' },
+            { emoji: '🌷', name: 'Hoa tulip' },
+            { emoji: '🌳', name: 'Cây xanh' },
+            { emoji: '🍄', name: 'Nấm đỏ' },
+            { emoji: '🌴', name: 'Cây dừa' },
+            { emoji: '❄️', name: 'Bông tuyết' }
+          ]
+        },
+        {
+          id: 'animals',
+          emoji: '🐾',
+          name: 'Động vật',
+          items: [
+            { emoji: '🐱', name: 'Mèo con' },
+            { emoji: '🐶', name: 'Cún con' },
+            { emoji: '🐰', name: 'Thỏ trắng' },
+            { emoji: '🦋', name: 'Con bướm' },
+            { emoji: '🐞', name: 'Bọ rùa' },
+            { emoji: '🐦', name: 'Chim nhỏ' },
+            { emoji: '🐳', name: 'Cá voi' },
+            { emoji: '🐠', name: 'Cá biển' },
+            { emoji: '🦕', name: 'Khủng long' },
+            { emoji: '🦄', name: 'Kỳ lân' }
+          ]
+        },
+        {
+          id: 'vehicles',
+          emoji: '🚀',
+          name: 'Xe & Vũ trụ',
+          items: [
+            { emoji: '🚗', name: 'Ô tô đỏ' },
+            { emoji: '🚌', name: 'Xe buýt' },
+            { emoji: '🚒', name: 'Cứu hỏa' },
+            { emoji: '🚂', name: 'Tàu hỏa' },
+            { emoji: '✈️', name: 'Máy bay' },
+            { emoji: '🚀', name: 'Tên lửa' },
+            { emoji: '🛸', name: 'Đĩa bay' },
+            { emoji: '⛵', name: 'Thuyền buồm' },
+            { emoji: '🪐', name: 'Sao Thổ' },
+            { emoji: '🌙', name: 'Mặt trăng' }
+          ]
+        },
+        {
+          id: 'party',
+          emoji: '🎂',
+          name: 'Đồ ăn & Tiệc',
+          items: [
+            { emoji: '🎂', name: 'Bánh kem' },
+            { emoji: '🎈', name: 'Bóng bay' },
+            { emoji: '🎁', name: 'Hộp quà' },
+            { emoji: '🍦', name: 'Kem ốc quế' },
+            { emoji: '🍓', name: 'Dâu tây' },
+            { emoji: '🍉', name: 'Dưa hấu' },
+            { emoji: '🧁', name: 'Bánh nhỏ' },
+            { emoji: '🍭', name: 'Kẹo mút' },
+            { emoji: '👑', name: 'Vương miện' },
+            { emoji: '🎉', name: 'Pháo giấy' }
+          ]
+        },
+        {
+          id: 'decor',
+          emoji: '✨',
+          name: 'Trang trí',
+          items: [
+            { emoji: '⭐', name: 'Ngôi sao' },
+            { emoji: '🌟', name: 'Sao sáng' },
+            { emoji: '💖', name: 'Trái tim' },
+            { emoji: '🏠', name: 'Ngôi nhà' },
+            { emoji: '🏰', name: 'Lâu đài' },
+            { emoji: '⛄', name: 'Người tuyết' },
+            { emoji: '🧸', name: 'Gấu bông' },
+            { emoji: '🎸', name: 'Đàn ghi-ta' },
+            { emoji: '⚽', name: 'Quả bóng' },
+            { emoji: '🎀', name: 'Nơ hồng' }
+          ]
+        }
+      ];
+
+      var PRAISES = [
+        'Con trang trí thật đẹp! Bức tranh của con rực rỡ quá nè!',
+        'Tuyệt quá! Con có đôi tay sáng tạo thật đấy!',
+        'Ôi, đẹp lung linh luôn! Con làm giỏi lắm!',
+        'Bức tranh của con đáng yêu quá trời! Cố lên nhé!',
+        'Con là nghệ sĩ nhỏ siêu giỏi! Thật tuyệt vời!'
+      ];
+
+      var currentPackIdx = 0;
+      var selected = STICKER_PACKS[0].items[0].emoji;
+      var currentScale = 1;
+      var currentTheme = 'sunny';
+      var placed = []; // { el, emoji, x, y, scale }
+      var selectedPlaced = null;
+      var dragState = null;
+
+      var confettiTimers = [];
+      var soundTimers = [];
+
+      var scene = document.getElementById('scene');
+      var sceneBg = document.getElementById('sceneBg');
+      var sceneSwitcher = document.getElementById('sceneSwitcher');
+      var packTabsEl = document.getElementById('packTabs');
+      var tray = document.getElementById('tray');
+      var status = document.getElementById('status');
+      var countBadge = document.getElementById('countBadge');
+      var sceneHint = document.getElementById('sceneHint');
+      var overlay = document.getElementById('overlay');
+      var praiseText = document.getElementById('praiseText');
+      var btnDeleteSel = document.getElementById('btnDeleteSel');
+      var soundBtn = document.getElementById('soundBtn');
+
+      // Safe WebAudio helper
+      var audioCtx = null;
+      var soundOn = true;
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function playTone(freq, dur, type, vol) {
+        if (!soundOn) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          var o = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          o.type = type || 'sine';
+          o.frequency.value = freq;
+          var t = audioCtx.currentTime;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(t);
+          o.stop(t + dur + 0.025);
+        } catch (e) {}
+      }
+
+      function clearSoundTimers() {
+        for (var i = 0; i < soundTimers.length; i++) {
+          clearTimeout(soundTimers[i]);
+        }
+        soundTimers = [];
+      }
+
+      function playMelody() {
+        clearSoundTimers();
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) {
+          (function (n, delay) {
+            var id = setTimeout(function () { playTone(n, 0.14, 'triangle', 0.14); }, delay);
+            soundTimers.push(id);
+          })(notes[i], i * 130);
+        }
+      }
+
+      function toggleSound() {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? '🔊' : '🔇';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
+        if (soundOn) playTone(620, 0.07, 'sine', 0.11);
+      }
+
+      // ================================================================
+      // SHARED CANVAS BACKGROUND RENDERER (Live scene + PNG export = 100% match!)
+      // ================================================================
+      function fillRoundRect(ctx, x, y, w, h, r) {
+        var radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawCloud(ctx, x, y, w, h, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha || 1;
+        ctx.fillStyle = '#ffffff';
+        fillRoundRect(ctx, x, y, w, h, h / 2);
+        ctx.beginPath();
+        ctx.arc(x + w * 0.30, y + h * 0.14, h * 0.62, 0, Math.PI * 2);
+        ctx.arc(x + w * 0.64, y + h * 0.24, h * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSun(ctx, cx, cy, r) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 232, 120, 0.34)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.32, 0, Math.PI * 2);
+        ctx.fill();
+        // Rays
+        ctx.strokeStyle = 'rgba(255, 224, 102, 0.72)';
+        ctx.lineWidth = r * 0.12;
+        ctx.lineCap = 'round';
+        for (var i = 0; i < 12; i++) {
+          var a = (i * Math.PI * 2) / 12;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * r * 1.12, cy + Math.sin(a) * r * 1.12);
+          ctx.lineTo(cx + Math.cos(a) * r * 1.44, cy + Math.sin(a) * r * 1.44);
+          ctx.stroke();
+        }
+        var g = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
+        g.addColorStop(0, '#fff9a8');
+        g.addColorStop(0.6, '#ffd54a');
+        g.addColorStop(1, '#ffbf2f');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMeadowBase(ctx, W, H, isRainbow) {
+        // Sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.57);
+        if (isRainbow) {
+          sky.addColorStop(0, '#c8e7ff');
+          sky.addColorStop(1, '#f7e6ff');
+        } else {
+          sky.addColorStop(0, '#b8e8ff');
+          sky.addColorStop(1, '#e1f7ff');
+        }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.58);
+
+        if (isRainbow) {
+          var bands = [
+            { r: 448, color: 'rgba(255,107,107,0.82)' },
+            { r: 414, color: 'rgba(255,169,77,0.84)' },
+            { r: 380, color: 'rgba(255,224,102,0.86)' },
+            { r: 346, color: 'rgba(105,219,124,0.82)' },
+            { r: 312, color: 'rgba(116,192,252,0.82)' },
+            { r: 278, color: 'rgba(177,151,252,0.80)' }
+          ];
+          ctx.save();
+          ctx.lineWidth = 36;
+          for (var b = 0; b < bands.length; b++) {
+            ctx.beginPath();
+            ctx.strokeStyle = bands[b].color;
+            ctx.arc(W * 0.5, H * 0.56, bands[b].r, Math.PI, 0, false);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        drawSun(ctx, W * 0.13, H * 0.16, W * 0.068);
+        drawCloud(ctx, W * 0.28, H * 0.12, W * 0.21, H * 0.082, 0.98);
+        drawCloud(ctx, W * 0.72, H * 0.17, W * 0.18, H * 0.070, 0.98);
+        drawCloud(ctx, W * 0.56, H * 0.06, W * 0.14, H * 0.055, 0.9);
+
+        // Hills
+        ctx.fillStyle = '#7ed957';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.22, H * 0.60, W * 0.32, H * 0.23, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#67c94a';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.80, H * 0.58, W * 0.29, H * 0.20, 0, Math.PI, 0);
+        ctx.fill();
+
+        // Grass
+        var grass = ctx.createLinearGradient(0, H * 0.55, 0, H);
+        grass.addColorStop(0, '#9be36f');
+        grass.addColorStop(1, '#4fbe57');
+        ctx.fillStyle = grass;
+        ctx.fillRect(0, H * 0.55, W, H * 0.45);
+
+        // Winding path
+        var pathGrad = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        pathGrad.addColorStop(0, '#ffe8aa');
+        pathGrad.addColorStop(1, '#f3c97a');
+        ctx.fillStyle = pathGrad;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.46, H * 0.60);
+        ctx.quadraticCurveTo(W * 0.52, H * 0.76, W * 0.64, H);
+        ctx.lineTo(W * 0.36, H);
+        ctx.quadraticCurveTo(W * 0.44, H * 0.76, W * 0.46, H * 0.60);
+        ctx.closePath();
+        ctx.fill();
+
+        // Decorative wildflowers
+        var fls = [
+          { x: 0.12, y: 0.86, c: '#ff9ec7' },
+          { x: 0.24, y: 0.91, c: '#fff066' },
+          { x: 0.84, y: 0.88, c: '#ffa6d5' },
+          { x: 0.72, y: 0.92, c: '#ffffff' }
+        ];
+        for (var f = 0; f < fls.length; f++) {
+          var fx = W * fls[f].x;
+          var fy = H * fls[f].y;
+          ctx.strokeStyle = '#3f9e46';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(fx, fy);
+          ctx.lineTo(fx, fy + 28);
+          ctx.stroke();
+          ctx.fillStyle = fls[f].c;
+          for (var p = 0; p < 5; p++) {
+            var pa = (p * Math.PI * 2) / 5;
+            ctx.beginPath();
+            ctx.arc(fx + Math.cos(pa) * 11, fy + Math.sin(pa) * 11, 8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#ffd54f';
+          ctx.beginPath();
+          ctx.arc(fx, fy, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawBeachScene(ctx, W, H) {
+        // Warm tropical sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.50);
+        sky.addColorStop(0, '#7dd3fc');
+        sky.addColorStop(1, '#e0f7ff');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.50);
+
+        drawSun(ctx, W * 0.84, H * 0.16, W * 0.065);
+        drawCloud(ctx, W * 0.16, H * 0.12, W * 0.20, H * 0.075, 0.95);
+        drawCloud(ctx, W * 0.50, H * 0.08, W * 0.16, H * 0.06, 0.9);
+
+        // Turquoise sea
+        var sea = ctx.createLinearGradient(0, H * 0.48, 0, H * 0.70);
+        sea.addColorStop(0, '#0ea5e9');
+        sea.addColorStop(1, '#38d9e8');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, H * 0.48, W, H * 0.24);
+
+        // Shimmering wave lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        for (var wy = 0; wy < 3; wy++) {
+          ctx.beginPath();
+          var yPos = H * (0.53 + wy * 0.055);
+          for (var wx = 0; wx <= W; wx += 90) {
+            ctx.moveTo(wx + 12, yPos);
+            ctx.quadraticCurveTo(wx + 36, yPos - 10, wx + 60, yPos);
+          }
+          ctx.stroke();
+        }
+
+        // Golden sand beach curve
+        var sand = ctx.createLinearGradient(0, H * 0.65, 0, H);
+        sand.addColorStop(0, '#fde68a');
+        sand.addColorStop(1, '#f5c26b');
+        ctx.fillStyle = sand;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.66);
+        ctx.quadraticCurveTo(W * 0.35, H * 0.60, W * 0.72, H * 0.68);
+        ctx.quadraticCurveTo(W * 0.88, H * 0.71, W, H * 0.66);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // White foam edge
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.66);
+        ctx.quadraticCurveTo(W * 0.35, H * 0.60, W * 0.72, H * 0.68);
+        ctx.quadraticCurveTo(W * 0.88, H * 0.71, W, H * 0.66);
+        ctx.stroke();
+
+        // Leaning Palm Tree on left
+        ctx.save();
+        ctx.strokeStyle = '#9c6644';
+        ctx.lineWidth = 34;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.08, H * 0.88);
+        ctx.quadraticCurveTo(W * 0.06, H * 0.56, W * 0.17, H * 0.31);
+        ctx.stroke();
+        // Palm fronds
+        var fx = W * 0.17, fy = H * 0.30;
+        var fronds = [
+          [-150, -30, -190, 45],
+          [-120, -90, -165, -45],
+          [20, -110, 120, -95],
+          [110, -40, 185, 25],
+          [75, 10, 130, 88]
+        ];
+        ctx.fillStyle = '#38b000';
+        for (var i = 0; i < fronds.length; i++) {
+          var f = fronds[i];
+          ctx.beginPath();
+          ctx.moveTo(fx, fy);
+          ctx.quadraticCurveTo(fx + f[0], fy + f[1], fx + f[2], fy + f[3]);
+          ctx.quadraticCurveTo(fx + f[0] * 0.6, fy + f[1] * 0.4 + 26, fx, fy + 10);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Coconuts
+        ctx.fillStyle = '#6f4518';
+        ctx.beginPath();
+        ctx.arc(fx - 12, fy + 18, 16, 0, Math.PI * 2);
+        ctx.arc(fx + 14, fy + 22, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Starfish on sand
+        ctx.save();
+        ctx.translate(W * 0.80, H * 0.86);
+        ctx.fillStyle = '#ff6b6b';
+        ctx.beginPath();
+        for (var s = 0; s < 10; s++) {
+          var sr = s % 2 === 0 ? 32 : 13;
+          var sa = (s * Math.PI) / 5 - Math.PI / 2;
+          if (s === 0) ctx.moveTo(Math.cos(sa) * sr, Math.sin(sa) * sr);
+          else ctx.lineTo(Math.cos(sa) * sr, Math.sin(sa) * sr);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawOceanScene(ctx, W, H) {
+        var bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#38bdf8');
+        bg.addColorStop(0.55, '#0284c7');
+        bg.addColorStop(1, '#1e3a8a');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sunbeams from surface
+        ctx.save();
+        ctx.fillStyle = 'rgba(224, 247, 255, 0.14)';
+        var rays = [
+          [160, 0, 290, 0, 440, H * 0.78, 80, H * 0.78],
+          [520, 0, 680, 0, 820, H * 0.82, 460, H * 0.82],
+          [860, 0, 990, 0, 1140, H * 0.72, 820, H * 0.72]
+        ];
+        for (var r = 0; r < rays.length; r++) {
+          ctx.beginPath();
+          ctx.moveTo(rays[r][0], rays[r][1]);
+          ctx.lineTo(rays[r][2], rays[r][3]);
+          ctx.lineTo(rays[r][4], rays[r][5]);
+          ctx.lineTo(rays[r][6], rays[r][7]);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Seabed sand
+        var bed = ctx.createLinearGradient(0, H * 0.78, 0, H);
+        bed.addColorStop(0, '#f3d088');
+        bed.addColorStop(1, '#d9a854');
+        ctx.fillStyle = bed;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.82);
+        ctx.quadraticCurveTo(W * 0.30, H * 0.75, W * 0.62, H * 0.83);
+        ctx.quadraticCurveTo(W * 0.84, H * 0.88, W, H * 0.80);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // Seaweed strands left & right
+        function drawKelp(kx, kh, col) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 22;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(kx, H * 0.90);
+          ctx.bezierCurveTo(kx - 36, H * 0.90 - kh * 0.35, kx + 36, H * 0.90 - kh * 0.68, kx - 10, H * 0.90 - kh);
+          ctx.stroke();
+        }
+        drawKelp(W * 0.08, 250, '#10b981');
+        drawKelp(W * 0.14, 190, '#34d399');
+        drawKelp(W * 0.88, 240, '#10b981');
+        drawKelp(W * 0.93, 180, '#34d399');
+
+        // Colorful Corals
+        function drawCoral(cx, cy, col) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 20;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx, cy - 115);
+          ctx.moveTo(cx, cy - 45);
+          ctx.lineTo(cx - 46, cy - 95);
+          ctx.moveTo(cx, cy - 62);
+          ctx.lineTo(cx + 46, cy - 108);
+          ctx.stroke();
+        }
+        drawCoral(W * 0.24, H * 0.86, '#fb7185');
+        drawCoral(W * 0.77, H * 0.87, '#f97316');
+        drawCoral(W * 0.68, H * 0.89, '#c084fc');
+
+        // Rising Bubbles
+        var bubbles = [
+          [0.18, 0.45, 18], [0.22, 0.32, 12], [0.20, 0.21, 9],
+          [0.52, 0.36, 15], [0.55, 0.24, 10],
+          [0.82, 0.48, 20], [0.79, 0.34, 13], [0.83, 0.20, 9]
+        ];
+        for (var b = 0; b < bubbles.length; b++) {
+          var bx = W * bubbles[b][0], by = H * bubbles[b][1], br = bubbles[b][2];
+          ctx.fillStyle = 'rgba(224, 247, 255, 0.32)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      function drawSpaceScene(ctx, W, H) {
+        var bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#0f1035');
+        bg.addColorStop(0.6, '#231b5c');
+        bg.addColorStop(1, '#312e81');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Nebula glows
+        var n1 = ctx.createRadialGradient(W * 0.25, H * 0.35, 10, W * 0.25, H * 0.35, 280);
+        n1.addColorStop(0, 'rgba(168, 85, 247, 0.38)');
+        n1.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        ctx.fillStyle = n1;
+        ctx.fillRect(0, 0, W, H);
+
+        var n2 = ctx.createRadialGradient(W * 0.78, H * 0.42, 10, W * 0.78, H * 0.42, 260);
+        n2.addColorStop(0, 'rgba(56, 189, 248, 0.30)');
+        n2.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = n2;
+        ctx.fillRect(0, 0, W, H);
+
+        // Twinkling Stars (deterministic positions so live & PNG match!)
+        var stars = [
+          [70,70,5],[180,120,4],[290,65,6],[410,140,4],[540,80,7],[670,130,4],
+          [790,72,6],[940,120,5],[1090,85,6],[1140,210,4],[120,260,5],[350,240,4],
+          [590,220,5],[850,260,4],[1020,290,6],[140,420,4],[460,390,5],[740,420,4],
+          [980,440,5],[1110,380,4],[260,520,5],[640,510,4],[890,540,5],[80,580,4]
+        ];
+        ctx.fillStyle = '#fef08a';
+        for (var i = 0; i < stars.length; i++) {
+          ctx.beginPath();
+          ctx.arc(stars[i][0], stars[i][1], stars[i][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Ringed Saturn top-left
+        ctx.save();
+        ctx.translate(W * 0.18, H * 0.24);
+        ctx.rotate(-0.28);
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 126, 34, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.arc(0, 0, 62, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 126, 34, 0, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+        ctx.restore();
+
+        // Crescent Moon top-right
+        ctx.save();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(W * 0.85, H * 0.20, 66, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#181448';
+        ctx.beginPath();
+        ctx.arc(W * 0.85 + 28, H * 0.20 - 10, 58, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Cratered moon horizon at bottom
+        var ground = ctx.createLinearGradient(0, H * 0.74, 0, H);
+        ground.addColorStop(0, '#c7d2fe');
+        ground.addColorStop(1, '#818cf8');
+        ctx.fillStyle = ground;
+        ctx.beginPath();
+        ctx.ellipse(W * 0.5, H * 1.15, W * 0.72, H * 0.40, 0, Math.PI, 0);
+        ctx.fill();
+
+        // Craters
+        var craters = [[0.22, 0.88, 46, 18], [0.54, 0.84, 62, 22], [0.80, 0.90, 44, 16]];
+        ctx.fillStyle = 'rgba(79, 70, 229, 0.26)';
+        for (var c = 0; c < craters.length; c++) {
+          ctx.beginPath();
+          ctx.ellipse(W * craters[c][0], H * craters[c][1], craters[c][2], craters[c][3], 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawForestScene(ctx, W, H) {
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.52);
+        sky.addColorStop(0, '#a5f3fc');
+        sky.addColorStop(1, '#ecfccb');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.54);
+
+        drawSun(ctx, W * 0.82, H * 0.16, W * 0.058);
+        drawCloud(ctx, W * 0.18, H * 0.10, W * 0.18, H * 0.068, 0.92);
+        drawCloud(ctx, W * 0.50, H * 0.15, W * 0.16, H * 0.06, 0.88);
+
+        // Distant mountains
+        ctx.fillStyle = '#86efac';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.56);
+        ctx.lineTo(W * 0.22, H * 0.28);
+        ctx.lineTo(W * 0.45, H * 0.56);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.34, H * 0.56);
+        ctx.lineTo(W * 0.62, H * 0.24);
+        ctx.lineTo(W * 0.90, H * 0.56);
+        ctx.closePath();
+        ctx.fill();
+
+        // Meadow floor
+        var floor = ctx.createLinearGradient(0, H * 0.52, 0, H);
+        floor.addColorStop(0, '#6ee777');
+        floor.addColorStop(1, '#2f9e44');
+        ctx.fillStyle = floor;
+        ctx.fillRect(0, H * 0.52, W, H * 0.48);
+
+        // Winding Blue Forest Stream
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.48, H * 0.52);
+        ctx.bezierCurveTo(W * 0.32, H * 0.68, W * 0.68, H * 0.80, W * 0.46, H);
+        ctx.lineTo(W * 0.64, H);
+        ctx.bezierCurveTo(W * 0.82, H * 0.78, W * 0.46, H * 0.66, W * 0.56, H * 0.52);
+        ctx.closePath();
+        ctx.fill();
+
+        // Pine trees helper
+        function drawPine(px, py, s) {
+          ctx.fillStyle = '#7c4a2d';
+          ctx.fillRect(px - 16 * s, py + 110 * s, 32 * s, 56 * s);
+          var layers = [[0, 74, '#15803d'], [34, 96, '#16a34a'], [72, 118, '#22c55e']];
+          for (var i = 0; i < layers.length; i++) {
+            ctx.fillStyle = layers[i][2];
+            ctx.beginPath();
+            ctx.moveTo(px, py + layers[i][0] * s);
+            ctx.lineTo(px - layers[i][1] * s, py + (layers[i][0] + 74) * s);
+            ctx.lineTo(px + layers[i][1] * s, py + (layers[i][0] + 74) * s);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        drawPine(W * 0.10, H * 0.32, 1.05);
+        drawPine(W * 0.24, H * 0.39, 0.78);
+        drawPine(W * 0.88, H * 0.30, 1.1);
+        drawPine(W * 0.76, H * 0.38, 0.8);
+
+        // Red Spotted Mushrooms bottom-left & right
+        function drawMushroom(mx, my, sc) {
+          ctx.fillStyle = '#fff8e1';
+          fillRoundRect(ctx, mx - 18 * sc, my, 36 * sc, 54 * sc, 12 * sc);
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath();
+          ctx.arc(mx, my + 8 * sc, 48 * sc, Math.PI, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(mx - 20 * sc, my - 12 * sc, 9 * sc, 0, Math.PI * 2);
+          ctx.arc(mx + 6 * sc, my - 22 * sc, 10 * sc, 0, Math.PI * 2);
+          ctx.arc(mx + 24 * sc, my - 6 * sc, 8 * sc, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        drawMushroom(W * 0.16, H * 0.80, 0.95);
+        drawMushroom(W * 0.84, H * 0.82, 0.85);
+      }
+
+      function drawPartyScene(ctx, W, H) {
+        // Cheerful pastel pink-cream wallpaper with subtle stripes
+        var bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#fff0f6');
+        bg.addColorStop(1, '#ffe4ec');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+        for (var sx = 0; sx < W; sx += 120) {
+          ctx.fillRect(sx, 0, 56, H * 0.75);
+        }
+
+        // Festive bunting flags across top
+        ctx.strokeStyle = '#a78bfa';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(0, 60);
+        ctx.quadraticCurveTo(W * 0.25, 180, W * 0.5, 85);
+        ctx.quadraticCurveTo(W * 0.75, 180, W, 60);
+        ctx.stroke();
+
+        var flagCols = ['#ff6b8a', '#ffd54f', '#38bdf8', '#4ade80', '#fb923c', '#c084fc'];
+        for (var i = 0; i < 12; i++) {
+          var t = (i + 0.5) / 12;
+          var fx = t * W;
+          var sag = Math.sin((t * 2) * Math.PI) * 65;
+          var fy = 75 + Math.abs(sag);
+          ctx.fillStyle = flagCols[i % flagCols.length];
+          ctx.beginPath();
+          ctx.moveTo(fx - 38, fy - 8);
+          ctx.lineTo(fx + 38, fy - 8);
+          ctx.lineTo(fx, fy + 82);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Soft floating confetti dots
+        var dots = [
+          [110,280,'#ff6b8a'],[240,360,'#ffd54f'],[380,250,'#38bdf8'],[520,310,'#4ade80'],
+          [680,260,'#c084fc'],[840,340,'#fb923c'],[990,250,'#ff6b8a'],[1100,370,'#38bdf8'],
+          [160,520,'#4ade80'],[960,510,'#ffd54f'],[440,540,'#c084fc'],[740,520,'#ff6b8a']
+        ];
+        for (var d = 0; d < dots.length; d++) {
+          ctx.fillStyle = dots[d][2];
+          ctx.beginPath();
+          ctx.arc(dots[d][0], dots[d][1], 11, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Party table & polka-dot tablecloth at bottom
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(0, H * 0.74, W, H * 0.26);
+        ctx.fillStyle = '#ff9ec7';
+        ctx.fillRect(0, H * 0.74, W, 38);
+        // Scalloped trim
+        for (var sc = 0; sc <= W; sc += 60) {
+          ctx.beginPath();
+          ctx.arc(sc + 30, H * 0.74 + 38, 30, 0, Math.PI);
+          ctx.fill();
+        }
+        // Polka dots on tablecloth
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        for (var px = 60; px < W; px += 120) {
+          ctx.beginPath();
+          ctx.arc(px, H * 0.89, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawWinterScene(ctx, W, H) {
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+        sky.addColorStop(0, '#1e293b');
+        sky.addColorStop(0.55, '#312e81');
+        sky.addColorStop(1, '#4f46e5');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.70);
+
+        // Soft Aurora glow
+        ctx.save();
+        var aur = ctx.createLinearGradient(0, H * 0.14, W, H * 0.36);
+        aur.addColorStop(0, 'rgba(52, 211, 153, 0)');
+        aur.addColorStop(0.35, 'rgba(52, 211, 153, 0.30)');
+        aur.addColorStop(0.65, 'rgba(167, 139, 250, 0.32)');
+        aur.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = aur;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.28);
+        ctx.bezierCurveTo(W * 0.30, H * 0.10, W * 0.68, H * 0.38, W, H * 0.18);
+        ctx.lineTo(W, H * 0.42);
+        ctx.bezierCurveTo(W * 0.68, H * 0.56, W * 0.30, H * 0.28, 0, H * 0.46);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Bright Full Moon
+        ctx.fillStyle = 'rgba(254, 249, 195, 0.24)';
+        ctx.beginPath();
+        ctx.arc(W * 0.16, H * 0.18, 86, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(W * 0.16, H * 0.18, 58, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Snow-capped Mountains
+        function drawMtn(mx, my, mw, mh, bodyCol) {
+          ctx.fillStyle = bodyCol;
+          ctx.beginPath();
+          ctx.moveTo(mx - mw, my + mh);
+          ctx.lineTo(mx, my);
+          ctx.lineTo(mx + mw, my + mh);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.lineTo(mx - mw * 0.34, my + mh * 0.34);
+          ctx.lineTo(mx - mw * 0.10, my + mh * 0.26);
+          ctx.lineTo(mx + mw * 0.08, my + mh * 0.36);
+          ctx.lineTo(mx + mw * 0.34, my + mh * 0.34);
+          ctx.closePath();
+          ctx.fill();
+        }
+        drawMtn(W * 0.30, H * 0.28, 280, 340, '#6366f1');
+        drawMtn(W * 0.72, H * 0.24, 320, 380, '#4f46e5');
+
+        // Rolling Snow Hills
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.25, H * 0.86, W * 0.45, H * 0.26, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.75, H * 0.84, W * 0.48, H * 0.28, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.fillRect(0, H * 0.78, W, H * 0.22);
+
+        // Snowy Pine Trees
+        function drawSnowPine(px, py, s) {
+          ctx.fillStyle = '#6b4423';
+          ctx.fillRect(px - 14 * s, py + 95 * s, 28 * s, 46 * s);
+          var layers = [[0, 62], [32, 82], [64, 100]];
+          for (var i = 0; i < layers.length; i++) {
+            ctx.fillStyle = '#1e6b52';
+            ctx.beginPath();
+            ctx.moveTo(px, py + layers[i][0] * s);
+            ctx.lineTo(px - layers[i][1] * s, py + (layers[i][0] + 64) * s);
+            ctx.lineTo(px + layers[i][1] * s, py + (layers[i][0] + 64) * s);
+            ctx.closePath();
+            ctx.fill();
+            // Snow cap on branches
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(px, py + layers[i][0] * s);
+            ctx.lineTo(px - layers[i][1] * 0.45 * s, py + (layers[i][0] + 28) * s);
+            ctx.lineTo(px + layers[i][1] * 0.45 * s, py + (layers[i][0] + 28) * s);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        drawSnowPine(W * 0.12, H * 0.56, 0.95);
+        drawSnowPine(W * 0.88, H * 0.54, 1.0);
+
+        // Falling Snowflakes
+        var flakes = [
+          [90,90,6],[240,150,5],[380,80,7],[520,170,5],[690,95,7],[840,145,5],[1020,85,6],[1130,190,5],
+          [160,320,6],[450,290,5],[760,330,6],[1040,300,5],[290,460,5],[610,430,6],[910,470,5]
+        ];
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        for (var f = 0; f < flakes.length; f++) {
+          ctx.beginPath();
+          ctx.arc(flakes[f][0], flakes[f][1], flakes[f][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawSceneBackground(ctx, W, H, themeId) {
+        ctx.clearRect(0, 0, W, H);
+        if (themeId === 'rainbow') {
+          drawMeadowBase(ctx, W, H, true);
+        } else if (themeId === 'beach') {
+          drawBeachScene(ctx, W, H);
+        } else if (themeId === 'ocean') {
+          drawOceanScene(ctx, W, H);
+        } else if (themeId === 'space') {
+          drawSpaceScene(ctx, W, H);
+        } else if (themeId === 'forest') {
+          drawForestScene(ctx, W, H);
+        } else if (themeId === 'party') {
+          drawPartyScene(ctx, W, H);
+        } else if (themeId === 'winter') {
+          drawWinterScene(ctx, W, H);
+        } else {
+          drawMeadowBase(ctx, W, H, false);
+        }
+      }
+
+      function renderLiveBackground() {
+        var ctx = sceneBg.getContext('2d');
+        if (ctx) {
+          drawSceneBackground(ctx, sceneBg.width, sceneBg.height, currentTheme);
+        }
+      }
+
+      // ================================================================
+      // UI BUILDERS
+      // ================================================================
+      function buildThemeSwitcher() {
+        sceneSwitcher.innerHTML = '';
+        THEMES.forEach(function (th) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bg-btn';
+          btn.setAttribute('data-theme', th.id);
+          btn.setAttribute('aria-pressed', th.id === currentTheme ? 'true' : 'false');
+          btn.textContent = th.emoji + ' ' + th.name;
+          btn.addEventListener('click', function () {
+            if (currentTheme === th.id) return;
+            currentTheme = th.id;
+            renderLiveBackground();
+            var all = sceneSwitcher.querySelectorAll('.bg-btn');
+            for (var i = 0; i < all.length; i++) {
+              all[i].setAttribute('aria-pressed', all[i] === btn ? 'true' : 'false');
+            }
+            playTone(580, 0.06, 'sine', 0.1);
+            status.textContent = 'Đã đổi sang cảnh nền ' + th.emoji + ' ' + th.name + '!';
+          });
+          sceneSwitcher.appendChild(btn);
+        });
+      }
+
+      function buildPackTabs() {
+        packTabsEl.innerHTML = '';
+        STICKER_PACKS.forEach(function (pack, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pack-tab';
+          btn.setAttribute('aria-pressed', idx === currentPackIdx ? 'true' : 'false');
+          btn.textContent = pack.emoji + ' ' + pack.name;
+          btn.addEventListener('click', function () {
+            if (currentPackIdx === idx) return;
+            currentPackIdx = idx;
+            var all = packTabsEl.querySelectorAll('.pack-tab');
+            for (var i = 0; i < all.length; i++) {
+              all[i].setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+            }
+            selected = pack.items[0].emoji;
+            buildTray();
+            playTone(540, 0.06, 'sine', 0.1);
+            status.textContent = 'Đã mở bộ ' + pack.emoji + ' ' + pack.name + ' — đang chọn ' + selected;
+          });
+          packTabsEl.appendChild(btn);
+        });
+      }
+
+      function buildTray() {
+        tray.innerHTML = '';
+        var list = STICKER_PACKS[currentPackIdx].items;
+        list.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sticker-btn' + (item.emoji === selected ? ' selected' : '');
+          btn.setAttribute('data-emoji', item.emoji);
+          btn.setAttribute('aria-label', item.name);
+          btn.setAttribute('aria-pressed', item.emoji === selected ? 'true' : 'false');
+          btn.innerHTML = '<span class="emo" aria-hidden="true">' + item.emoji + '</span><span class="label">' + item.name + '</span>';
+          btn.addEventListener('click', function () { pickSticker(item.emoji); });
+          tray.appendChild(btn);
+        });
+      }
+
+      function pickSticker(emoji) {
+        selected = emoji;
+        var btns = tray.querySelectorAll('.sticker-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var on = btns[i].getAttribute('data-emoji') === emoji;
+          btns[i].classList.toggle('selected', on);
+          btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        status.textContent = 'Đang chọn: ' + emoji + ' — chạm vào tranh để dán!';
+        playTone(520, 0.06);
+      }
+
+      function applyPlacedTransform(item, dragging) {
+        var sc = (item.scale || 1) * (dragging ? 1.12 : 1);
+        item.el.style.transform = 'translate(-50%,-50%) scale(' + sc + ')';
+      }
+
+      function selectPlacedItem(item) {
+        if (selectedPlaced && selectedPlaced.el) {
+          selectedPlaced.el.classList.remove('active');
+        }
+        selectedPlaced = item || null;
+        if (selectedPlaced && selectedPlaced.el) {
+          selectedPlaced.el.classList.add('active');
+        }
+        btnDeleteSel.disabled = !selectedPlaced;
+      }
+
+      function findPlacedByEl(el) {
+        for (var i = 0; i < placed.length; i++) {
+          if (placed[i].el === el) return placed[i];
+        }
+        return null;
+      }
+
+      function clientToPercent(clientX, clientY) {
+        var rect = scene.getBoundingClientRect();
+        var x = rect.width ? ((clientX - rect.left) / rect.width) * 100 : 50;
+        var y = rect.height ? ((clientY - rect.top) / rect.height) * 100 : 50;
+        return {
+          x: Math.max(4, Math.min(96, x)),
+          y: Math.max(4, Math.min(96, y))
+        };
+      }
+
+      function placeSticker(clientX, clientY) {
+        var pos = clientToPercent(clientX, clientY);
+        var el = document.createElement('div');
+        el.className = 'placed';
+        el.textContent = selected;
+        el.style.left = pos.x + '%';
+        el.style.top = pos.y + '%';
+        el.setAttribute('role', 'img');
+        el.setAttribute('aria-label', 'Sticker đã dán ' + selected);
+        scene.appendChild(el);
+
+        var item = { el: el, emoji: selected, x: pos.x, y: pos.y, scale: currentScale };
+        applyPlacedTransform(item, false);
+        placed.push(item);
+        selectPlacedItem(item);
+        updateCount();
+        sceneHint.classList.add('hide');
+        status.textContent = 'Đã dán ' + selected + '! Con có thể kéo để dời chỗ nhé.';
+        playTone(660, 0.07);
+      }
+
+      function removePlacedItem(item) {
+        if (!item) return;
+        var idx = placed.indexOf(item);
+        if (idx !== -1) {
+          placed.splice(idx, 1);
+          if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+          if (selectedPlaced === item) selectPlacedItem(null);
+          updateCount();
+          status.textContent = 'Đã xóa 1 sticker.';
+          playTone(260, 0.06);
+        }
+      }
+
+      function deleteSelected() {
+        if (!selectedPlaced) {
+          status.textContent = 'Con hãy chạm vào 1 sticker trên tranh để chọn trước nhé!';
+          return;
+        }
+        removePlacedItem(selectedPlaced);
+      }
+
+      function updateCount() {
+        var n = placed.length;
+        countBadge.textContent = n + ' sticker';
+        if (n === 0) sceneHint.classList.remove('hide');
+      }
+
+      function undoLast() {
+        if (placed.length === 0) {
+          status.textContent = 'Chưa có sticker nào để xóa.';
+          return;
+        }
+        var item = placed[placed.length - 1];
+        removePlacedItem(item);
+        status.textContent = 'Đã xóa sticker cuối cùng.';
+      }
+
+      function clearAll() {
+        if (placed.length === 0) {
+          status.textContent = 'Tranh đang trống rồi nè.';
+          return;
+        }
+        for (var i = 0; i < placed.length; i++) {
+          var el = placed[i].el;
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }
+        placed = [];
+        selectPlacedItem(null);
+        updateCount();
+        status.textContent = 'Đã xóa hết. Con dán lại nhé!';
+        playTone(220, 0.08);
+      }
+
+      function saveProgress() {
+        try {
+          var data = {};
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            try {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                data = parsed;
+              }
+            } catch (err) { data = {}; }
+          }
+          data[GAME_KEY] = true;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function showPraise() {
+        if (placed.length === 0) {
+          playTone(300, 0.1, 'sine', 0.11);
+          status.textContent = 'Con hãy dán ít nhất 1 sticker lên tranh trước nhé!';
+          return;
+        }
+        saveProgress();
+        praiseText.textContent = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+        overlay.classList.add('show');
+        burstConfetti();
+        playMelody();
+      }
+
+      function hidePraise() {
+        overlay.classList.remove('show');
+      }
+
+      function clearConfettiTimers() {
+        for (var i = 0; i < confettiTimers.length; i++) {
+          clearTimeout(confettiTimers[i]);
+        }
+        confettiTimers = [];
+      }
+
+      function burstConfetti() {
+        clearConfettiTimers();
+        var icons = ['⭐', '🌟', '✨', '🎈', '🌸', '💛'];
+        for (var i = 0; i < 18; i++) {
+          (function (idx) {
+            var s = document.createElement('span');
+            s.textContent = icons[idx % icons.length];
+            s.style.position = 'fixed';
+            s.style.left = (10 + Math.random() * 80) + 'vw';
+            s.style.top = '-10vh';
+            s.style.fontSize = (20 + Math.random() * 18) + 'px';
+            s.style.zIndex = '60';
+            s.style.pointerEvents = 'none';
+            s.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in';
+            s.style.transform = 'translateY(0) rotate(0deg)';
+            s.style.opacity = '1';
+            document.body.appendChild(s);
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                s.style.transform = 'translateY(' + (100 + Math.random() * 20) + 'vh) rotate(' + (Math.random() * 360) + 'deg)';
+                s.style.opacity = '0.2';
+              });
+            });
+            var tid = setTimeout(function () {
+              if (s.parentNode) s.parentNode.removeChild(s);
+            }, 1750);
+            confettiTimers.push(tid);
+          })(i);
+        }
+      }
+
+      // Export artwork as PNG (1200x900) — supports ALL 8 background themes & sticker scales!
+      function savePicturePng() {
+        try {
+          var W = 1200;
+          var H = 900;
+          var c = document.createElement('canvas');
+          c.width = W;
+          c.height = H;
+          var ctx = c.getContext('2d');
+
+          drawSceneBackground(ctx, W, H, currentTheme);
+
+          // Draw all placed stickers at exact % coordinates and scale
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+          ctx.shadowBlur = 10;
+          ctx.shadowOffsetY = 5;
+          for (var i = 0; i < placed.length; i++) {
+            var st = placed[i];
+            var px = (st.x / 100) * W;
+            var py = (st.y / 100) * H;
+            var fontSize = Math.round(86 * (st.scale || 1));
+            ctx.font = fontSize + 'px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+            ctx.fillText(st.emoji, px, py);
+          }
+          ctx.restore();
+
+          var dataUrl = c.toDataURL('image/png');
+          var link = document.createElement('a');
+          link.download = 'tranh-sticker-' + currentTheme + '.png';
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          playTone(784, 0.12, 'triangle', 0.14);
+          status.textContent = 'Đã tải bức tranh về máy rồi nè! 💾';
+        } catch (err) {
+          status.textContent = 'Trình duyệt không cho tải ảnh lúc này, con thử chụp màn hình nhé!';
+        }
+      }
+
+      // Unified Pointer Events on scene
+      function bindSceneEvents() {
+        if (window.PointerEvent) {
+          scene.addEventListener('pointerdown', function (ev) {
+            if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+            ensureAudio();
+            var stickerEl = ev.target && ev.target.closest ? ev.target.closest('.placed') : null;
+            if (stickerEl && scene.contains(stickerEl)) {
+              ev.preventDefault();
+              var item = findPlacedByEl(stickerEl);
+              if (!item) return;
+              selectPlacedItem(item);
+              dragState = {
+                item: item,
+                pointerId: ev.pointerId,
+                startX: ev.clientX,
+                startY: ev.clientY,
+                moved: false
+              };
+              stickerEl.classList.add('dragging');
+              applyPlacedTransform(item, true);
+              if (stickerEl.setPointerCapture) {
+                try { stickerEl.setPointerCapture(ev.pointerId); } catch (e) {}
+              }
+              playTone(540, 0.05, 'sine', 0.09);
+              return;
+            }
+            ev.preventDefault();
+            placeSticker(ev.clientX, ev.clientY);
+          });
+
+          scene.addEventListener('pointermove', function (ev) {
+            if (!dragState || ev.pointerId !== dragState.pointerId) return;
+            ev.preventDefault();
+            var dx = ev.clientX - dragState.startX;
+            var dy = ev.clientY - dragState.startY;
+            if (!dragState.moved && Math.hypot(dx, dy) > 4) {
+              dragState.moved = true;
+            }
+            var pos = clientToPercent(ev.clientX, ev.clientY);
+            dragState.item.x = pos.x;
+            dragState.item.y = pos.y;
+            dragState.item.el.style.left = pos.x + '%';
+            dragState.item.el.style.top = pos.y + '%';
+          });
+
+          function endDrag(ev) {
+            if (!dragState || (ev.pointerId !== undefined && ev.pointerId !== dragState.pointerId)) return;
+            var item = dragState.item;
+            var el = item.el;
+            el.classList.remove('dragging');
+            applyPlacedTransform(item, false);
+            if (el.releasePointerCapture && ev.pointerId !== undefined) {
+              try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
+            }
+            if (dragState.moved) {
+              playTone(620, 0.05, 'sine', 0.09);
+              status.textContent = 'Đã dời ' + item.emoji + ' đến vị trí mới!';
+            } else {
+              status.textContent = 'Đang chọn ' + item.emoji + ' — kéo để dời, đổi cỡ hoặc bấm 🗑️ để xóa!';
+            }
+            dragState = null;
+          }
+
+          scene.addEventListener('pointerup', endDrag);
+          scene.addEventListener('pointercancel', endDrag);
+        } else {
+          scene.addEventListener('click', function (ev) {
+            var stickerEl = ev.target && ev.target.closest ? ev.target.closest('.placed') : null;
+            if (stickerEl && scene.contains(stickerEl)) {
+              var item = findPlacedByEl(stickerEl);
+              if (item) {
+                selectPlacedItem(item);
+                status.textContent = 'Đang chọn ' + item.emoji + ' — bấm 🗑️ để xóa nếu muốn!';
+              }
+              return;
+            }
+            placeSticker(ev.clientX, ev.clientY);
+          });
+        }
+      }
+
+      // Size buttons
+      document.querySelectorAll('.size-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentScale = parseFloat(btn.getAttribute('data-scale')) || 1;
+          document.querySelectorAll('.size-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (selectedPlaced) {
+            selectedPlaced.scale = currentScale;
+            applyPlacedTransform(selectedPlaced, false);
+          }
+          playTone(600, 0.05, 'sine', 0.09);
+        });
+      });
+
+      // Keyboard delete shortcut for selected sticker
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Delete' || e.key === 'Backspace') && selectedPlaced && !overlay.classList.contains('show')) {
+          if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+          e.preventDefault();
+          deleteSelected();
+        }
+      });
+
+      btnDeleteSel.addEventListener('click', deleteSelected);
+      document.getElementById('btnUndo').addEventListener('click', undoLast);
+      document.getElementById('btnClear').addEventListener('click', clearAll);
+      document.getElementById('btnSave').addEventListener('click', savePicturePng);
+      document.getElementById('btnModalSave').addEventListener('click', savePicturePng);
+      document.getElementById('btnDone').addEventListener('click', showPraise);
+      document.getElementById('btnPlayMore').addEventListener('click', hidePraise);
+      soundBtn.addEventListener('click', toggleSound);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) hidePraise();
+      });
+
+      // Init
+      buildThemeSwitcher();
+      buildPackTabs();
+      renderLiveBackground();
+      bindSceneEvents();
+      buildTray();
+      updateCount();
+      status.textContent = 'Đang chọn: ' + selected + ' — chạm vào tranh để dán!';
+    })();
+  </script>
+</body>
+</html>

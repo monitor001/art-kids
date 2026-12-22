@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lật thẻ nhớ hình - Nghệ Thuật Cho Bé</title>
+  <style>
+    :root{
+      --bg1:#fff7d6;
+      --bg2:#ffe3f1;
+      --bg3:#dff6ff;
+      --ink:#4a2f5a;
+      --soft:#7a5b8a;
+      --card:#ffffff;
+      --accent:#ff7eb6;
+      --accent2:#7ad7c6;
+      --good:#63c76a;
+      --shadow:0 10px 24px rgba(74,47,90,.12);
+      --radius:22px;
+      --front1:#ffb3d9;
+      --front2:#ff8fc3;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;min-height:100%;}
+    body{
+      font-family:"Baloo 2","Nunito","Segoe UI Rounded","Trebuchet MS",system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #fff 0 8%, transparent 9%),
+        radial-gradient(circle at 85% 15%, #fff8 0 10%, transparent 11%),
+        linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{
+      max-width:760px;
+      margin:0 auto;
+      padding:14px 14px 32px;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+      flex-wrap:wrap;
+    }
+    .back{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      background:#fff;
+      color:var(--ink);
+      padding:10px 16px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:16px;
+      box-shadow:var(--shadow);
+      border:3px solid #ffe0ef;
+      min-height:44px;
+    }
+    .back:active{transform:scale(.97)}
+    .top-right{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .sound-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:#fff;
+      color:var(--ink);
+      border:3px solid #ffe0ef;
+      border-radius:999px;
+      min-width:46px;
+      min-height:44px;
+      padding:8px 12px;
+      font-size:18px;
+      font-weight:800;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      font-family:inherit;
+    }
+    .sound-btn:active{transform:scale(.96)}
+    .sound-btn[aria-pressed="false"]{opacity:.7;background:#faf2f7;}
+    .badge{
+      background:#fff;
+      padding:10px 16px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:16px;
+      box-shadow:var(--shadow);
+      border:3px solid #dff3ff;
+      color:#5a4a7a;
+      white-space:nowrap;
+    }
+    .hero{
+      text-align:center;
+      padding:6px 8px 4px;
+    }
+    .mascot{
+      font-size:48px;
+      line-height:1;
+      filter:drop-shadow(0 6px 10px rgba(0,0,0,.08));
+      animation:bob 2.2s ease-in-out infinite;
+      display:inline-block;
+    }
+    @keyframes bob{
+      0%,100%{transform:translateY(0) rotate(-3deg)}
+      50%{transform:translateY(-7px) rotate(3deg)}
+    }
+    h1{
+      margin:6px 0 3px;
+      font-size:clamp(25px,5.6vw,38px);
+      line-height:1.12;
+      color:#6a3f86;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0;
+      color:var(--soft);
+      font-size:clamp(15px,3.4vw,19px);
+      font-weight:700;
+    }
+
+    /* Theme & difficulty picker */
+    .picker-panel{
+      margin-top:12px;
+      background:rgba(255,255,255,.78);
+      border:3px solid #ffe0ef;
+      border-radius:24px;
+      padding:11px 12px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:9px;
+    }
+    .picker-row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      flex-wrap:wrap;
+    }
+    .picker-label{
+      font-size:14px;
+      font-weight:900;
+      color:#86689c;
+      white-space:nowrap;
+    }
+    .tab-group{
+      display:flex;
+      gap:7px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .pill-btn{
+      appearance:none;
+      -webkit-appearance:none;
+      border:3px solid #f2e2fa;
+      background:#fff;
+      color:#5b3d70;
+      border-radius:999px;
+      padding:7px 13px;
+      min-height:40px;
+      font-family:inherit;
+      font-size:15px;
+      font-weight:800;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      box-shadow:0 3px 0 #ead7f5;
+      transition:transform .1s ease, background .15s ease, border-color .15s ease;
+      touch-action:manipulation;
+    }
+    .pill-btn:hover{background:#fff4fa; border-color:#ffc2e0;}
+    .pill-btn:active{transform:translateY(2px);}
+    .pill-btn:focus-visible{outline:4px solid #a8dcff; outline-offset:2px;}
+    .pill-btn.active{
+      background:linear-gradient(180deg,#ff94c8 0%, #ff6eb4 100%);
+      color:#fff;
+      border-color:#ff84bf;
+      box-shadow:0 3px 0 #d94a8f;
+    }
+    .pill-btn.level-btn{
+      border-color:#d8f2ec;
+      color:#2e6b62;
+      box-shadow:0 3px 0 #cbeae3;
+    }
+    .pill-btn.level-btn:hover{background:#eefbf8; border-color:#9de2d4;}
+    .pill-btn.level-btn.active{
+      background:linear-gradient(180deg,#7de0cc 0%, #4ec4ac 100%);
+      color:#fff;
+      border-color:#5eceb7;
+      box-shadow:0 3px 0 #339c87;
+    }
+
+    .stats{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin:12px 0 8px;
+      flex-wrap:wrap;
+    }
+    .stat{
+      background:#fff;
+      border-radius:16px;
+      padding:8px 16px;
+      min-width:124px;
+      text-align:center;
+      box-shadow:var(--shadow);
+      border:3px solid #f3e6ff;
+    }
+    .stat .label{
+      display:block;
+      font-size:12px;
+      color:#8a74a0;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+    .stat .value{
+      display:block;
+      font-size:26px;
+      font-weight:900;
+      color:#ff6fae;
+      line-height:1.1;
+      margin-top:2px;
+    }
+    .stat.pairs .value{color:#52b7a3;}
+
+    .board{
+      width:min(100%, 520px);
+      margin:6px auto 0;
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:10px;
+      perspective:1000px;
+      padding:10px;
+      background:rgba(255,255,255,.5);
+      border-radius:28px;
+      box-shadow:0 8px 24px rgba(120,80,140,.10);
+      border:3px dashed #ffd3e8;
+    }
+    .board.board--easy{
+      width:min(100%, 440px);
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:12px;
+    }
+    .board.board--medium{
+      width:min(100%, 520px);
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:10px;
+    }
+    .board.board--hard{
+      width:min(100%, 540px);
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:9px;
+    }
+    .card{
+      aspect-ratio:3/4;
+      position:relative;
+      display:block;
+      width:100%;
+      min-height:106px;
+      border:none;
+      background:transparent;
+      padding:0;
+      margin:0;
+      cursor:pointer;
+      -webkit-perspective:900px;
+      perspective:900px;
+      border-radius:18px;
+      outline:none;
+      touch-action:manipulation;
+      -webkit-user-select:none;
+      user-select:none;
+      -webkit-appearance:none;
+      appearance:none;
+      font:inherit;
+      color:inherit;
+    }
+    .board.board--easy .card{
+      aspect-ratio:3/4;
+      min-height:120px;
+    }
+    .board.board--hard .card{
+      aspect-ratio:1/1.08;
+      min-height:84px;
+    }
+    .card:focus-visible{box-shadow:0 0 0 4px #6ec3ff;}
+    .card-inner{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      transform-style:preserve-3d;
+      -webkit-transform-style:preserve-3d;
+      transition:transform .42s cubic-bezier(.2,.8,.2,1);
+      transform:translateZ(0);
+    }
+    .card.flipped .card-inner,
+    .card.matched .card-inner{
+      transform:rotateY(180deg);
+    }
+    .face{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      backface-visibility:hidden;
+      -webkit-backface-visibility:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      user-select:none;
+      box-shadow:0 6px 14px rgba(90,60,110,.13);
+    }
+    .front{
+      background:linear-gradient(180deg, var(--front1) 0%, var(--front2) 100%);
+      border:4px solid #fff;
+      flex-direction:column;
+      gap:4px;
+      overflow:hidden;
+      transform:rotateY(0deg);
+    }
+    .front::before{
+      content:"";
+      position:absolute;
+      inset:7px;
+      border-radius:12px;
+      border:2px dashed rgba(255,255,255,.82);
+    }
+    .front-icon{
+      font-size:clamp(26px,6.5vw,38px);
+      filter:drop-shadow(0 2px 2px rgba(0,0,0,.08));
+      z-index:1;
+    }
+    .board.board--hard .front-icon{
+      font-size:clamp(22px,5.2vw,32px);
+    }
+    .front-text{
+      font-size:12px;
+      font-weight:900;
+      color:#fff;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      z-index:1;
+      text-shadow:0 1px 2px rgba(0,0,0,.15);
+    }
+    .board.board--hard .front-text{
+      font-size:11px;
+    }
+    .back-face{
+      background:linear-gradient(180deg,#ffffff 0%, #fff6fb 100%);
+      border:4px solid #ffe0ef;
+      transform:rotateY(180deg);
+      font-size:clamp(34px,8.5vw,54px);
+    }
+    .board.board--easy .back-face{
+      font-size:clamp(42px,11vw,64px);
+    }
+    .board.board--hard .back-face{
+      font-size:clamp(30px,7.5vw,46px);
+    }
+    .card.matched .back-face{
+      background:linear-gradient(180deg,#f0fff3 0%, #dcffe6 100%);
+      border-color:#9be3a6;
+      box-shadow:0 0 0 3px #bff0c8 inset, 0 8px 16px rgba(80,180,100,.18);
+    }
+    .card.matched .back-face .emoji{
+      animation:pop .5s ease;
+      display:inline-block;
+    }
+    @keyframes pop{
+      0%{transform:scale(.5) rotate(-10deg)}
+      50%{transform:scale(1.25) rotate(8deg)}
+      70%{transform:scale(.95) rotate(-4deg)}
+      100%{transform:scale(1) rotate(0)}
+    }
+    .card.wrong .card-inner{
+      animation:wiggle .35s ease;
+    }
+    @keyframes wiggle{
+      0%,100%{transform:rotateY(180deg) translateX(0)}
+      25%{transform:rotateY(180deg) translateX(-6px)}
+      75%{transform:rotateY(180deg) translateX(6px)}
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .btn-restart, .btn-next-theme{
+      appearance:none;
+      border:none;
+      font:inherit;
+      font-size:19px;
+      font-weight:900;
+      padding:13px 24px;
+      border-radius:999px;
+      cursor:pointer;
+      min-height:50px;
+      transition:transform .08s ease, box-shadow .08s ease;
+      touch-action:manipulation;
+    }
+    .btn-restart{
+      background:linear-gradient(180deg,#8be3d2 0%, #5dcab3 100%);
+      color:#1f5f56;
+      box-shadow:0 7px 0 #3fa996, 0 12px 20px rgba(60,150,130,.20);
+    }
+    .btn-restart:active{
+      transform:translateY(3px);
+      box-shadow:0 4px 0 #3fa996, 0 8px 14px rgba(60,150,130,.18);
+    }
+    .btn-next-theme{
+      background:linear-gradient(180deg,#ffd584 0%, #ffba52 100%);
+      color:#6f4100;
+      box-shadow:0 7px 0 #d99129, 0 12px 20px rgba(217,145,41,.20);
+    }
+    .btn-next-theme:active{
+      transform:translateY(3px);
+      box-shadow:0 4px 0 #d99129, 0 8px 14px rgba(217,145,41,.18);
+    }
+    .btn-restart:focus-visible, .btn-next-theme:focus-visible{outline:4px solid #a8dcff; outline-offset:3px;}
+
+    .win{
+      margin-top:18px;
+      background:linear-gradient(180deg,#fff 0%, #fff9e6 100%);
+      border:4px solid #ffd86f;
+      border-radius:26px;
+      padding:20px 18px;
+      text-align:center;
+      box-shadow:0 12px 28px rgba(255,180,60,.18);
+      display:none;
+    }
+    .win.show{
+      display:block;
+      animation:rise .45s ease;
+    }
+    @keyframes rise{
+      from{opacity:0; transform:translateY(16px) scale(.96)}
+      to{opacity:1; transform:translateY(0) scale(1)}
+    }
+    .win-stars{
+      font-size:34px;
+      line-height:1;
+      margin-bottom:6px;
+    }
+    .win h2{
+      margin:0;
+      font-size:clamp(26px,6vw,36px);
+      color:#e07a00;
+      line-height:1.15;
+    }
+    .win p{
+      margin:8px 0 0;
+      font-size:19px;
+      font-weight:800;
+      color:#7a5a3a;
+    }
+    .win .moves-big{
+      display:inline-block;
+      background:#fff0a8;
+      color:#d05a00;
+      padding:2px 12px;
+      border-radius:10px;
+      font-size:23px;
+      font-weight:900;
+    }
+    .win .win-sub{
+      margin-top:8px;
+      font-size:17px;
+      color:#8a6a55;
+    }
+    .win-actions{
+      margin-top:14px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .footer-note{
+      text-align:center;
+      margin-top:14px;
+      font-size:14px;
+      color:#8a7696;
+      font-weight:700;
+    }
+
+    /* confetti */
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:50;
+    }
+    .piece{
+      position:absolute;
+      top:-20px;
+      width:12px;
+      height:18px;
+      border-radius:3px;
+      opacity:.95;
+      animation:fall linear forwards;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-20px) rotate(0deg); opacity:1}
+      100%{transform:translateY(110vh) rotate(720deg); opacity:.9}
+    }
+
+    @media (max-width:480px){
+      .wrap{padding:10px 10px 26px;}
+      .picker-panel{padding:9px 8px; border-radius:20px;}
+      .picker-label{display:none;}
+      .pill-btn{font-size:13.5px; padding:6px 10px; min-height:36px;}
+      .board{gap:8px; padding:8px; border-radius:22px;}
+      .board.board--hard{gap:6px; padding:7px;}
+      .card{min-height:92px;}
+      .board.board--easy .card{min-height:108px;}
+      .board.board--hard .card{min-height:74px;}
+      .card,.card-inner,.face{border-radius:14px;}
+      .front{border-width:3px;}
+      .back-face{border-width:3px;}
+      .stat{min-width:104px; padding:7px 12px;}
+      .stat .value{font-size:23px;}
+      .btn-restart, .btn-next-theme{font-size:17px; padding:12px 18px;}
+    }
+    @media (max-width:360px){
+      .board{gap:6px;}
+      .front-text{display:none;}
+      .board.board--hard .card{min-height:66px;}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="../index.html#games" aria-label="Quay lại trò chơi">⬅️ Quay lại</a>
+      <div class="top-right">
+        <div class="badge" id="themeBadge">🐾 Động vật</div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Bật hoặc tắt âm thanh" aria-pressed="true" title="Âm thanh">🔊</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="mascot" id="mascot" aria-hidden="true">🦄</div>
+      <h1>Lật thẻ nhớ hình</h1>
+      <p class="sub" id="heroSub">Con hãy tìm 2 thẻ giống nhau nha!</p>
+    </div>
+
+    <div class="picker-panel" aria-label="Chọn bộ thẻ và độ khó">
+      <div class="picker-row">
+        <span class="picker-label">Bộ thẻ:</span>
+        <div class="tab-group" id="packTabs" role="tablist" aria-label="Chọn bộ thẻ hình"></div>
+      </div>
+      <div class="picker-row">
+        <span class="picker-label">Độ khó:</span>
+        <div class="tab-group" id="levelTabs" role="group" aria-label="Chọn kích thước bàn chơi"></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="label">Số lượt</span>
+        <span class="value" id="moves">0</span>
+      </div>
+      <div class="stat pairs">
+        <span class="label">Đã tìm được</span>
+        <span class="value"><span id="found">0</span>/<span id="totalPairs">6</span></span>
+      </div>
+    </div>
+
+    <div class="board board--medium" id="board" aria-label="Bàn chơi lật thẻ" role="grid"></div>
+
+    <div class="controls">
+      <button class="btn-restart" id="restartBtn" type="button">🔄 Chơi lại</button>
+      <button class="btn-next-theme" id="nextPackBtn" type="button">✨ Đổi bộ thẻ</button>
+    </div>
+
+    <div class="win" id="winBox" aria-live="polite">
+      <div class="win-stars" aria-hidden="true">🌟 🎉 🌟</div>
+      <h2>Giỏi quá!</h2>
+      <p>Con đã tìm hết <span id="winPairs">6</span> cặp trong <span class="moves-big" id="winMoves">0</span> lượt!</p>
+      <p class="win-sub">Con nhớ siêu đỉnh luôn! 🥳</p>
+      <div class="win-actions">
+        <button class="btn-restart" id="winReplayBtn" type="button">🔄 Chơi tiếp</button>
+        <button class="btn-next-theme" id="winNextPackBtn" type="button">➡️ Bộ thẻ tiếp</button>
+      </div>
+    </div>
+
+    <p class="footer-note">Con chạm vào thẻ (hoặc dùng phím mũi tên + Enter) để lật nha 👆</p>
+  </div>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'art-kids-games-v1';
+      var GAME_KEY = 'lat-the';
+
+      var PACKS = [
+        {
+          id: 'dong-vat',
+          icon: '🐾',
+          name: 'Động vật',
+          mascot: '🦄',
+          frontIcon: '🐾',
+          front1: '#ffb3d9',
+          front2: '#ff8fc3',
+          items: [
+            { emoji: '🐶', label: 'Con chó' },
+            { emoji: '🐱', label: 'Con mèo' },
+            { emoji: '🐰', label: 'Con thỏ' },
+            { emoji: '🦊', label: 'Con cáo' },
+            { emoji: '🐼', label: 'Gấu trúc' },
+            { emoji: '🐸', label: 'Con ếch' },
+            { emoji: '🦁', label: 'Sư tử' },
+            { emoji: '🐘', label: 'Con voi' },
+            { emoji: '🐵', label: 'Con khỉ' },
+            { emoji: '🐧', label: 'Cánh cụt' }
+          ]
+        },
+        {
+          id: 'trai-cay',
+          icon: '🍉',
+          name: 'Trái cây',
+          mascot: '🍓',
+          frontIcon: '🍓',
+          front1: '#ffc09f',
+          front2: '#ff8e72',
+          items: [
+            { emoji: '🍎', label: 'Quả táo' },
+            { emoji: '🍌', label: 'Quả chuối' },
+            { emoji: '🍓', label: 'Dâu tây' },
+            { emoji: '🍉', label: 'Dưa hấu' },
+            { emoji: '🍊', label: 'Quả cam' },
+            { emoji: '🍇', label: 'Chùm nho' },
+            { emoji: '🍍', label: 'Quả dứa' },
+            { emoji: '🍑', label: 'Quả đào' },
+            { emoji: '🍒', label: 'Anh đào' },
+            { emoji: '🥝', label: 'Quả kiwi' }
+          ]
+        },
+        {
+          id: 'phuong-tien',
+          icon: '🚗',
+          name: 'Phương tiện',
+          mascot: '🚀',
+          frontIcon: '🚦',
+          front1: '#95d6ff',
+          front2: '#5cb4f6',
+          items: [
+            { emoji: '🚗', label: 'Xe hơi' },
+            { emoji: '🚌', label: 'Xe buýt' },
+            { emoji: '🚒', label: 'Xe cứu hỏa' },
+            { emoji: '🚓', label: 'Xe cảnh sát' },
+            { emoji: '🚂', label: 'Tàu hỏa' },
+            { emoji: '✈️', label: 'Máy bay' },
+            { emoji: '⛵', label: 'Thuyền buồm' },
+            { emoji: '🚲', label: 'Xe đạp' },
+            { emoji: '🚁', label: 'Trực thăng' },
+            { emoji: '🛵', label: 'Xe máy' }
+          ]
+        },
+        {
+          id: 'bien-ca',
+          icon: '🐙',
+          name: 'Biển cả',
+          mascot: '🐳',
+          frontIcon: '🌊',
+          front1: '#84e5d8',
+          front2: '#46c3b4',
+          items: [
+            { emoji: '🐳', label: 'Cá voi' },
+            { emoji: '🐬', label: 'Cá heo' },
+            { emoji: '🐙', label: 'Bạch tuộc' },
+            { emoji: '🦀', label: 'Con cua' },
+            { emoji: '🐢', label: 'Rùa biển' },
+            { emoji: '🐟', label: 'Con cá' },
+            { emoji: '🦈', label: 'Cá mập' },
+            { emoji: '🦐', label: 'Con tôm' },
+            { emoji: '🐚', label: 'Vỏ sò' },
+            { emoji: '🐡', label: 'Cá nóc' }
+          ]
+        },
+        {
+          id: 'vu-tru',
+          icon: '🪐',
+          name: 'Vũ trụ',
+          mascot: '🪐',
+          frontIcon: '✨',
+          front1: '#c6b2ff',
+          front2: '#957bf5',
+          items: [
+            { emoji: '🚀', label: 'Tên lửa' },
+            { emoji: '⭐', label: 'Ngôi sao' },
+            { emoji: '🌙', label: 'Mặt trăng' },
+            { emoji: '☀️', label: 'Mặt trời' },
+            { emoji: '🌍', label: 'Trái đất' },
+            { emoji: '🪐', label: 'Hành tinh' },
+            { emoji: '🛸', label: 'Đĩa bay' },
+            { emoji: '🌈', label: 'Cầu vồng' },
+            { emoji: '☁️', label: 'Đám mây' },
+            { emoji: '☄️', label: 'Sao chổi' }
+          ]
+        },
+        {
+          id: 'banh-ngot',
+          icon: '🍩',
+          name: 'Bánh ngọt',
+          mascot: '🧁',
+          frontIcon: '🎀',
+          front1: '#ffd984',
+          front2: '#ffb44c',
+          items: [
+            { emoji: '🎂', label: 'Bánh kem' },
+            { emoji: '🧁', label: 'Bánh ngọt' },
+            { emoji: '🍩', label: 'Bánh rán' },
+            { emoji: '🍦', label: 'Que kem' },
+            { emoji: '🍪', label: 'Bánh quy' },
+            { emoji: '🍭', label: 'Kẹo mút' },
+            { emoji: '🍫', label: 'Sô-cô-la' },
+            { emoji: '🍰', label: 'Bánh lát' },
+            { emoji: '🥧', label: 'Bánh nướng' },
+            { emoji: '🍬', label: 'Viên kẹo' }
+          ]
+        },
+        {
+          id: 'hon-hop',
+          icon: '🎲',
+          name: 'Hỗn hợp',
+          mascot: '🌈',
+          frontIcon: '⭐',
+          front1: '#ffa8d5',
+          front2: '#89c4ff',
+          mixed: true,
+          items: []
+        }
+      ];
+
+      var LEVELS = [
+        { id: 'easy', label: '🌱 Dễ (3×2)', pairs: 3, cols: 3, boardClass: 'board--easy' },
+        { id: 'medium', label: '⭐ Vừa (4×3)', pairs: 6, cols: 4, boardClass: 'board--medium' },
+        { id: 'hard', label: '🏆 Thử thách (4×4)', pairs: 8, cols: 4, boardClass: 'board--hard' }
+      ];
+
+      var PRAISES = [
+        'Giỏi quá! Con nhớ siêu đỉnh!',
+        'Tuyệt vời! Con tìm nhanh quá!',
+        'Xuất sắc! Trí nhớ của con thật giỏi!',
+        'Ôi giỏi quá! Con làm được rồi!'
+      ];
+
+      var boardEl = document.getElementById('board');
+      var movesEl = document.getElementById('moves');
+      var foundEl = document.getElementById('found');
+      var totalPairsEl = document.getElementById('totalPairs');
+      var winBox = document.getElementById('winBox');
+      var winMovesEl = document.getElementById('winMoves');
+      var winPairsEl = document.getElementById('winPairs');
+      var restartBtn = document.getElementById('restartBtn');
+      var nextPackBtn = document.getElementById('nextPackBtn');
+      var winReplayBtn = document.getElementById('winReplayBtn');
+      var winNextPackBtn = document.getElementById('winNextPackBtn');
+      var confettiEl = document.getElementById('confetti');
+      var soundBtn = document.getElementById('soundBtn');
+      var packTabsEl = document.getElementById('packTabs');
+      var levelTabsEl = document.getElementById('levelTabs');
+      var mascotEl = document.getElementById('mascot');
+      var themeBadgeEl = document.getElementById('themeBadge');
+
+      var currentPackId = 'dong-vat';
+      var currentLevelId = 'medium';
+      var deck = [];
+      var firstCard = null;
+      var secondCard = null;
+      var lock = false;
+      var moves = 0;
+      var found = 0;
+      var pairGoal = 6;
+      var wrongAnimTimer = null;
+      var mismatchTimer = null;
+      var confettiTimer = null;
+      var winScrollTimer = null;
+      var soundEnabled = true;
+      var audioCtx = null;
+
+      function getAudioCtx() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type, volume, delay) {
+        if (!soundEnabled) return;
+        try {
+          var ctx = getAudioCtx();
+          if (!ctx) return;
+          var now = ctx.currentTime + (delay || 0);
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.13, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {
+          // ignore audio errors
+        }
+      }
+
+      function playSound(kind) {
+        if (!soundEnabled) return;
+        if (kind === 'pop') {
+          playTone(520, 0.08, 'sine', 0.12, 0);
+        } else if (kind === 'good') {
+          playTone(523.25, 0.12, 'triangle', 0.14, 0);
+          playTone(783.99, 0.18, 'triangle', 0.15, 0.08);
+        } else if (kind === 'wrong') {
+          playTone(320, 0.13, 'sine', 0.1, 0);
+          playTone(255, 0.16, 'sine', 0.09, 0.1);
+        } else if (kind === 'win') {
+          playTone(523.25, 0.15, 'triangle', 0.15, 0);
+          playTone(659.25, 0.15, 'triangle', 0.15, 0.11);
+          playTone(783.99, 0.18, 'triangle', 0.15, 0.22);
+          playTone(1046.5, 0.36, 'triangle', 0.17, 0.34);
+        }
+      }
+
+      if (soundBtn) {
+        soundBtn.addEventListener('click', function () {
+          soundEnabled = !soundEnabled;
+          soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+          soundBtn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+          if (soundEnabled) playSound('pop');
+        });
+      }
+
+      function clearAllTimers() {
+        if (wrongAnimTimer !== null) { clearTimeout(wrongAnimTimer); wrongAnimTimer = null; }
+        if (mismatchTimer !== null) { clearTimeout(mismatchTimer); mismatchTimer = null; }
+        if (confettiTimer !== null) { clearTimeout(confettiTimer); confettiTimer = null; }
+        if (winScrollTimer !== null) { clearTimeout(winScrollTimer); winScrollTimer = null; }
+      }
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i];
+          a[i] = a[j];
+          a[j] = t;
+        }
+        return a;
+      }
+
+      function getCurrentPack() {
+        for (var i = 0; i < PACKS.length; i++) {
+          if (PACKS[i].id === currentPackId) return PACKS[i];
+        }
+        return PACKS[0];
+      }
+
+      function getCurrentLevel() {
+        for (var i = 0; i < LEVELS.length; i++) {
+          if (LEVELS[i].id === currentLevelId) return LEVELS[i];
+        }
+        return LEVELS[1];
+      }
+
+      function getPoolForPack(pack) {
+        if (!pack.mixed) return pack.items.slice();
+        var all = [];
+        var seen = {};
+        for (var i = 0; i < PACKS.length; i++) {
+          if (!PACKS[i].mixed) {
+            for (var j = 0; j < PACKS[i].items.length; j++) {
+              var it = PACKS[i].items[j];
+              if (!seen[it.emoji]) {
+                seen[it.emoji] = true;
+                all.push(it);
+              }
+            }
+          }
+        }
+        return all;
+      }
+
+      function buildDeck() {
+        var pack = getCurrentPack();
+        var level = getCurrentLevel();
+        var pool = shuffle(getPoolForPack(pack));
+        var chosen = pool.slice(0, Math.min(level.pairs, pool.length));
+        pairGoal = chosen.length;
+        var pairs = chosen.concat(chosen);
+        return shuffle(pairs).map(function (item, index) {
+          return { id: index, emoji: item.emoji, label: item.label, matched: false };
+        });
+      }
+
+      function applyThemeVisuals() {
+        var pack = getCurrentPack();
+        var level = getCurrentLevel();
+        document.documentElement.style.setProperty('--front1', pack.front1);
+        document.documentElement.style.setProperty('--front2', pack.front2);
+        if (mascotEl) mascotEl.textContent = pack.mascot;
+        if (themeBadgeEl) themeBadgeEl.textContent = pack.icon + ' ' + pack.name;
+        boardEl.className = 'board ' + level.boardClass;
+      }
+
+      function renderSelectors() {
+        packTabsEl.innerHTML = '';
+        for (var i = 0; i < PACKS.length; i++) {
+          (function (pack) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill-btn' + (pack.id === currentPackId ? ' active' : '');
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', pack.id === currentPackId ? 'true' : 'false');
+            btn.textContent = pack.icon + ' ' + pack.name;
+            btn.addEventListener('click', function () {
+              if (currentPackId === pack.id) return;
+              currentPackId = pack.id;
+              playSound('pop');
+              renderSelectors();
+              resetGame();
+            });
+            packTabsEl.appendChild(btn);
+          })(PACKS[i]);
+        }
+
+        levelTabsEl.innerHTML = '';
+        for (var j = 0; j < LEVELS.length; j++) {
+          (function (lvl) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill-btn level-btn' + (lvl.id === currentLevelId ? ' active' : '');
+            btn.setAttribute('aria-pressed', lvl.id === currentLevelId ? 'true' : 'false');
+            btn.textContent = lvl.label;
+            btn.addEventListener('click', function () {
+              if (currentLevelId === lvl.id) return;
+              currentLevelId = lvl.id;
+              playSound('pop');
+              renderSelectors();
+              resetGame();
+            });
+            levelTabsEl.appendChild(btn);
+          })(LEVELS[j]);
+        }
+      }
+
+      function switchToNextPack() {
+        var idx = 0;
+        for (var i = 0; i < PACKS.length; i++) {
+          if (PACKS[i].id === currentPackId) {
+            idx = i;
+            break;
+          }
+        }
+        currentPackId = PACKS[(idx + 1) % PACKS.length].id;
+        renderSelectors();
+        resetGame();
+      }
+
+      function saveDone() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var data = {};
+          if (raw) {
+            try { data = JSON.parse(raw) || {}; } catch (e) { data = {}; }
+          }
+          if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+            data = {};
+          }
+          data[GAME_KEY] = true;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          // localStorage may be unavailable; game still works
+        }
+      }
+
+      function updateStats() {
+        movesEl.textContent = String(moves);
+        foundEl.textContent = String(found);
+        totalPairsEl.textContent = String(pairGoal);
+      }
+
+      function createCard(item, index, frontIcon) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'card';
+        btn.setAttribute('data-id', String(item.id));
+        btn.setAttribute('data-index', String(index));
+        btn.setAttribute('data-emoji', item.emoji);
+        btn.setAttribute('data-label', item.label);
+        btn.setAttribute('aria-label', 'Thẻ số ' + (index + 1) + ', đang úp');
+        btn.setAttribute('aria-pressed', 'false');
+
+        var inner = document.createElement('div');
+        inner.className = 'card-inner';
+
+        var front = document.createElement('div');
+        front.className = 'face front';
+        var iconSpan = document.createElement('span');
+        iconSpan.className = 'front-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = frontIcon;
+        var textSpan = document.createElement('span');
+        textSpan.className = 'front-text';
+        textSpan.textContent = 'Lật';
+        front.appendChild(iconSpan);
+        front.appendChild(textSpan);
+
+        var back = document.createElement('div');
+        back.className = 'face back-face';
+        var span = document.createElement('span');
+        span.className = 'emoji';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = item.emoji;
+        back.appendChild(span);
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        btn.appendChild(inner);
+
+        btn.addEventListener('click', onCardClick);
+        btn.addEventListener('keydown', onCardKeyDown);
+        return btn;
+      }
+
+      function onCardKeyDown(e) {
+        var key = e.key;
+        if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'ArrowDown' && key !== 'ArrowUp') return;
+        e.preventDefault();
+        var cards = boardEl.querySelectorAll('.card');
+        var idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
+        if (isNaN(idx) || !cards.length) return;
+        var cols = getCurrentLevel().cols;
+        var nextIdx = idx;
+        if (key === 'ArrowRight') nextIdx = (idx + 1) % cards.length;
+        else if (key === 'ArrowLeft') nextIdx = (idx - 1 + cards.length) % cards.length;
+        else if (key === 'ArrowDown') nextIdx = (idx + cols < cards.length) ? (idx + cols) : idx;
+        else if (key === 'ArrowUp') nextIdx = (idx - cols >= 0) ? (idx - cols) : idx;
+        if (cards[nextIdx]) cards[nextIdx].focus();
+      }
+
+      function renderBoard() {
+        var pack = getCurrentPack();
+        boardEl.innerHTML = '';
+        for (var i = 0; i < deck.length; i++) {
+          boardEl.appendChild(createCard(deck[i], i, pack.frontIcon));
+        }
+      }
+
+      function onCardClick(e) {
+        var card = e.currentTarget;
+        if (lock) return;
+        if (card === firstCard) return;
+        if (card.classList.contains('matched')) return;
+        if (card.classList.contains('flipped')) return;
+
+        flipOpen(card);
+        playSound('pop');
+
+        if (!firstCard) {
+          firstCard = card;
+          return;
+        }
+
+        secondCard = card;
+        moves += 1;
+        updateStats();
+        checkMatch();
+      }
+
+      function flipOpen(card) {
+        card.classList.add('flipped');
+        card.setAttribute('aria-pressed', 'true');
+        card.setAttribute('aria-label', 'Thẻ ' + (card.getAttribute('data-label') || card.getAttribute('data-emoji')));
+      }
+
+      function flipClose(card) {
+        card.classList.remove('flipped');
+        card.classList.remove('wrong');
+        card.setAttribute('aria-pressed', 'false');
+        var idx = parseInt(card.getAttribute('data-index'), 10);
+        card.setAttribute('aria-label', 'Thẻ số ' + ((isNaN(idx) ? 0 : idx) + 1) + ', đang úp');
+      }
+
+      function checkMatch() {
+        var isMatch = firstCard.getAttribute('data-emoji') === secondCard.getAttribute('data-emoji');
+        if (isMatch) {
+          handleMatch();
+        } else {
+          handleMismatch();
+        }
+      }
+
+      function handleMatch() {
+        firstCard.classList.add('matched');
+        secondCard.classList.add('matched');
+        firstCard.setAttribute('aria-label', 'Đã tìm thấy ' + (firstCard.getAttribute('data-label') || firstCard.getAttribute('data-emoji')));
+        secondCard.setAttribute('aria-label', 'Đã tìm thấy ' + (secondCard.getAttribute('data-label') || secondCard.getAttribute('data-emoji')));
+        found += 1;
+        updateStats();
+        resetPick();
+
+        if (found === pairGoal) {
+          win();
+        } else {
+          playSound('good');
+        }
+      }
+
+      function handleMismatch() {
+        lock = true;
+        var a = firstCard;
+        var b = secondCard;
+        // Chờ thẻ thứ 2 lật xong (~360ms) mới lắc nhẹ rồi giữ ~1050ms cho con kịp nhớ hình
+        wrongAnimTimer = setTimeout(function () {
+          wrongAnimTimer = null;
+          if (a) a.classList.add('wrong');
+          if (b) b.classList.add('wrong');
+          playSound('wrong');
+        }, 360);
+        mismatchTimer = setTimeout(function () {
+          mismatchTimer = null;
+          if (a) flipClose(a);
+          if (b) flipClose(b);
+          resetPick();
+          lock = false;
+        }, 1410);
+      }
+
+      function resetPick() {
+        firstCard = null;
+        secondCard = null;
+      }
+
+      function win() {
+        var pack = getCurrentPack();
+        winMovesEl.textContent = String(moves);
+        if (winPairsEl) winPairsEl.textContent = String(pairGoal);
+        var praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+        var title = winBox.querySelector('h2');
+        var sub = winBox.querySelector('.win-sub');
+        title.textContent = 'Giỏi quá! ' + pack.icon;
+        sub.textContent = praise + ' 🥳';
+        winBox.classList.add('show');
+        saveDone();
+        playSound('win');
+        launchConfetti();
+        winScrollTimer = setTimeout(function () {
+          winScrollTimer = null;
+          try {
+            winBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } catch (e) {
+            // ignore scrollIntoView options errors on old browsers
+          }
+        }, 120);
+      }
+
+      function launchConfetti() {
+        if (confettiTimer !== null) {
+          clearTimeout(confettiTimer);
+          confettiTimer = null;
+        }
+        confettiEl.innerHTML = '';
+        var colors = ['#ff7eb6', '#ffd86f', '#7ad7c6', '#8ec5ff', '#ffb07a', '#b7a6ff'];
+        var count = 36;
+        for (var i = 0; i < count; i++) {
+          var p = document.createElement('span');
+          p.className = 'piece';
+          var size = 8 + Math.random() * 10;
+          p.style.left = (Math.random() * 100) + '%';
+          p.style.width = size + 'px';
+          p.style.height = (size * 1.4) + 'px';
+          p.style.background = colors[i % colors.length];
+          p.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+          p.style.animationDelay = (Math.random() * 0.4) + 's';
+          confettiEl.appendChild(p);
+        }
+        confettiTimer = setTimeout(function () {
+          confettiTimer = null;
+          confettiEl.innerHTML = '';
+        }, 4500);
+      }
+
+      function resetGame() {
+        clearAllTimers();
+        confettiEl.innerHTML = '';
+        applyThemeVisuals();
+        deck = buildDeck();
+        firstCard = null;
+        secondCard = null;
+        lock = false;
+        moves = 0;
+        found = 0;
+        winBox.classList.remove('show');
+        updateStats();
+        renderBoard();
+      }
+
+      restartBtn.addEventListener('click', function () {
+        playSound('pop');
+        resetGame();
+      });
+      nextPackBtn.addEventListener('click', function () {
+        playSound('pop');
+        switchToNextPack();
+      });
+      winReplayBtn.addEventListener('click', function () {
+        playSound('pop');
+        resetGame();
+      });
+      winNextPackBtn.addEventListener('click', function () {
+        playSound('pop');
+        switchToNextPack();
+      });
+
+      renderSelectors();
+      resetGame();
+    })();
+  </script>
+</body>
+</html>

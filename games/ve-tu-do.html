@@ -1,0 +1,1619 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vẽ Tự Do - Bé Họa Sĩ</title>
+  <style>
+    :root {
+      --bg1: #FFF7C2;
+      --bg2: #C9F7FF;
+      --bg3: #FFD6EC;
+      --panel: #ffffff;
+      --ink: #2b2b2b;
+      --accent: #FF6B6B;
+      --accent2: #4ECDC4;
+      --shadow: 0 8px 0 rgba(0,0,0,0.08), 0 12px 24px rgba(0,0,0,0.12);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Trebuchet MS", "Comic Sans MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, #fff 0 8%, transparent 9%),
+        radial-gradient(circle at 85% 15%, #fff 0 6%, transparent 7%),
+        radial-gradient(circle at 20% 85%, #fff 0 7%, transparent 8%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3));
+      overflow-x: hidden;
+    }
+    .app {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: #333;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: 3px solid #FFD166;
+      box-shadow: 0 5px 0 #f2c24f;
+      min-height: 52px;
+    }
+    .back-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #f2c24f; }
+    .title-wrap {
+      flex: 1;
+      text-align: center;
+      min-width: 220px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4.8vw, 2.8rem);
+      line-height: 1.1;
+      color: #FF5A8A;
+      text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(0,0,0,0.05);
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: clamp(0.95rem, 2.6vw, 1.25rem);
+      font-weight: 700;
+      color: #5a5a5a;
+    }
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #333;
+      font-size: 1.25rem;
+      font-weight: 800;
+      min-width: 52px;
+      min-height: 52px;
+      padding: 8px 14px;
+      border-radius: 18px;
+      border: 3px solid #FFD166;
+      box-shadow: 0 5px 0 #f2c24f;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sound-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #f2c24f; }
+    .sound-btn[aria-pressed="false"] { opacity: 0.7; background: #faf3dc; }
+    .badge {
+      background: #fff;
+      border: 3px dashed #7ED957;
+      color: #3a8f2a;
+      padding: 9px 14px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Thanh chọn Giấy nền & Nét mẫu mờ */
+    .creative-bar {
+      background: rgba(255,255,255,0.94);
+      border-radius: 24px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      border: 4px solid #fff;
+      margin-bottom: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .picker-label {
+      flex: 0 0 auto;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #555;
+      background: #FFF6E0;
+      border: 2px solid #FFE29E;
+      border-radius: 12px;
+      padding: 7px 10px;
+      white-space: nowrap;
+    }
+    .chip-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F5F9FF;
+      color: #38465A;
+      border: 3px solid #D7E7FF;
+      border-radius: 15px;
+      padding: 8px 13px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CCE0FF;
+      white-space: nowrap;
+      transition: transform 0.08s, background 0.12s, border-color 0.12s;
+    }
+    .chip-btn:active { transform: translateY(2px); }
+    .chip-btn.selected {
+      background: #FF7AA8;
+      color: #fff;
+      border-color: #E35688;
+      box-shadow: 0 3px 0 #C43D6D;
+    }
+    .chip-btn.stencil-chip.selected {
+      background: #4DA9FF;
+      color: #fff;
+      border-color: #2B88E3;
+      box-shadow: 0 3px 0 #1E6BB8;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .panel {
+      background: rgba(255,255,255,0.92);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 4px solid #fff;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #FFFAE8, #FFF);
+      border-radius: 24px;
+      padding: 10px;
+      border: 4px solid #FFDCEB;
+    }
+    .canvas-frame {
+      background: #fff;
+      border-radius: 16px;
+      padding: 6px;
+      border: 3px solid #E8F4FF;
+      box-shadow: inset 0 0 0 2px #f3f3f3;
+    }
+    .canvas-stack {
+      position: relative;
+      width: 100%;
+      height: min(58vh, 560px);
+      min-height: 320px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .canvas-stack canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+    #bgCanvas { z-index: 1; pointer-events: none; }
+    #stencilCanvas { z-index: 2; pointer-events: none; }
+    #drawCanvas {
+      z-index: 3;
+      background: transparent;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .hint {
+      margin: 10px 4px 2px;
+      font-size: 0.98rem;
+      color: #6f6f6f;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .tools {
+      display: grid;
+      gap: 12px;
+    }
+    .tool-group {
+      background: #FBFDFF;
+      border: 3px solid #EEF4FF;
+      border-radius: 22px;
+      padding: 11px;
+    }
+    .group-title {
+      margin: 0 0 9px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .colors {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .color-btn {
+      aspect-ratio: 1;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.08s;
+    }
+    .color-btn.light { border-color: #D9D9D9; }
+    .color-btn:active { transform: translateY(2px) scale(0.98); }
+    .color-btn.selected {
+      outline: 4px solid #333;
+      outline-offset: 2px;
+      transform: scale(1.04);
+    }
+    .color-btn.selected::after {
+      content: "★";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 2px 3px rgba(0,0,0,0.35);
+    }
+    .color-btn.light.selected::after { color: #444; text-shadow: none; }
+
+    .sizes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .size-btn, .action-btn, .finish-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 11px 10px;
+      min-height: 54px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.08s, filter 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .size-btn:active, .action-btn:active, .finish-btn:active { transform: translateY(3px); }
+    .size-btn {
+      background: #F2F6FF;
+      color: #334;
+      border: 3px solid #DCE8FF;
+      box-shadow: 0 4px 0 #d7e3fb;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .size-btn.selected {
+      background: #FFE37A;
+      border-color: #FFBF47;
+      box-shadow: 0 4px 0 #f0ae2f;
+      color: #5a3a00;
+    }
+    .dot {
+      display: inline-block;
+      border-radius: 50%;
+      background: #555;
+    }
+    .dot.s { width: 10px; height: 10px; }
+    .dot.m { width: 18px; height: 18px; }
+    .dot.l { width: 28px; height: 28px; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .action-btn {
+      color: #fff;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+    }
+    .action-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-draw { background: #4DA9FF; box-shadow: 0 5px 0 #2d8be3; }
+    .btn-draw.selected { outline: 4px solid #1d5f9c; outline-offset: 2px; }
+    .btn-rainbow {
+      background: linear-gradient(90deg, #FF5D5D, #FFB84D, #4CD964, #4FC3F7, #B05CFF);
+      box-shadow: 0 5px 0 #9f4ce0;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+    }
+    .btn-rainbow.selected { outline: 4px solid #6b21a8; outline-offset: 2px; }
+    .btn-stamp { background: #FF85B3; box-shadow: 0 5px 0 #dd5d8d; }
+    .btn-stamp.selected { outline: 4px solid #9d174d; outline-offset: 2px; }
+    .btn-eraser { background: #8E7CFF; box-shadow: 0 5px 0 #6f5fe0; }
+    .btn-eraser.selected { background: #5f4fd6; outline: 4px solid #2f246f; outline-offset: 2px; }
+    .btn-undo { background: #FFB84D; color: #5A3200; box-shadow: 0 5px 0 #d99528; }
+    .btn-clear { background: #FF7A7A; box-shadow: 0 5px 0 #e05e5e; }
+    .btn-clear.confirming {
+      background: #E53935;
+      box-shadow: 0 5px 0 #b71c1c;
+      outline: 4px solid #FFD54A;
+      outline-offset: 2px;
+    }
+    .btn-save {
+      grid-column: 1 / -1;
+      background: #43C59E;
+      box-shadow: 0 5px 0 #2ea784;
+    }
+
+    /* Khay chọn con dấu sticker */
+    .stamp-tray {
+      display: none;
+      margin-top: 9px;
+      padding: 8px;
+      background: #FFF4F8;
+      border: 2px dashed #FFB3D1;
+      border-radius: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .stamp-tray.show { display: grid; }
+    .stamp-opt {
+      background: #fff;
+      border: 3px solid #FFD6E8;
+      border-radius: 13px;
+      min-height: 46px;
+      font-size: 1.55rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 #F5B8D4;
+      transition: transform 0.08s;
+    }
+    .stamp-opt:active { transform: translateY(2px); }
+    .stamp-opt.selected {
+      background: #FFE3F0;
+      border-color: #FF5A8A;
+      transform: scale(1.05);
+    }
+
+    .finish-area {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .finish-btn {
+      width: 100%;
+      font-size: clamp(1.25rem, 3.8vw, 1.75rem);
+      padding: 16px 20px;
+      min-height: 70px;
+      background: linear-gradient(180deg, #FFD54A, #FFB300);
+      color: #5a3200;
+      border: 4px solid #FFED9A;
+      box-shadow: 0 8px 0 #e09a00, 0 14px 24px rgba(0,0,0,0.12);
+    }
+    .praise {
+      display: none;
+      background: #F0FFF4;
+      border: 4px solid #8BE28B;
+      color: #257a2a;
+      border-radius: 22px;
+      padding: 16px;
+      font-size: clamp(1.15rem, 3.4vw, 1.65rem);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.45;
+      box-shadow: 0 6px 0 rgba(60,160,70,0.15);
+    }
+    .praise.show { display: block; animation: pop 0.35s ease-out; }
+    @keyframes pop {
+      0% { transform: scale(0.9); opacity: 0; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    .confetti {
+      position: fixed;
+      pointer-events: none;
+      font-size: 28px;
+      z-index: 50;
+      animation: fall 1.8s ease-out forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 1; }
+      100% { transform: translateY(180px) rotate(260deg) scale(1.2); opacity: 0; }
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 4px solid #FF5A8A;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 900px) {
+      .workspace { grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.95fr); align-items: start; }
+      .canvas-stack { height: min(66vh, 630px); }
+    }
+    @media (max-width: 600px) {
+      .app { padding: 10px 10px 22px; }
+      .colors { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+      .color-btn { min-height: 44px; border-radius: 12px; }
+      .actions { grid-template-columns: 1fr 1fr; }
+      .action-btn, .size-btn { font-size: 0.96rem; min-height: 50px; padding: 10px 6px; }
+      .topbar { justify-content: space-between; }
+      .title-wrap { order: 3; width: 100%; min-width: 0; }
+      .back-btn { padding: 10px 14px; min-height: 46px; font-size: 0.96rem; }
+      .sound-btn { min-width: 46px; min-height: 46px; padding: 8px 10px; font-size: 1.1rem; }
+      .badge { padding: 8px 10px; min-height: 46px; font-size: 0.85rem; }
+      .creative-bar { padding: 10px; border-radius: 20px; }
+      .chip-btn { font-size: 0.88rem; padding: 7px 10px; min-height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <a class="back-btn" href="../index.html#games" aria-label="Quay lại trò chơi">⬅️ Quay lại</a>
+      <div class="title-wrap">
+        <h1>🎨 Vẽ Tự Do</h1>
+        <p class="subtitle">Chọn giấy nền, nét mẫu, bút cầu vồng hoặc con dấu để sáng tạo nha!</p>
+      </div>
+      <div class="topbar-right">
+        <div class="badge">🌟 Bé 3-8 tuổi</div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Bật hoặc tắt âm thanh" aria-pressed="true" title="Âm thanh">🔊</button>
+      </div>
+    </div>
+
+    <section class="creative-bar" aria-label="Chọn giấy nền và nét mẫu gợi ý">
+      <div class="picker-row" id="paperList" role="group" aria-label="Chọn giấy nền">
+        <span class="picker-label">🖼️ Giấy nền:</span>
+        <button class="chip-btn selected" type="button" data-paper="white">📄 Giấy trắng</button>
+        <button class="chip-btn" type="button" data-paper="sky">☁️ Bầu trời</button>
+        <button class="chip-btn" type="button" data-paper="beach">🏖️ Bãi biển</button>
+        <button class="chip-btn" type="button" data-paper="garden">🌷 Khu vườn</button>
+        <button class="chip-btn" type="button" data-paper="space">🌌 Vũ trụ</button>
+        <button class="chip-btn" type="button" data-paper="grid">📓 Ô ly màu</button>
+      </div>
+      <div class="picker-row" id="stencilList" role="group" aria-label="Chọn nét mẫu mờ gợi ý">
+        <span class="picker-label">✏️ Nét mẫu:</span>
+        <button class="chip-btn stencil-chip selected" type="button" data-stencil="none">✨ Tự do</button>
+        <button class="chip-btn stencil-chip" type="button" data-stencil="smile">😊 Mặt cười</button>
+        <button class="chip-btn stencil-chip" type="button" data-stencil="house">🏠 Ngôi nhà</button>
+        <button class="chip-btn stencil-chip" type="button" data-stencil="butterfly">🦋 Con bướm</button>
+        <button class="chip-btn stencil-chip" type="button" data-stencil="rocket">🚀 Tên lửa</button>
+        <button class="chip-btn stencil-chip" type="button" data-stencil="flower">🌸 Bông hoa</button>
+        <button class="chip-btn stencil-chip" type="button" data-stencil="fish">🐟 Con cá</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="panel canvas-wrap">
+        <div class="canvas-frame">
+          <div class="canvas-stack" id="canvasStack">
+            <canvas id="bgCanvas" aria-hidden="true"></canvas>
+            <canvas id="stencilCanvas" aria-hidden="true"></canvas>
+            <canvas id="drawCanvas" aria-label="Bảng vẽ cho bé" role="img"></canvas>
+          </div>
+        </div>
+        <p class="hint" id="canvasHint">👆 Dùng ngón tay hoặc chuột để vẽ lên tranh — Tẩy chỉ xóa nét vẽ, giữ nguyên nền đẹp!</p>
+      </div>
+
+      <div class="panel tools">
+        <div class="tool-group">
+          <p class="group-title">🖍️ Chọn màu</p>
+          <div class="colors" id="colorList">
+            <button class="color-btn selected" type="button" data-color="#FF3B3B" style="background:#FF3B3B" aria-label="Màu đỏ" title="Đỏ"></button>
+            <button class="color-btn" type="button" data-color="#FF9800" style="background:#FF9800" aria-label="Màu cam" title="Cam"></button>
+            <button class="color-btn light" type="button" data-color="#FFD500" style="background:#FFD500" aria-label="Màu vàng" title="Vàng"></button>
+            <button class="color-btn" type="button" data-color="#35C759" style="background:#35C759" aria-label="Màu xanh lá" title="Xanh lá"></button>
+            <button class="color-btn" type="button" data-color="#22D3C5" style="background:#22D3C5" aria-label="Màu xanh ngọc" title="Xanh ngọc"></button>
+            <button class="color-btn" type="button" data-color="#2EC4FF" style="background:#2EC4FF" aria-label="Màu xanh da trời" title="Xanh da trời"></button>
+            <button class="color-btn" type="button" data-color="#4A6BFF" style="background:#4A6BFF" aria-label="Màu xanh đậm" title="Xanh đậm"></button>
+            <button class="color-btn" type="button" data-color="#B05CFF" style="background:#B05CFF" aria-label="Màu tím" title="Tím"></button>
+            <button class="color-btn" type="button" data-color="#FF6FB5" style="background:#FF6FB5" aria-label="Màu hồng" title="Hồng"></button>
+            <button class="color-btn" type="button" data-color="#8D5524" style="background:#8D5524" aria-label="Màu nâu" title="Nâu"></button>
+            <button class="color-btn" type="button" data-color="#2B2D42" style="background:#2B2D42" aria-label="Màu đen" title="Đen"></button>
+            <button class="color-btn light" type="button" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="Màu trắng" title="Trắng"></button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <p class="group-title">✏️ Cỡ nét / Cỡ dấu</p>
+          <div class="sizes">
+            <button class="size-btn" type="button" data-size="6" aria-label="Cỡ nhỏ">
+              <span class="dot s"></span>
+              <span>Nhỏ</span>
+            </button>
+            <button class="size-btn selected" type="button" data-size="14" aria-label="Cỡ vừa">
+              <span class="dot m"></span>
+              <span>Vừa</span>
+            </button>
+            <button class="size-btn" type="button" data-size="28" aria-label="Cỡ to">
+              <span class="dot l"></span>
+              <span>To</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <p class="group-title">🧰 Công cụ sáng tạo</p>
+          <div class="actions">
+            <button class="action-btn btn-draw selected" id="penBtn" type="button">🖊️ Bút vẽ</button>
+            <button class="action-btn btn-rainbow" id="rainbowBtn" type="button">🌈 Cầu vồng</button>
+            <button class="action-btn btn-stamp" id="stampBtn" type="button">⭐ Con dấu</button>
+            <button class="action-btn btn-eraser" id="eraserBtn" type="button">🧽 Tẩy</button>
+            <button class="action-btn btn-undo" id="undoBtn" type="button" disabled>↩️ Hoàn tác</button>
+            <button class="action-btn btn-clear" id="clearBtn" type="button">🗑️ Xóa hết</button>
+            <button class="action-btn btn-save" id="saveBtn" type="button">💾 Lưu ảnh PNG</button>
+          </div>
+
+          <div class="stamp-tray" id="stampTray" role="group" aria-label="Chọn hình con dấu">
+            <button class="stamp-opt selected" type="button" data-stamp="⭐" aria-label="Con dấu ngôi sao">⭐</button>
+            <button class="stamp-opt" type="button" data-stamp="❤️" aria-label="Con dấu trái tim">❤️</button>
+            <button class="stamp-opt" type="button" data-stamp="🌈" aria-label="Con dấu cầu vồng">🌈</button>
+            <button class="stamp-opt" type="button" data-stamp="🦋" aria-label="Con dấu con bướm">🦋</button>
+            <button class="stamp-opt" type="button" data-stamp="🌸" aria-label="Con dấu bông hoa">🌸</button>
+            <button class="stamp-opt" type="button" data-stamp="☀️" aria-label="Con dấu mặt trời">☀️</button>
+            <button class="stamp-opt" type="button" data-stamp="🐶" aria-label="Con dấu chú cún">🐶</button>
+            <button class="stamp-opt" type="button" data-stamp="🚀" aria-label="Con dấu tên lửa">🚀</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel finish-area">
+      <button class="finish-btn" id="finishBtn" type="button">🌈 Con xong rồi!</button>
+      <div class="praise" id="praiseBox" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const bgCanvas = document.getElementById('bgCanvas');
+      const stencilCanvas = document.getElementById('stencilCanvas');
+      const canvas = document.getElementById('drawCanvas');
+      const canvasStack = document.getElementById('canvasStack');
+      if (!bgCanvas || !stencilCanvas || !canvas || !canvasStack) return;
+
+      const bgCtx = bgCanvas.getContext('2d');
+      const stCtx = stencilCanvas.getContext('2d');
+      const ctx = canvas.getContext('2d');
+      if (!bgCtx || !stCtx || !ctx) return;
+
+      const colorButtons = Array.from(document.querySelectorAll('.color-btn'));
+      const sizeButtons = Array.from(document.querySelectorAll('.size-btn'));
+      const paperList = document.getElementById('paperList');
+      const stencilList = document.getElementById('stencilList');
+      const stampTray = document.getElementById('stampTray');
+      const canvasHint = document.getElementById('canvasHint');
+
+      const penBtn = document.getElementById('penBtn');
+      const rainbowBtn = document.getElementById('rainbowBtn');
+      const stampBtn = document.getElementById('stampBtn');
+      const eraserBtn = document.getElementById('eraserBtn');
+      const undoBtn = document.getElementById('undoBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const saveBtn = document.getElementById('saveBtn');
+      const finishBtn = document.getElementById('finishBtn');
+      const praiseBox = document.getElementById('praiseBox');
+      const soundBtn = document.getElementById('soundBtn');
+
+      const MAX_UNDO = 18;
+      let drawing = false;
+      let activePointerId = null;
+      let currentColor = '#FF3B3B';
+      let currentSize = 14;
+      let toolMode = 'pen'; // 'pen' | 'rainbow' | 'stamp' | 'eraser'
+      let currentStamp = '⭐';
+      let currentPaper = 'white';
+      let currentStencil = 'none';
+      let rainbowHue = 0;
+
+      let lastX = 0;
+      let lastY = 0;
+      let hasDrawn = false;
+      let dpr = 1;
+      let initialized = false;
+      let lastCssW = 0;
+      let lastCssH = 0;
+      let lastDpr = 0;
+      let undoStack = [];
+      let confirmClear = false;
+      let clearConfirmTimer = null;
+      let confettiTimers = [];
+      let scrollTimer = null;
+      let orientationTimer = null;
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      const praises = [
+        '🎉 Tuyệt quá! Con là một họa sĩ nhí thật tài!',
+        '🌟 Tranh của con đẹp lung linh! Cô/chú rất tự hào!',
+        '🦄 Ôi chao! Bức tranh này thật sáng tạo và đáng yêu!',
+        '🌈 Con vẽ giỏi quá! Màu sắc đẹp như cầu vồng!',
+        '🏆 Xin chúc mừng họa sĩ nhí! Con đã làm rất tuyệt!'
+      ];
+
+      function getAudioCtx() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type, volume, delay) {
+        if (!soundEnabled) return;
+        try {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          const now = ac.currentTime + (delay || 0);
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.13, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      function playSound(kind) {
+        if (!soundEnabled) return;
+        if (kind === 'pop') {
+          playTone(540, 0.08, 'sine', 0.11, 0);
+        } else if (kind === 'stamp') {
+          playTone(520, 0.07, 'triangle', 0.12, 0);
+          playTone(760, 0.09, 'triangle', 0.11, 0.045);
+        } else if (kind === 'good') {
+          playTone(480, 0.09, 'triangle', 0.12, 0);
+          playTone(720, 0.13, 'triangle', 0.12, 0.06);
+        } else if (kind === 'retry') {
+          playTone(340, 0.12, 'sine', 0.1, 0);
+          playTone(280, 0.15, 'sine', 0.09, 0.09);
+        } else if (kind === 'win') {
+          playTone(523.25, 0.15, 'triangle', 0.15, 0);
+          playTone(659.25, 0.15, 'triangle', 0.15, 0.11);
+          playTone(783.99, 0.18, 'triangle', 0.15, 0.22);
+          playTone(1046.5, 0.36, 'triangle', 0.17, 0.34);
+        }
+      }
+
+      if (soundBtn) {
+        soundBtn.addEventListener('click', function () {
+          soundEnabled = !soundEnabled;
+          soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+          soundBtn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+          if (soundEnabled) playSound('pop');
+        });
+      }
+
+      /* ===================== VẼ 6 GIẤY NỀN ===================== */
+      function drawCloud(c, x, y, s) {
+        c.save();
+        c.fillStyle = 'rgba(255,255,255,0.92)';
+        c.beginPath();
+        c.arc(x, y, s * 0.42, 0, Math.PI * 2);
+        c.arc(x + s * 0.38, y - s * 0.14, s * 0.5, 0, Math.PI * 2);
+        c.arc(x + s * 0.82, y, s * 0.4, 0, Math.PI * 2);
+        c.arc(x + s * 0.42, y + s * 0.12, s * 0.42, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      function drawPaperBackground() {
+        const w = bgCanvas.width;
+        const h = bgCanvas.height;
+        if (w <= 0 || h <= 0) return;
+
+        bgCtx.save();
+        bgCtx.setTransform(1, 0, 0, 1, 0, 0);
+        bgCtx.clearRect(0, 0, w, h);
+
+        if (currentPaper === 'white') {
+          bgCtx.fillStyle = '#FFFFFF';
+          bgCtx.fillRect(0, 0, w, h);
+        } else if (currentPaper === 'sky') {
+          const grad = bgCtx.createLinearGradient(0, 0, 0, h);
+          grad.addColorStop(0, '#9ADFFF');
+          grad.addColorStop(0.65, '#D7F3FF');
+          grad.addColorStop(1, '#F2FBFF');
+          bgCtx.fillStyle = grad;
+          bgCtx.fillRect(0, 0, w, h);
+
+          // Mặt trời góc phải
+          const sr = Math.min(w, h) * 0.085;
+          const sx = w * 0.86;
+          const sy = h * 0.17;
+          bgCtx.fillStyle = '#FFE066';
+          bgCtx.beginPath();
+          bgCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+          bgCtx.fill();
+          bgCtx.strokeStyle = 'rgba(255, 200, 60, 0.7)';
+          bgCtx.lineWidth = Math.max(3, sr * 0.12);
+          bgCtx.lineCap = 'round';
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            bgCtx.beginPath();
+            bgCtx.moveTo(sx + Math.cos(a) * sr * 1.25, sy + Math.sin(a) * sr * 1.25);
+            bgCtx.lineTo(sx + Math.cos(a) * sr * 1.65, sy + Math.sin(a) * sr * 1.65);
+            bgCtx.stroke();
+          }
+          // Mây bồng bềnh
+          const cs = Math.min(w, h) * 0.13;
+          drawCloud(bgCtx, w * 0.14, h * 0.22, cs);
+          drawCloud(bgCtx, w * 0.48, h * 0.16, cs * 0.85);
+          drawCloud(bgCtx, w * 0.28, h * 0.78, cs * 0.75);
+          drawCloud(bgCtx, w * 0.74, h * 0.72, cs * 0.9);
+        } else if (currentPaper === 'beach') {
+          // Trời
+          const sky = bgCtx.createLinearGradient(0, 0, 0, h * 0.56);
+          sky.addColorStop(0, '#8AD8FF');
+          sky.addColorStop(1, '#DDF6FF');
+          bgCtx.fillStyle = sky;
+          bgCtx.fillRect(0, 0, w, h * 0.56);
+
+          // Mặt trời
+          const sr = Math.min(w, h) * 0.08;
+          bgCtx.fillStyle = '#FFD43B';
+          bgCtx.beginPath();
+          bgCtx.arc(w * 0.14, h * 0.17, sr, 0, Math.PI * 2);
+          bgCtx.fill();
+          drawCloud(bgCtx, w * 0.62, h * 0.16, Math.min(w, h) * 0.11);
+
+          // Biển xanh
+          const sea = bgCtx.createLinearGradient(0, h * 0.52, 0, h * 0.78);
+          sea.addColorStop(0, '#38C6F4');
+          sea.addColorStop(1, '#66DFEB');
+          bgCtx.fillStyle = sea;
+          bgCtx.fillRect(0, h * 0.52, w, h * 0.28);
+
+          // Bãi cát vàng lượn sóng
+          bgCtx.fillStyle = '#FFE39F';
+          bgCtx.beginPath();
+          bgCtx.moveTo(0, h * 0.76);
+          bgCtx.quadraticCurveTo(w * 0.35, h * 0.71, w * 0.65, h * 0.76);
+          bgCtx.quadraticCurveTo(w * 0.85, h * 0.79, w, h * 0.74);
+          bgCtx.lineTo(w, h);
+          bgCtx.lineTo(0, h);
+          bgCtx.closePath();
+          bgCtx.fill();
+
+          // Viền bọt sóng trắng
+          bgCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+          bgCtx.lineWidth = Math.max(3, h * 0.01);
+          bgCtx.beginPath();
+          bgCtx.moveTo(0, h * 0.76);
+          bgCtx.quadraticCurveTo(w * 0.35, h * 0.71, w * 0.65, h * 0.76);
+          bgCtx.quadraticCurveTo(w * 0.85, h * 0.79, w, h * 0.74);
+          bgCtx.stroke();
+        } else if (currentPaper === 'garden') {
+          // Trời pastel
+          const sky = bgCtx.createLinearGradient(0, 0, 0, h * 0.72);
+          sky.addColorStop(0, '#C5EEFF');
+          sky.addColorStop(1, '#F0FBFF');
+          bgCtx.fillStyle = sky;
+          bgCtx.fillRect(0, 0, w, h);
+
+          drawCloud(bgCtx, w * 0.16, h * 0.18, Math.min(w, h) * 0.1);
+          drawCloud(bgCtx, w * 0.72, h * 0.15, Math.min(w, h) * 0.09);
+
+          // Đồi cỏ sau
+          bgCtx.fillStyle = '#B7EC94';
+          bgCtx.beginPath();
+          bgCtx.moveTo(0, h * 0.76);
+          bgCtx.quadraticCurveTo(w * 0.25, h * 0.62, w * 0.55, h * 0.72);
+          bgCtx.quadraticCurveTo(w * 0.82, h * 0.8, w, h * 0.68);
+          bgCtx.lineTo(w, h);
+          bgCtx.lineTo(0, h);
+          bgCtx.closePath();
+          bgCtx.fill();
+
+          // Đồi cỏ trước
+          bgCtx.fillStyle = '#8FE06C';
+          bgCtx.beginPath();
+          bgCtx.moveTo(0, h * 0.82);
+          bgCtx.quadraticCurveTo(w * 0.4, h * 0.74, w * 0.75, h * 0.82);
+          bgCtx.quadraticCurveTo(w * 0.9, h * 0.85, w, h * 0.8);
+          bgCtx.lineTo(w, h);
+          bgCtx.lineTo(0, h);
+          bgCtx.closePath();
+          bgCtx.fill();
+
+          // Chấm hoa nhỏ xinh trên cỏ
+          const flowerColors = ['#FF85C0', '#FFD43B', '#FFA94D', '#FFFFFF'];
+          const spots = [
+            [0.09, 0.9], [0.22, 0.88], [0.38, 0.93], [0.56, 0.89],
+            [0.72, 0.92], [0.87, 0.89], [0.94, 0.94]
+          ];
+          const fr = Math.max(4, Math.min(w, h) * 0.012);
+          for (let i = 0; i < spots.length; i++) {
+            const fx = w * spots[i][0];
+            const fy = h * spots[i][1];
+            bgCtx.fillStyle = flowerColors[i % flowerColors.length];
+            bgCtx.beginPath();
+            bgCtx.arc(fx, fy, fr, 0, Math.PI * 2);
+            bgCtx.fill();
+            bgCtx.fillStyle = '#FFE066';
+            bgCtx.beginPath();
+            bgCtx.arc(fx, fy, fr * 0.42, 0, Math.PI * 2);
+            bgCtx.fill();
+          }
+        } else if (currentPaper === 'space') {
+          const spaceGrad = bgCtx.createLinearGradient(0, 0, 0, h);
+          spaceGrad.addColorStop(0, '#12193A');
+          spaceGrad.addColorStop(0.55, '#1D2554');
+          spaceGrad.addColorStop(1, '#2D2863');
+          bgCtx.fillStyle = spaceGrad;
+          bgCtx.fillRect(0, 0, w, h);
+
+          // Các ngôi sao lấp lánh cố định (không nhảy khi resize)
+          const stars = [
+            [0.08, 0.14, 2.5], [0.18, 0.34, 1.8], [0.26, 0.11, 2.8], [0.35, 0.25, 1.7],
+            [0.47, 0.14, 2.2], [0.58, 0.28, 1.6], [0.68, 0.12, 2.6], [0.79, 0.24, 2.0],
+            [0.91, 0.18, 2.4], [0.12, 0.62, 2.2], [0.24, 0.82, 2.6], [0.42, 0.78, 1.8],
+            [0.64, 0.85, 2.3], [0.84, 0.76, 2.5], [0.92, 0.56, 1.9], [0.52, 0.52, 1.5],
+            [0.06, 0.88, 2.0], [0.75, 0.44, 1.8]
+          ];
+          for (let i = 0; i < stars.length; i++) {
+            bgCtx.fillStyle = i % 3 === 0 ? '#FFF3B0' : 'rgba(255,255,255,0.85)';
+            bgCtx.beginPath();
+            bgCtx.arc(w * stars[i][0], h * stars[i][1], stars[i][2] * dpr, 0, Math.PI * 2);
+            bgCtx.fill();
+          }
+
+          // Mặt trăng lưỡi liềm góc trái trên
+          const mr = Math.min(w, h) * 0.075;
+          const mx = w * 0.13;
+          const my = h * 0.19;
+          bgCtx.fillStyle = '#FFE680';
+          bgCtx.beginPath();
+          bgCtx.arc(mx, my, mr, 0, Math.PI * 2);
+          bgCtx.fill();
+          bgCtx.fillStyle = '#161E44';
+          bgCtx.beginPath();
+          bgCtx.arc(mx + mr * 0.38, my - mr * 0.14, mr * 0.85, 0, Math.PI * 2);
+          bgCtx.fill();
+
+          // Hành tinh nhỏ góc phải dưới
+          const pr = Math.min(w, h) * 0.055;
+          const px = w * 0.86;
+          const py = h * 0.82;
+          bgCtx.strokeStyle = 'rgba(255, 200, 120, 0.65)';
+          bgCtx.lineWidth = Math.max(3, pr * 0.22);
+          bgCtx.beginPath();
+          bgCtx.ellipse(px, py, pr * 1.85, pr * 0.5, -0.32, 0, Math.PI * 2);
+          bgCtx.stroke();
+          bgCtx.fillStyle = '#FF9F68';
+          bgCtx.beginPath();
+          bgCtx.arc(px, py, pr, 0, Math.PI * 2);
+          bgCtx.fill();
+        } else if (currentPaper === 'grid') {
+          bgCtx.fillStyle = '#FFFDF4';
+          bgCtx.fillRect(0, 0, w, h);
+          const step = Math.max(26, Math.round(Math.min(w, h) / 14));
+          bgCtx.fillStyle = 'rgba(130, 175, 230, 0.42)';
+          for (let x = step; x < w; x += step) {
+            for (let y = step; y < h; y += step) {
+              bgCtx.beginPath();
+              bgCtx.arc(x, y, Math.max(1.8, 2 * dpr), 0, Math.PI * 2);
+              bgCtx.fill();
+            }
+          }
+          // Khung viền pastel dễ thương
+          bgCtx.strokeStyle = '#FFD6A5';
+          bgCtx.lineWidth = Math.max(6, 6 * dpr);
+          bgCtx.strokeRect(10 * dpr, 10 * dpr, w - 20 * dpr, h - 20 * dpr);
+        }
+
+        bgCtx.restore();
+      }
+
+      /* ===================== VẼ 6 NÉT MẪU MỜ (STENCILS) ===================== */
+      function drawStencilGuide() {
+        const w = stencilCanvas.width;
+        const h = stencilCanvas.height;
+        if (w <= 0 || h <= 0) return;
+
+        stCtx.save();
+        stCtx.setTransform(1, 0, 0, 1, 0, 0);
+        stCtx.clearRect(0, 0, w, h);
+
+        if (currentStencil === 'none') {
+          stCtx.restore();
+          return;
+        }
+
+        const isDark = currentPaper === 'space';
+        const s = Math.min(w, h);
+        const cx = w / 2;
+        const cy = h / 2;
+
+        stCtx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.42)' : 'rgba(92, 120, 160, 0.36)';
+        stCtx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.32)' : 'rgba(92, 120, 160, 0.25)';
+        stCtx.lineWidth = Math.max(3, s * 0.0085);
+        stCtx.lineCap = 'round';
+        stCtx.lineJoin = 'round';
+        stCtx.setLineDash([s * 0.022, s * 0.018]);
+
+        if (currentStencil === 'smile') {
+          const r = s * 0.33;
+          stCtx.beginPath();
+          stCtx.arc(cx, cy, r, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Mắt
+          stCtx.setLineDash([]);
+          stCtx.beginPath();
+          stCtx.arc(cx - r * 0.35, cy - r * 0.2, r * 0.11, 0, Math.PI * 2);
+          stCtx.arc(cx + r * 0.35, cy - r * 0.2, r * 0.11, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Má hồng
+          stCtx.setLineDash([s * 0.015, s * 0.012]);
+          stCtx.beginPath();
+          stCtx.arc(cx - r * 0.55, cy + r * 0.08, r * 0.12, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.arc(cx + r * 0.55, cy + r * 0.08, r * 0.12, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Nụ cười to
+          stCtx.beginPath();
+          stCtx.arc(cx, cy + r * 0.05, r * 0.46, 0.18 * Math.PI, 0.82 * Math.PI);
+          stCtx.stroke();
+        } else if (currentStencil === 'house') {
+          const bw = s * 0.56;
+          const bh = s * 0.38;
+          const x0 = cx - bw / 2;
+          const y0 = cy - bh * 0.1;
+          // Mái nhà
+          stCtx.beginPath();
+          stCtx.moveTo(x0 - bw * 0.12, y0);
+          stCtx.lineTo(cx, y0 - bh * 0.85);
+          stCtx.lineTo(x0 + bw * 1.12, y0);
+          stCtx.closePath();
+          stCtx.stroke();
+          // Ống khói
+          stCtx.strokeRect(cx + bw * 0.22, y0 - bh * 0.72, bw * 0.13, bh * 0.36);
+          // Thân nhà
+          stCtx.strokeRect(x0, y0, bw, bh);
+          // Cửa chính
+          stCtx.strokeRect(cx - bw * 0.13, y0 + bh * 0.42, bw * 0.26, bh * 0.58);
+          // 2 cửa sổ
+          stCtx.strokeRect(x0 + bw * 0.09, y0 + bh * 0.18, bw * 0.2, bw * 0.2);
+          stCtx.strokeRect(x0 + bw * 0.71, y0 + bh * 0.18, bw * 0.2, bw * 0.2);
+        } else if (currentStencil === 'butterfly') {
+          // Cánh trên trái & phải
+          stCtx.beginPath();
+          stCtx.ellipse(cx - s * 0.18, cy - s * 0.11, s * 0.19, s * 0.14, -0.45, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.ellipse(cx + s * 0.18, cy - s * 0.11, s * 0.19, s * 0.14, 0.45, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Cánh dưới trái & phải
+          stCtx.beginPath();
+          stCtx.ellipse(cx - s * 0.14, cy + s * 0.14, s * 0.14, s * 0.11, 0.5, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.ellipse(cx + s * 0.14, cy + s * 0.14, s * 0.14, s * 0.11, -0.5, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Hoa văn trên cánh
+          stCtx.beginPath();
+          stCtx.arc(cx - s * 0.2, cy - s * 0.12, s * 0.06, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.arc(cx + s * 0.2, cy - s * 0.12, s * 0.06, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Thân & đầu
+          stCtx.beginPath();
+          stCtx.ellipse(cx, cy + s * 0.04, s * 0.045, s * 0.19, 0, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.arc(cx, cy - s * 0.19, s * 0.055, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Râu
+          stCtx.beginPath();
+          stCtx.moveTo(cx - s * 0.025, cy - s * 0.24);
+          stCtx.quadraticCurveTo(cx - s * 0.08, cy - s * 0.34, cx - s * 0.13, cy - s * 0.32);
+          stCtx.moveTo(cx + s * 0.025, cy - s * 0.24);
+          stCtx.quadraticCurveTo(cx + s * 0.08, cy - s * 0.34, cx + s * 0.13, cy - s * 0.32);
+          stCtx.stroke();
+        } else if (currentStencil === 'rocket') {
+          // Thân tên lửa
+          stCtx.beginPath();
+          stCtx.moveTo(cx, cy - s * 0.38);
+          stCtx.quadraticCurveTo(cx + s * 0.17, cy - s * 0.16, cx + s * 0.13, cy + s * 0.19);
+          stCtx.lineTo(cx - s * 0.13, cy + s * 0.19);
+          stCtx.quadraticCurveTo(cx - s * 0.17, cy - s * 0.16, cx, cy - s * 0.38);
+          stCtx.closePath();
+          stCtx.stroke();
+          // Vạch mũi
+          stCtx.beginPath();
+          stCtx.moveTo(cx - s * 0.115, cy - s * 0.18);
+          stCtx.lineTo(cx + s * 0.115, cy - s * 0.18);
+          stCtx.stroke();
+          // Cánh trái & phải
+          stCtx.beginPath();
+          stCtx.moveTo(cx - s * 0.14, cy + s * 0.02);
+          stCtx.lineTo(cx - s * 0.27, cy + s * 0.24);
+          stCtx.lineTo(cx - s * 0.13, cy + s * 0.19);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.moveTo(cx + s * 0.14, cy + s * 0.02);
+          stCtx.lineTo(cx + s * 0.27, cy + s * 0.24);
+          stCtx.lineTo(cx + s * 0.13, cy + s * 0.19);
+          stCtx.stroke();
+          // Cửa sổ tròn
+          stCtx.beginPath();
+          stCtx.arc(cx, cy - s * 0.04, s * 0.072, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Ngọn lửa
+          stCtx.beginPath();
+          stCtx.moveTo(cx - s * 0.08, cy + s * 0.2);
+          stCtx.quadraticCurveTo(cx, cy + s * 0.42, cx + s * 0.08, cy + s * 0.2);
+          stCtx.stroke();
+        } else if (currentStencil === 'flower') {
+          const fcy = cy - s * 0.12;
+          const pr = s * 0.11;
+          const dist = s * 0.165;
+          for (let i = 0; i < 6; i++) {
+            const ang = (i * Math.PI) / 3;
+            stCtx.beginPath();
+            stCtx.arc(cx + Math.cos(ang) * dist, fcy + Math.sin(ang) * dist, pr, 0, Math.PI * 2);
+            stCtx.stroke();
+          }
+          stCtx.beginPath();
+          stCtx.arc(cx, fcy, s * 0.095, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Thân cây & 2 lá
+          stCtx.beginPath();
+          stCtx.moveTo(cx, fcy + s * 0.25);
+          stCtx.lineTo(cx, cy + s * 0.38);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.ellipse(cx - s * 0.1, cy + s * 0.22, s * 0.095, s * 0.045, -0.4, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.ellipse(cx + s * 0.1, cy + s * 0.24, s * 0.095, s * 0.045, 0.4, 0, Math.PI * 2);
+          stCtx.stroke();
+        } else if (currentStencil === 'fish') {
+          // Thân cá
+          stCtx.beginPath();
+          stCtx.ellipse(cx - s * 0.04, cy, s * 0.28, s * 0.18, 0, 0, Math.PI * 2);
+          stCtx.stroke();
+          // Đuôi cá
+          stCtx.beginPath();
+          stCtx.moveTo(cx + s * 0.23, cy);
+          stCtx.lineTo(cx + s * 0.39, cy - s * 0.16);
+          stCtx.lineTo(cx + s * 0.39, cy + s * 0.16);
+          stCtx.closePath();
+          stCtx.stroke();
+          // Vây trên & dưới
+          stCtx.beginPath();
+          stCtx.moveTo(cx - s * 0.06, cy - s * 0.17);
+          stCtx.quadraticCurveTo(cx + s * 0.04, cy - s * 0.3, cx + s * 0.12, cy - s * 0.16);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.moveTo(cx - s * 0.04, cy + s * 0.17);
+          stCtx.quadraticCurveTo(cx + s * 0.04, cy + s * 0.29, cx + s * 0.11, cy + s * 0.16);
+          stCtx.stroke();
+          // Mắt & bong bóng
+          stCtx.beginPath();
+          stCtx.arc(cx - s * 0.18, cy - s * 0.04, s * 0.032, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.arc(cx - s * 0.37, cy - s * 0.14, s * 0.025, 0, Math.PI * 2);
+          stCtx.stroke();
+          stCtx.beginPath();
+          stCtx.arc(cx - s * 0.4, cy - s * 0.24, s * 0.035, 0, Math.PI * 2);
+          stCtx.stroke();
+        }
+
+        stCtx.restore();
+      }
+
+      /* ===================== SNAPSHOT & UNDO ===================== */
+      function makeSnapshot() {
+        const snap = document.createElement('canvas');
+        snap.width = canvas.width;
+        snap.height = canvas.height;
+        const snapCtx = snap.getContext('2d');
+        if (snapCtx) snapCtx.drawImage(canvas, 0, 0);
+        return snap;
+      }
+
+      function drawSnapshotContain(snap) {
+        if (!snap || snap.width <= 0 || snap.height <= 0) return;
+        const scale = Math.min(canvas.width / snap.width, canvas.height / snap.height);
+        const drawW = snap.width * scale;
+        const drawH = snap.height * scale;
+        const offsetX = (canvas.width - drawW) / 2;
+        const offsetY = (canvas.height - drawH) / 2;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(snap, 0, 0, snap.width, snap.height, offsetX, offsetY, drawW, drawH);
+        ctx.restore();
+      }
+
+      function clearDrawLayer() {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+
+      function updateUndoBtn() {
+        if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+      }
+
+      function pushUndoState() {
+        if (canvas.width <= 0 || canvas.height <= 0) return;
+        undoStack.push({ snap: makeSnapshot(), hasDrawn: hasDrawn });
+        if (undoStack.length > MAX_UNDO) undoStack.shift();
+        updateUndoBtn();
+      }
+
+      function resetClearConfirm() {
+        confirmClear = false;
+        if (clearConfirmTimer !== null) {
+          clearTimeout(clearConfirmTimer);
+          clearConfirmTimer = null;
+        }
+        clearBtn.classList.remove('confirming');
+        clearBtn.textContent = '🗑️ Xóa hết';
+      }
+
+      function clearConfetti() {
+        for (let i = 0; i < confettiTimers.length; i++) {
+          clearTimeout(confettiTimers[i]);
+        }
+        confettiTimers = [];
+        document.querySelectorAll('.confetti').forEach(function (el) {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        });
+      }
+
+      function getDpr() {
+        return Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      }
+
+      function resizeCanvas(preserve) {
+        const rect = canvasStack.getBoundingClientRect();
+        const cssW = Math.round(rect.width || canvasStack.clientWidth || 600);
+        const cssH = Math.round(rect.height || canvasStack.clientHeight || 360);
+        const nextDpr = getDpr();
+
+        if (initialized) {
+          const widthDiff = Math.abs(cssW - lastCssW);
+          const heightDiff = Math.abs(cssH - lastCssH);
+          if (widthDiff <= 16 && heightDiff <= 48 && nextDpr === lastDpr) {
+            return;
+          }
+        }
+
+        dpr = nextDpr;
+        const nextWidth = Math.max(300, Math.floor(cssW * dpr));
+        const nextHeight = Math.max(260, Math.floor(cssH * dpr));
+
+        if (initialized && canvas.width === nextWidth && canvas.height === nextHeight) {
+          drawPaperBackground();
+          drawStencilGuide();
+          return;
+        }
+
+        let snapshot = null;
+        if (preserve && initialized && canvas.width > 0 && canvas.height > 0) {
+          snapshot = makeSnapshot();
+        }
+
+        bgCanvas.width = nextWidth;
+        bgCanvas.height = nextHeight;
+        stencilCanvas.width = nextWidth;
+        stencilCanvas.height = nextHeight;
+        canvas.width = nextWidth;
+        canvas.height = nextHeight;
+
+        lastCssW = cssW;
+        lastCssH = cssH;
+        lastDpr = dpr;
+        initialized = true;
+
+        drawPaperBackground();
+        drawStencilGuide();
+        clearDrawLayer();
+        if (snapshot) {
+          drawSnapshotContain(snapshot);
+        }
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      }
+
+      function getPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (evt.clientX - rect.left) * scaleX,
+          y: (evt.clientY - rect.top) * scaleY
+        };
+      }
+
+      function getActiveStrokeColor() {
+        if (toolMode === 'rainbow') {
+          rainbowHue = (rainbowHue + 5) % 360;
+          return 'hsl(' + rainbowHue + ', 92%, 55%)';
+        }
+        return currentColor;
+      }
+
+      function drawDot(x, y) {
+        const isErase = toolMode === 'eraser';
+        const r = ((isErase ? currentSize * 1.35 : currentSize) * dpr) / 2;
+        ctx.save();
+        ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
+        ctx.fillStyle = isErase ? 'rgba(0,0,0,1)' : getActiveStrokeColor();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStampAt(x, y) {
+        const pxSize = Math.round((currentSize * 2.4 + 28) * dpr);
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.font = pxSize + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(currentStamp, x, y);
+        ctx.restore();
+      }
+
+      function startDraw(evt) {
+        if (evt.button !== undefined && evt.button !== 0 && evt.pointerType === 'mouse') return;
+        evt.preventDefault();
+        resetClearConfirm();
+        pushUndoState();
+        const pos = getPos(evt);
+
+        if (toolMode === 'stamp') {
+          drawStampAt(pos.x, pos.y);
+          hasDrawn = true;
+          playSound('stamp');
+          return;
+        }
+
+        drawing = true;
+        activePointerId = evt.pointerId;
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(evt.pointerId); } catch (e) {}
+        }
+        lastX = pos.x;
+        lastY = pos.y;
+        drawDot(pos.x, pos.y);
+        hasDrawn = true;
+      }
+
+      function draw(evt) {
+        if (!drawing) return;
+        if (activePointerId !== null && evt.pointerId !== activePointerId) return;
+        if (evt.pointerType === 'mouse' && evt.buttons !== 1) { stopDraw(evt); return; }
+        evt.preventDefault();
+        const pos = getPos(evt);
+        const isErase = toolMode === 'eraser';
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = isErase ? 'rgba(0,0,0,1)' : getActiveStrokeColor();
+        ctx.lineWidth = (isErase ? currentSize * 1.35 : currentSize) * dpr;
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        ctx.restore();
+        lastX = pos.x;
+        lastY = pos.y;
+        hasDrawn = true;
+      }
+
+      function stopDraw(evt) {
+        if (!drawing) return;
+        if (evt && activePointerId !== null && evt.pointerId !== activePointerId) return;
+        drawing = false;
+        activePointerId = null;
+        if (evt && canvas.releasePointerCapture) {
+          try { canvas.releasePointerCapture(evt.pointerId); } catch (e) {}
+        }
+      }
+
+      function setToolMode(mode, playSfx) {
+        resetClearConfirm();
+        toolMode = mode;
+        penBtn.classList.toggle('selected', mode === 'pen');
+        rainbowBtn.classList.toggle('selected', mode === 'rainbow');
+        stampBtn.classList.toggle('selected', mode === 'stamp');
+        eraserBtn.classList.toggle('selected', mode === 'eraser');
+        stampTray.classList.toggle('show', mode === 'stamp');
+        canvas.style.cursor = mode === 'stamp' ? 'pointer' : 'crosshair';
+
+        if (canvasHint) {
+          if (mode === 'stamp') {
+            canvasHint.textContent = '⭐ Chế độ Con dấu: Chạm vào bất kỳ chỗ nào trên tranh để đóng dấu ' + currentStamp + ' nha!';
+          } else if (mode === 'rainbow') {
+            canvasHint.textContent = '🌈 Bút cầu vồng: Kéo ngón tay để vẽ nét đổi màu lung linh!';
+          } else if (mode === 'eraser') {
+            canvasHint.textContent = '🧽 Cục tẩy: Tẩy chỉ xóa nét vẽ, giữ nguyên giấy nền và nét mẫu!';
+          } else {
+            canvasHint.textContent = '👆 Dùng ngón tay hoặc chuột để vẽ lên tranh — Con có thể đổi giấy nền bất kỳ lúc nào!';
+          }
+        }
+        if (playSfx) playSound('pop');
+      }
+
+      function setColor(color, btn) {
+        currentColor = color;
+        colorButtons.forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        setToolMode('pen', true);
+      }
+
+      function setSize(size, btn) {
+        resetClearConfirm();
+        currentSize = Number(size);
+        sizeButtons.forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        playSound('pop');
+      }
+
+      function undoCanvas() {
+        resetClearConfirm();
+        if (undoStack.length === 0) return;
+        const entry = undoStack.pop();
+        clearDrawLayer();
+        if (entry && entry.snap) {
+          drawSnapshotContain(entry.snap);
+        }
+        hasDrawn = Boolean(entry && entry.hasDrawn);
+        updateUndoBtn();
+        playSound('pop');
+      }
+
+      function handleClearClick() {
+        if (!hasDrawn) {
+          resetClearConfirm();
+          clearDrawLayer();
+          praiseBox.classList.remove('show');
+          praiseBox.textContent = '';
+          playSound('pop');
+          return;
+        }
+        if (!confirmClear) {
+          confirmClear = true;
+          clearBtn.classList.add('confirming');
+          clearBtn.textContent = '⚠️ Bấm nữa để xóa';
+          playSound('retry');
+          clearConfirmTimer = setTimeout(function () {
+            resetClearConfirm();
+          }, 3500);
+          return;
+        }
+        resetClearConfirm();
+        pushUndoState();
+        clearDrawLayer();
+        hasDrawn = false;
+        praiseBox.classList.remove('show');
+        praiseBox.textContent = '';
+        playSound('pop');
+      }
+
+      function saveImage() {
+        try {
+          const exportCanvas = document.createElement('canvas');
+          exportCanvas.width = canvas.width;
+          exportCanvas.height = canvas.height;
+          const ex = exportCanvas.getContext('2d');
+          ex.fillStyle = '#FFFFFF';
+          ex.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+          ex.drawImage(bgCanvas, 0, 0);
+          if (currentStencil !== 'none') {
+            ex.drawImage(stencilCanvas, 0, 0);
+          }
+          ex.drawImage(canvas, 0, 0);
+
+          const link = document.createElement('a');
+          const stamp = new Date();
+          const name = 'be-ve-tu-do-' + stamp.getFullYear() +
+            String(stamp.getMonth() + 1).padStart(2, '0') +
+            String(stamp.getDate()).padStart(2, '0') + '-' +
+            String(stamp.getHours()).padStart(2, '0') +
+            String(stamp.getMinutes()).padStart(2, '0') +
+            String(stamp.getSeconds()).padStart(2, '0') + '.png';
+          link.download = name;
+          link.href = exportCanvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } catch (e) {
+          window.alert('Chưa lưu được ảnh. Mẹ/bố thử lại giúp con nhé!');
+        }
+      }
+
+      function markDone() {
+        try {
+          const key = 'art-kids-games-v1';
+          const raw = localStorage.getItem(key);
+          const data = raw ? JSON.parse(raw) : {};
+          const safeData = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
+          safeData['ve-tu-do'] = true;
+          localStorage.setItem(key, JSON.stringify(safeData));
+        } catch (e) {}
+      }
+
+      function showPraise() {
+        const message = praises[Math.floor(Math.random() * praises.length)];
+        praiseBox.textContent = message + (hasDrawn ? ' Con đã hoàn thành bức tranh của mình!' : ' Lần sau con hãy vẽ thêm nhiều màu nữa nhé!');
+        praiseBox.classList.add('show');
+        playSound('win');
+        burstConfetti();
+        if (scrollTimer !== null) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          scrollTimer = null;
+          try {
+            praiseBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } catch (e) {}
+        }, 120);
+      }
+
+      function burstConfetti() {
+        clearConfetti();
+        const icons = ['🌟', '🎨', '🌈', '💖', '✨', '🦋'];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('div');
+          el.className = 'confetti';
+          el.textContent = icons[i % icons.length];
+          el.style.left = (10 + Math.random() * 80) + 'vw';
+          el.style.top = (10 + Math.random() * 20) + 'vh';
+          el.style.animationDelay = (Math.random() * 0.3) + 's';
+          document.body.appendChild(el);
+          const tid = setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 2400);
+          confettiTimers.push(tid);
+        }
+      }
+
+      // Sự kiện chọn Giấy nền
+      paperList.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-paper]');
+        if (!btn) return;
+        currentPaper = btn.dataset.paper;
+        paperList.querySelectorAll('[data-paper]').forEach(function (b) {
+          b.classList.toggle('selected', b === btn);
+        });
+        drawPaperBackground();
+        drawStencilGuide(); // cập nhật độ tương phản nét mẫu cho nền tối/sáng
+        playSound('pop');
+      });
+
+      // Sự kiện chọn Nét mẫu mờ
+      stencilList.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-stencil]');
+        if (!btn) return;
+        currentStencil = btn.dataset.stencil;
+        stencilList.querySelectorAll('[data-stencil]').forEach(function (b) {
+          b.classList.toggle('selected', b === btn);
+        });
+        drawStencilGuide();
+        playSound('pop');
+      });
+
+      // Sự kiện chọn Con dấu
+      stampTray.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-stamp]');
+        if (!btn) return;
+        currentStamp = btn.dataset.stamp;
+        stampTray.querySelectorAll('[data-stamp]').forEach(function (b) {
+          b.classList.toggle('selected', b === btn);
+        });
+        setToolMode('stamp', true);
+      });
+
+      colorButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () { setColor(btn.dataset.color, btn); });
+      });
+
+      sizeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () { setSize(btn.dataset.size, btn); });
+      });
+
+      penBtn.addEventListener('click', function () { setToolMode('pen', true); });
+      rainbowBtn.addEventListener('click', function () { setToolMode('rainbow', true); });
+      stampBtn.addEventListener('click', function () { setToolMode('stamp', true); });
+      eraserBtn.addEventListener('click', function () { setToolMode('eraser', true); });
+      if (undoBtn) undoBtn.addEventListener('click', undoCanvas);
+      clearBtn.addEventListener('click', handleClearClick);
+      saveBtn.addEventListener('click', function () {
+        resetClearConfirm();
+        playSound('good');
+        saveImage();
+      });
+      finishBtn.addEventListener('click', function () {
+        resetClearConfirm();
+        markDone();
+        showPraise();
+      });
+
+      canvas.addEventListener('pointerdown', startDraw);
+      canvas.addEventListener('pointermove', draw);
+      canvas.addEventListener('pointerup', stopDraw);
+      canvas.addEventListener('pointercancel', stopDraw);
+      canvas.addEventListener('pointerleave', stopDraw);
+
+      window.addEventListener('resize', function () {
+        resizeCanvas(true);
+      });
+
+      window.addEventListener('orientationchange', function () {
+        if (orientationTimer !== null) clearTimeout(orientationTimer);
+        orientationTimer = setTimeout(function () {
+          orientationTimer = null;
+          resizeCanvas(true);
+        }, 120);
+      });
+
+      // Khởi tạo
+      resizeCanvas(false);
+      updateUndoBtn();
+      window.addEventListener('load', function () { resizeCanvas(true); });
+      setTimeout(function () { resizeCanvas(true); }, 60);
+
+      document.addEventListener('touchmove', function (e) {
+        if (e.target === canvas) e.preventDefault();
+      }, { passive: false });
+    })();
+  </script>
+</body>
+</html>
