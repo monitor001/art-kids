@@ -234,6 +234,8 @@
     }
     .btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.08)}
     .btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none;}
+    .btn-flip{background:#efe8ff;color:#5b3ba8;border:3px solid #d4c2ff;}
+    .btn-rotate{background:#e6faf5;color:#147a63;border:3px solid #a7ebd9;}
     .btn-del-sel{background:#ffebf0;color:#b83b5e;border:3px solid #ffc2d4;}
     .btn-undo{background:#fff0c9;color:#8a5a10;border:3px solid #ffd98a;}
     .btn-clear{background:#ffe3e3;color:#b04a4a;border:3px solid #ffbcbc;}
@@ -266,9 +268,9 @@
     .modal .btn{width:100%;justify-content:center;}
 
     @media (min-width:700px){
-      .tray{flex-wrap:wrap;overflow:visible;justify-content:center;}
-      .sticker-btn{width:84px;min-height:90px;}
-      .sticker-btn .emo{font-size:40px;}
+      .tray{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:8px;padding:6px 2px 8px;}
+      .sticker-btn{width:100%;min-height:88px;}
+      .sticker-btn .emo{font-size:38px;}
       .sticker-btn .label{font-size:11px;}
     }
     @media (max-width:420px){
@@ -294,7 +296,7 @@
     <div class="board">
       <p class="hint"><span class="step">1</span> Chọn cảnh nền & sticker <span class="step">2</span> Chạm tranh để dán • Kéo để di chuyển</p>
 
-      <div class="switcher-label">🖼️ Chọn cảnh nền (8 khung cảnh):</div>
+      <div class="switcher-label">🖼️ Chọn cảnh nền (14 khung cảnh):</div>
       <div class="scene-switcher" id="sceneSwitcher" role="group" aria-label="Chọn cảnh nền"></div>
 
       <div class="scene-wrap">
@@ -305,7 +307,7 @@
       </div>
 
       <div class="tray-header">
-        <div class="tray-title">🧺 Khay sticker của con</div>
+        <div class="tray-title">🧺 Khay sticker của con (96 hình)</div>
         <div class="size-group" role="group" aria-label="Chọn cỡ sticker">
           <span class="size-label">Cỡ hình:</span>
           <button class="size-btn" type="button" data-scale="0.72" aria-pressed="false">Nhỏ</button>
@@ -318,7 +320,9 @@
       <div class="tray" id="tray" aria-label="Khay sticker"></div>
 
       <div class="actions">
-        <button class="btn btn-del-sel" id="btnDeleteSel" type="button" disabled>🗑️ Xóa hình đang chọn</button>
+        <button class="btn btn-flip" id="btnFlipSel" type="button" disabled>↔️ Lật hình</button>
+        <button class="btn btn-rotate" id="btnRotateSel" type="button" disabled>↻ Xoay hình</button>
+        <button class="btn btn-del-sel" id="btnDeleteSel" type="button" disabled>🗑️ Xóa hình chọn</button>
         <button class="btn btn-undo" id="btnUndo" type="button">↩️ Xóa cái cuối</button>
         <button class="btn btn-clear" id="btnClear" type="button">🧹 Xóa hết</button>
         <button class="btn btn-save" id="btnSave" type="button">💾 Lưu tranh</button>
@@ -355,7 +359,13 @@
         { id: 'space',   emoji: '🚀', name: 'Vũ trụ' },
         { id: 'forest',  emoji: '🌲', name: 'Khu rừng' },
         { id: 'party',   emoji: '🎂', name: 'Sinh nhật' },
-        { id: 'winter',  emoji: '❄️', name: 'Đêm tuyết' }
+        { id: 'winter',  emoji: '❄️', name: 'Đêm tuyết' },
+        { id: 'farm',    emoji: '🚜', name: 'Nông trại nắng' },
+        { id: 'castle',  emoji: '🏰', name: 'Lâu đài cổ tích' },
+        { id: 'dino',    emoji: '🦕', name: 'Công viên khủng long' },
+        { id: 'city',    emoji: '🌃', name: 'Thành phố lung linh' },
+        { id: 'garden',  emoji: '🌸', name: 'Vườn hoa mùa xuân' },
+        { id: 'camp',    emoji: '⛺', name: 'Cắm trại đêm sao' }
       ];
 
       var STICKER_PACKS = [
@@ -371,8 +381,10 @@
             { emoji: '🌻', name: 'Hướng dương' },
             { emoji: '🌷', name: 'Hoa tulip' },
             { emoji: '🌳', name: 'Cây xanh' },
-            { emoji: '🍄', name: 'Nấm đỏ' },
+            { emoji: '🌲', name: 'Cây thông' },
             { emoji: '🌴', name: 'Cây dừa' },
+            { emoji: '🍀', name: 'Cỏ bốn lá' },
+            { emoji: '🍁', name: 'Lá phong' },
             { emoji: '❄️', name: 'Bông tuyết' }
           ]
         },
@@ -384,28 +396,70 @@
             { emoji: '🐱', name: 'Mèo con' },
             { emoji: '🐶', name: 'Cún con' },
             { emoji: '🐰', name: 'Thỏ trắng' },
+            { emoji: '🐼', name: 'Gấu trúc' },
+            { emoji: '🦊', name: 'Cáo nhỏ' },
+            { emoji: '🦁', name: 'Sư tử' },
+            { emoji: '🐘', name: 'Voi con' },
+            { emoji: '🐮', name: 'Bò sữa' },
+            { emoji: '🐷', name: 'Heo hồng' },
+            { emoji: '🐥', name: 'Gà con' },
             { emoji: '🦋', name: 'Con bướm' },
-            { emoji: '🐞', name: 'Bọ rùa' },
-            { emoji: '🐦', name: 'Chim nhỏ' },
+            { emoji: '🐞', name: 'Bọ rùa' }
+          ]
+        },
+        {
+          id: 'fantasy',
+          emoji: '🦕',
+          name: 'Khủng long & Cổ tích',
+          items: [
+            { emoji: '🦕', name: 'Cổ dài' },
+            { emoji: '🦖', name: 'Khủng long' },
+            { emoji: '🐉', name: 'Rồng lửa' },
+            { emoji: '🦄', name: 'Kỳ lân' },
+            { emoji: '🧚', name: 'Tiên nhỏ' },
+            { emoji: '👑', name: 'Vương miện' },
+            { emoji: '🏰', name: 'Lâu đài' },
+            { emoji: '🪄', name: 'Đũa phép' },
+            { emoji: '💎', name: 'Kim cương' },
+            { emoji: '🍄', name: 'Nấm đỏ' },
+            { emoji: '🥚', name: 'Trứng lớn' },
+            { emoji: '⚔️', name: 'Thanh kiếm' }
+          ]
+        },
+        {
+          id: 'ocean',
+          emoji: '🌊',
+          name: 'Đại dương',
+          items: [
             { emoji: '🐳', name: 'Cá voi' },
-            { emoji: '🐠', name: 'Cá biển' },
-            { emoji: '🦕', name: 'Khủng long' },
-            { emoji: '🦄', name: 'Kỳ lân' }
+            { emoji: '🐬', name: 'Cá heo' },
+            { emoji: '🐙', name: 'Bạch tuộc' },
+            { emoji: '🦀', name: 'Cua đỏ' },
+            { emoji: '🐠', name: 'Cá nhiệt đới' },
+            { emoji: '🐡', name: 'Cá nóc' },
+            { emoji: '🦈', name: 'Cá mập' },
+            { emoji: '🐢', name: 'Rùa biển' },
+            { emoji: '🐚', name: 'Vỏ sò' },
+            { emoji: '🪸', name: 'San hô' },
+            { emoji: '⚓', name: 'Mỏ neo' },
+            { emoji: '⛵', name: 'Thuyền buồm' }
           ]
         },
         {
           id: 'vehicles',
           emoji: '🚀',
-          name: 'Xe & Vũ trụ',
+          name: 'Xe cộ & Vũ trụ',
           items: [
             { emoji: '🚗', name: 'Ô tô đỏ' },
             { emoji: '🚌', name: 'Xe buýt' },
             { emoji: '🚒', name: 'Cứu hỏa' },
+            { emoji: '🚓', name: 'Cảnh sát' },
+            { emoji: '🚜', name: 'Máy cày' },
             { emoji: '🚂', name: 'Tàu hỏa' },
             { emoji: '✈️', name: 'Máy bay' },
+            { emoji: '🚁', name: 'Trực thăng' },
             { emoji: '🚀', name: 'Tên lửa' },
             { emoji: '🛸', name: 'Đĩa bay' },
-            { emoji: '⛵', name: 'Thuyền buồm' },
             { emoji: '🪐', name: 'Sao Thổ' },
             { emoji: '🌙', name: 'Mặt trăng' }
           ]
@@ -416,32 +470,55 @@
           name: 'Đồ ăn & Tiệc',
           items: [
             { emoji: '🎂', name: 'Bánh kem' },
-            { emoji: '🎈', name: 'Bóng bay' },
-            { emoji: '🎁', name: 'Hộp quà' },
+            { emoji: '🧁', name: 'Bánh nhỏ' },
             { emoji: '🍦', name: 'Kem ốc quế' },
+            { emoji: '🍩', name: 'Bánh vòng' },
+            { emoji: '🍭', name: 'Kẹo mút' },
             { emoji: '🍓', name: 'Dâu tây' },
             { emoji: '🍉', name: 'Dưa hấu' },
-            { emoji: '🧁', name: 'Bánh nhỏ' },
-            { emoji: '🍭', name: 'Kẹo mút' },
-            { emoji: '👑', name: 'Vương miện' },
-            { emoji: '🎉', name: 'Pháo giấy' }
+            { emoji: '🍎', name: 'Táo đỏ' },
+            { emoji: '🍕', name: 'Bánh pizza' },
+            { emoji: '🎁', name: 'Hộp quà' },
+            { emoji: '🎉', name: 'Pháo giấy' },
+            { emoji: '🎀', name: 'Nơ hồng' }
+          ]
+        },
+        {
+          id: 'music',
+          emoji: '🎵',
+          name: 'Âm nhạc & Thể thao',
+          items: [
+            { emoji: '⚽', name: 'Bóng đá' },
+            { emoji: '🏀', name: 'Bóng rổ' },
+            { emoji: '🎸', name: 'Đàn ghi-ta' },
+            { emoji: '🎹', name: 'Đàn piano' },
+            { emoji: '🥁', name: 'Trống vui' },
+            { emoji: '🎤', name: 'Micro hát' },
+            { emoji: '🎈', name: 'Bóng bay' },
+            { emoji: '🪁', name: 'Cánh diều' },
+            { emoji: '🎯', name: 'Phi tiêu' },
+            { emoji: '🏆', name: 'Cúp vàng' },
+            { emoji: '🎨', name: 'Bảng màu' },
+            { emoji: '🧩', name: 'Ghép hình' }
           ]
         },
         {
           id: 'decor',
           emoji: '✨',
-          name: 'Trang trí',
+          name: 'Trang trí & Biểu cảm',
           items: [
             { emoji: '⭐', name: 'Ngôi sao' },
             { emoji: '🌟', name: 'Sao sáng' },
             { emoji: '💖', name: 'Trái tim' },
             { emoji: '🏠', name: 'Ngôi nhà' },
-            { emoji: '🏰', name: 'Lâu đài' },
+            { emoji: '⛺', name: 'Lều trại' },
             { emoji: '⛄', name: 'Người tuyết' },
             { emoji: '🧸', name: 'Gấu bông' },
-            { emoji: '🎸', name: 'Đàn ghi-ta' },
-            { emoji: '⚽', name: 'Quả bóng' },
-            { emoji: '🎀', name: 'Nơ hồng' }
+            { emoji: '🔥', name: 'Lửa trại' },
+            { emoji: '😊', name: 'Mặt cười' },
+            { emoji: '😍', name: 'Đáng yêu' },
+            { emoji: '😎', name: 'Ngầu quá' },
+            { emoji: '🥳', name: 'Vui tiệc' }
           ]
         }
       ];
@@ -458,7 +535,7 @@
       var selected = STICKER_PACKS[0].items[0].emoji;
       var currentScale = 1;
       var currentTheme = 'sunny';
-      var placed = []; // { el, emoji, x, y, scale }
+      var placed = []; // { el, emoji, x, y, scale, flip, rot }
       var selectedPlaced = null;
       var dragState = null;
 
@@ -475,6 +552,8 @@
       var sceneHint = document.getElementById('sceneHint');
       var overlay = document.getElementById('overlay');
       var praiseText = document.getElementById('praiseText');
+      var btnFlipSel = document.getElementById('btnFlipSel');
+      var btnRotateSel = document.getElementById('btnRotateSel');
       var btnDeleteSel = document.getElementById('btnDeleteSel');
       var soundBtn = document.getElementById('soundBtn');
 
@@ -1240,6 +1319,953 @@
         }
       }
 
+      function drawFarmScene(ctx, W, H) {
+        // Warm sunny sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+        sky.addColorStop(0, '#7dd3fc');
+        sky.addColorStop(0.7, '#d8f3ff');
+        sky.addColorStop(1, '#fef9c3');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.58);
+
+        drawSun(ctx, W * 0.84, H * 0.16, W * 0.062);
+        drawCloud(ctx, W * 0.14, H * 0.11, W * 0.18, H * 0.068, 0.96);
+        drawCloud(ctx, W * 0.48, H * 0.09, W * 0.20, H * 0.072, 0.95);
+
+        // Rolling golden wheat hills
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.76, H * 0.60, W * 0.42, H * 0.22, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.24, H * 0.62, W * 0.36, H * 0.19, 0, Math.PI, 0);
+        ctx.fill();
+
+        // Lush green pasture
+        var pasture = ctx.createLinearGradient(0, H * 0.56, 0, H);
+        pasture.addColorStop(0, '#86efac');
+        pasture.addColorStop(1, '#22c55e');
+        ctx.fillStyle = pasture;
+        ctx.fillRect(0, H * 0.56, W, H * 0.44);
+
+        // Silo behind barn
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(W * 0.31, H * 0.31, W * 0.085, H * 0.29);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(W * 0.36, H * 0.31, W * 0.035, H * 0.29);
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath();
+        ctx.arc(W * 0.3525, H * 0.31, W * 0.0425, Math.PI, 0);
+        ctx.fill();
+        // Silo rings
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 4;
+        for (var sr = 0; sr < 3; sr++) {
+          ctx.beginPath();
+          ctx.moveTo(W * 0.31, H * (0.38 + sr * 0.07));
+          ctx.lineTo(W * 0.395, H * (0.38 + sr * 0.07));
+          ctx.stroke();
+        }
+
+        // Classic Red Barn on left
+        var bx = W * 0.07, by = H * 0.38, bw = W * 0.25, bh = H * 0.24;
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(bx, by, bw, bh);
+        // Gambrel roof
+        ctx.fillStyle = '#991b1b';
+        ctx.beginPath();
+        ctx.moveTo(bx - 18, by + 6);
+        ctx.lineTo(bx + bw * 0.18, by - H * 0.09);
+        ctx.lineTo(bx + bw * 0.50, by - H * 0.14);
+        ctx.lineTo(bx + bw * 0.82, by - H * 0.09);
+        ctx.lineTo(bx + bw + 18, by + 6);
+        ctx.closePath();
+        ctx.fill();
+        // White roof trim
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 8;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(bx - 16, by + 4);
+        ctx.lineTo(bx + bw * 0.18, by - H * 0.09);
+        ctx.lineTo(bx + bw * 0.50, by - H * 0.14);
+        ctx.lineTo(bx + bw * 0.82, by - H * 0.09);
+        ctx.lineTo(bx + bw + 16, by + 4);
+        ctx.stroke();
+        // Barn double door with white X trim
+        var dx = bx + bw * 0.26, dy = by + bh * 0.34, dw = bw * 0.48, dh = bh * 0.66;
+        ctx.fillStyle = '#b91c1c';
+        ctx.fillRect(dx, dy, dw, dh);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 7;
+        ctx.strokeRect(dx, dy, dw, dh);
+        ctx.beginPath();
+        ctx.moveTo(dx + dw / 2, dy);
+        ctx.lineTo(dx + dw / 2, dy + dh);
+        ctx.moveTo(dx, dy);
+        ctx.lineTo(dx + dw, dy + dh);
+        ctx.moveTo(dx + dw, dy);
+        ctx.lineTo(dx, dy + dh);
+        ctx.stroke();
+        // Hayloft window
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(bx + bw * 0.42, by - H * 0.05, bw * 0.16, H * 0.065);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(bx + bw * 0.42, by - H * 0.05, bw * 0.16, H * 0.065);
+
+        // White wooden fence on right side
+        ctx.fillStyle = '#fffdf7';
+        ctx.fillRect(W * 0.40, H * 0.59, W * 0.60, 12);
+        ctx.fillRect(W * 0.40, H * 0.64, W * 0.60, 12);
+        for (var fx = W * 0.42; fx < W; fx += 58) {
+          fillRoundRect(ctx, fx, H * 0.55, 16, H * 0.14, 6);
+        }
+
+        // Winding dirt farm road
+        var lane = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        lane.addColorStop(0, '#f3d19c');
+        lane.addColorStop(1, '#d9a45b');
+        ctx.fillStyle = lane;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.15, H * 0.62);
+        ctx.quadraticCurveTo(W * 0.25, H * 0.78, W * 0.56, H);
+        ctx.lineTo(W * 0.30, H);
+        ctx.quadraticCurveTo(W * 0.16, H * 0.78, W * 0.12, H * 0.62);
+        ctx.closePath();
+        ctx.fill();
+
+        // Rolled golden hay bales on right pasture
+        function drawHayBale(hx, hy, sc) {
+          ctx.save();
+          ctx.fillStyle = '#eab308';
+          fillRoundRect(ctx, hx - 54 * sc, hy - 34 * sc, 108 * sc, 68 * sc, 24 * sc);
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.ellipse(hx + 34 * sc, hy, 26 * sc, 34 * sc, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ca8a04';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(hx + 34 * sc, hy, 16 * sc, 21 * sc, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(hx + 34 * sc, hy, 7 * sc, 10 * sc, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        drawHayBale(W * 0.76, H * 0.77, 1.0);
+        drawHayBale(W * 0.88, H * 0.86, 1.15);
+
+        // Cute red & yellow meadow flowers
+        var fDots = [[0.09,0.85,'#fb7185'],[0.14,0.90,'#fef08a'],[0.64,0.91,'#ffffff'],[0.72,0.93,'#fb7185']];
+        for (var k = 0; k < fDots.length; k++) {
+          ctx.fillStyle = fDots[k][2];
+          ctx.beginPath();
+          ctx.arc(W * fDots[k][0], H * fDots[k][1], 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(W * fDots[k][0], H * fDots[k][1], 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawCastleScene(ctx, W, H) {
+        // Dreamy pastel fairytale sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+        sky.addColorStop(0, '#93c5fd');
+        sky.addColorStop(0.55, '#ddd6fe');
+        sky.addColorStop(1, '#fbcfe8');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.65);
+
+        // Magical sky sparkles
+        var sparkles = [[120,90,9],[260,150,7],[880,100,10],[1050,155,8],[670,70,8],[430,85,7],[990,260,7]];
+        ctx.fillStyle = 'rgba(255, 250, 210, 0.92)';
+        for (var sp = 0; sp < sparkles.length; sp++) {
+          var sx = sparkles[sp][0], sy = sparkles[sp][1], sr = sparkles[sp][2];
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - sr * 1.8);
+          ctx.quadraticCurveTo(sx, sy, sx + sr * 1.8, sy);
+          ctx.quadraticCurveTo(sx, sy, sx, sy + sr * 1.8);
+          ctx.quadraticCurveTo(sx, sy, sx - sr * 1.8, sy);
+          ctx.quadraticCurveTo(sx, sy, sx, sy - sr * 1.8);
+          ctx.fill();
+        }
+
+        drawCloud(ctx, W * 0.08, H * 0.14, W * 0.19, H * 0.070, 0.92);
+        drawCloud(ctx, W * 0.74, H * 0.12, W * 0.20, H * 0.072, 0.92);
+
+        // Distant pastel violet hills
+        ctx.fillStyle = '#c4b5fd';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.18, H * 0.64, W * 0.34, H * 0.20, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#a78bfa';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.84, H * 0.63, W * 0.35, H * 0.22, 0, Math.PI, 0);
+        ctx.fill();
+
+        // Fairytale Castle center
+        function drawTower(tx, ty, tw, th, roofCol, flagCol) {
+          ctx.fillStyle = '#fffaf5';
+          ctx.fillRect(tx - tw / 2, ty, tw, th);
+          ctx.fillStyle = '#e9d5ff';
+          ctx.fillRect(tx + tw * 0.18, ty, tw * 0.32, th);
+          // Conical roof
+          ctx.fillStyle = roofCol;
+          ctx.beginPath();
+          ctx.moveTo(tx - tw * 0.66, ty + 4);
+          ctx.lineTo(tx, ty - tw * 1.12);
+          ctx.lineTo(tx + tw * 0.66, ty + 4);
+          ctx.closePath();
+          ctx.fill();
+          // Flag pole & pennant
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty - tw * 1.12);
+          ctx.lineTo(tx, ty - tw * 1.48);
+          ctx.stroke();
+          ctx.fillStyle = flagCol;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty - tw * 1.48);
+          ctx.lineTo(tx + 34, ty - tw * 1.36);
+          ctx.lineTo(tx, ty - tw * 1.24);
+          ctx.closePath();
+          ctx.fill();
+          // Arched window
+          ctx.fillStyle = '#60a5fa';
+          ctx.beginPath();
+          ctx.arc(tx, ty + th * 0.34, tw * 0.22, Math.PI, 0);
+          ctx.lineTo(tx + tw * 0.22, ty + th * 0.56);
+          ctx.lineTo(tx - tw * 0.22, ty + th * 0.56);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Tall central spire + side towers
+        drawTower(W * 0.50, H * 0.22, 92, H * 0.26, '#ec4899', '#fde047');
+        drawTower(W * 0.36, H * 0.30, 78, H * 0.24, '#8b5cf6', '#f472b6');
+        drawTower(W * 0.64, H * 0.30, 78, H * 0.24, '#8b5cf6', '#f472b6');
+        drawTower(W * 0.25, H * 0.38, 66, H * 0.22, '#3b82f6', '#fde047');
+        drawTower(W * 0.75, H * 0.38, 66, H * 0.22, '#3b82f6', '#fde047');
+
+        // Castle main wall & battlements
+        ctx.fillStyle = '#fff7ed';
+        ctx.fillRect(W * 0.28, H * 0.44, W * 0.44, H * 0.18);
+        for (var bt = W * 0.29; bt < W * 0.71; bt += 36) {
+          ctx.fillRect(bt, H * 0.415, 22, 26);
+        }
+
+        // Grand arched wooden gate
+        ctx.fillStyle = '#92400e';
+        ctx.beginPath();
+        ctx.arc(W * 0.50, H * 0.53, 52, Math.PI, 0);
+        ctx.lineTo(W * 0.50 + 52, H * 0.62);
+        ctx.lineTo(W * 0.50 - 52, H * 0.62);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        // Emerald fairytale meadow
+        var lawn = ctx.createLinearGradient(0, H * 0.59, 0, H);
+        lawn.addColorStop(0, '#86efac');
+        lawn.addColorStop(1, '#10b981');
+        ctx.fillStyle = lawn;
+        ctx.fillRect(0, H * 0.59, W, H * 0.41);
+
+        // Sparkling crystal moat river
+        var moat = ctx.createLinearGradient(0, H * 0.70, 0, H * 0.84);
+        moat.addColorStop(0, '#38bdf8');
+        moat.addColorStop(1, '#0284c7');
+        ctx.fillStyle = moat;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.74);
+        ctx.quadraticCurveTo(W * 0.50, H * 0.66, W, H * 0.75);
+        ctx.lineTo(W, H * 0.84);
+        ctx.quadraticCurveTo(W * 0.50, H * 0.75, 0, H * 0.83);
+        ctx.closePath();
+        ctx.fill();
+
+        // Royal stone bridge & cobblestone walkway from gate
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.45, H * 0.61);
+        ctx.quadraticCurveTo(W * 0.46, H * 0.78, W * 0.38, H);
+        ctx.lineTo(W * 0.62, H);
+        ctx.quadraticCurveTo(W * 0.54, H * 0.78, W * 0.55, H * 0.61);
+        ctx.closePath();
+        ctx.fill();
+
+        // Flowering bushes framing foreground corners
+        function drawRoseBush(rx, ry, sc) {
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          ctx.arc(rx, ry, 58 * sc, 0, Math.PI * 2);
+          ctx.arc(rx - 44 * sc, ry + 14 * sc, 44 * sc, 0, Math.PI * 2);
+          ctx.arc(rx + 46 * sc, ry + 16 * sc, 42 * sc, 0, Math.PI * 2);
+          ctx.fill();
+          var roses = [[-28, 0, '#f472b6'], [6, -18, '#fb7185'], [34, 6, '#fde047'], [-6, 16, '#f9a8d4']];
+          for (var r = 0; r < roses.length; r++) {
+            ctx.fillStyle = roses[r][2];
+            ctx.beginPath();
+            ctx.arc(rx + roses[r][0] * sc, ry + roses[r][1] * sc, 11 * sc, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        drawRoseBush(W * 0.08, H * 0.90, 1.05);
+        drawRoseBush(W * 0.92, H * 0.89, 1.1);
+      }
+
+      function drawDinoScene(ctx, W, H) {
+        // Warm prehistoric tropical sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+        sky.addColorStop(0, '#38bdf8');
+        sky.addColorStop(0.6, '#bae6fd');
+        sky.addColorStop(1, '#fef08a');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.58);
+
+        drawSun(ctx, W * 0.16, H * 0.16, W * 0.060);
+        drawCloud(ctx, W * 0.34, H * 0.10, W * 0.18, H * 0.065, 0.9);
+
+        // Friendly volcano smoke puffs
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.82)';
+        var puffs = [[0.72, 0.19, 34], [0.75, 0.13, 44], [0.80, 0.09, 52], [0.86, 0.07, 46]];
+        for (var pf = 0; pf < puffs.length; pf++) {
+          ctx.beginPath();
+          ctx.arc(W * puffs[pf][0], H * puffs[pf][1], puffs[pf][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Distant jagged green hills
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.58);
+        ctx.lineTo(W * 0.18, H * 0.34);
+        ctx.lineTo(W * 0.36, H * 0.52);
+        ctx.lineTo(W * 0.52, H * 0.36);
+        ctx.lineTo(W * 0.68, H * 0.58);
+        ctx.closePath();
+        ctx.fill();
+
+        // Iconic Volcano right-center
+        var vx = W * 0.72, vy = H * 0.24;
+        var volc = ctx.createLinearGradient(vx, vy, vx, H * 0.60);
+        volc.addColorStop(0, '#57534e');
+        volc.addColorStop(1, '#78716c');
+        ctx.fillStyle = volc;
+        ctx.beginPath();
+        ctx.moveTo(vx - 230, H * 0.60);
+        ctx.quadraticCurveTo(vx - 90, H * 0.44, vx - 46, vy);
+        ctx.lineTo(vx + 46, vy);
+        ctx.quadraticCurveTo(vx + 95, H * 0.44, vx + 240, H * 0.60);
+        ctx.closePath();
+        ctx.fill();
+        // Glowing lava crater & drips
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(vx - 46, vy);
+        ctx.lineTo(vx + 46, vy);
+        ctx.lineTo(vx + 36, vy + 46);
+        ctx.lineTo(vx + 14, vy + 24);
+        ctx.lineTo(vx, vy + 76);
+        ctx.lineTo(vx - 16, vy + 30);
+        ctx.lineTo(vx - 36, vy + 52);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(vx, vy + 2, 42, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lush jungle valley floor
+        var floor = ctx.createLinearGradient(0, H * 0.55, 0, H);
+        floor.addColorStop(0, '#a3e635');
+        floor.addColorStop(1, '#4d7c0f');
+        ctx.fillStyle = floor;
+        ctx.fillRect(0, H * 0.55, W, H * 0.45);
+
+        // Prehistoric turquoise lagoon
+        var lake = ctx.createLinearGradient(0, H * 0.64, 0, H * 0.86);
+        lake.addColorStop(0, '#22d3ee');
+        lake.addColorStop(1, '#0284c7');
+        ctx.fillStyle = lake;
+        ctx.beginPath();
+        ctx.ellipse(W * 0.44, H * 0.77, W * 0.27, H * 0.10, -0.05, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.30, H * 0.75);
+        ctx.lineTo(W * 0.42, H * 0.75);
+        ctx.moveTo(W * 0.48, H * 0.80);
+        ctx.lineTo(W * 0.58, H * 0.80);
+        ctx.stroke();
+
+        // Prehistoric giant fern palm helper
+        function drawCycad(cx, cy, s) {
+          ctx.strokeStyle = '#7c4a2d';
+          ctx.lineWidth = 26 * s;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + 190 * s);
+          ctx.quadraticCurveTo(cx - 12 * s, cy + 90 * s, cx, cy);
+          ctx.stroke();
+          var leaves = [[-130,-20],[-105,-85],[-20,-115],[65,-100],[130,-35],[105,35],[-105,40]];
+          for (var i = 0; i < leaves.length; i++) {
+            ctx.fillStyle = i % 2 === 0 ? '#16a34a' : '#22c55e';
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.quadraticCurveTo(cx + leaves[i][0] * 0.55 * s, cy + (leaves[i][1] - 32) * s, cx + leaves[i][0] * s, cy + leaves[i][1] * s);
+            ctx.quadraticCurveTo(cx + leaves[i][0] * 0.45 * s, cy + (leaves[i][1] + 24) * s, cx, cy + 8 * s);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        drawCycad(W * 0.08, H * 0.42, 1.0);
+        drawCycad(W * 0.92, H * 0.46, 0.95);
+
+        // Mossy rocks & cute dino eggs nest bottom-left
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.82, H * 0.84, 62, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.87, H * 0.88, 42, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dino egg nest
+        ctx.fillStyle = '#92400e';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.16, H * 0.89, 58, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        function drawDinoEgg(ex, ey, tilt) {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(tilt);
+          ctx.fillStyle = '#fef3c7';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 18, 25, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#4ade80';
+          ctx.beginPath();
+          ctx.arc(-5, -6, 5, 0, Math.PI * 2);
+          ctx.arc(6, 5, 4, 0, Math.PI * 2);
+          ctx.arc(-4, 10, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        drawDinoEgg(W * 0.14, H * 0.86, -0.18);
+        drawDinoEgg(W * 0.18, H * 0.86, 0.22);
+      }
+
+      function drawCityScene(ctx, W, H) {
+        // Deep sparkling twilight-night sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+        sky.addColorStop(0, '#0f172a');
+        sky.addColorStop(0.55, '#1e1b4b');
+        sky.addColorStop(1, '#581c87');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.70);
+
+        // Twinkling stars
+        var stars = [[80,65,4],[210,110,5],[390,72,4],[540,120,5],[760,65,4],[960,115,5],[1110,75,4],[650,55,4],[300,175,3.5]];
+        ctx.fillStyle = '#fef08a';
+        for (var s = 0; s < stars.length; s++) {
+          ctx.beginPath();
+          ctx.arc(stars[s][0], stars[s][1], stars[s][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Crescent moon top-left
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(W * 0.12, H * 0.16, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#15183a';
+        ctx.beginPath();
+        ctx.arc(W * 0.12 + 20, H * 0.16 - 8, 42, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cheerful mini fireworks in sky
+        function drawFirework(fx, fy, rad, col) {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          for (var a = 0; a < 12; a++) {
+            var ang = (a * Math.PI * 2) / 12;
+            ctx.beginPath();
+            ctx.moveTo(fx + Math.cos(ang) * rad * 0.3, fy + Math.sin(ang) * rad * 0.3);
+            ctx.lineTo(fx + Math.cos(ang) * rad, fy + Math.sin(ang) * rad);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        drawFirework(W * 0.36, H * 0.16, 48, '#f472b6');
+        drawFirework(W * 0.80, H * 0.17, 56, '#fbbf24');
+        drawFirework(W * 0.62, H * 0.12, 36, '#38bdf8');
+
+        // Back silhouette skyline
+        var backBldgs = [
+          [20, 310, 110], [160, 260, 120], [340, 280, 130], [520, 210, 115],
+          [690, 270, 140], [880, 230, 125], [1040, 290, 140]
+        ];
+        ctx.fillStyle = '#24235e';
+        for (var bb = 0; bb < backBldgs.length; bb++) {
+          ctx.fillRect(backBldgs[bb][0], backBldgs[bb][1], backBldgs[bb][2], H * 0.66 - backBldgs[bb][1]);
+        }
+
+        // Front vibrant city buildings with glowing lit windows
+        var bldgs = [
+          { x: 0,    y: 360, w: 125, col: '#312e81', spire: false },
+          { x: 118,  y: 280, w: 135, col: '#3b2f7f', spire: true  },
+          { x: 258,  y: 330, w: 120, col: '#1e3a5f', spire: false },
+          { x: 382,  y: 235, w: 145, col: '#4c1d95', spire: true  },
+          { x: 532,  y: 315, w: 128, col: '#1e40af', spire: false },
+          { x: 664,  y: 255, w: 140, col: '#3730a3', spire: true  },
+          { x: 808,  y: 340, w: 126, col: '#1e3a5f', spire: false },
+          { x: 938,  y: 270, w: 136, col: '#4c1d95', spire: false },
+          { x: 1078, y: 350, w: 126, col: '#312e81', spire: false }
+        ];
+        for (var i = 0; i < bldgs.length; i++) {
+          var b = bldgs[i];
+          var bh = H * 0.66 - b.y;
+          ctx.fillStyle = b.col;
+          ctx.fillRect(b.x, b.y, b.w, bh);
+          if (b.spire) {
+            ctx.beginPath();
+            ctx.moveTo(b.x + b.w * 0.25, b.y);
+            ctx.lineTo(b.x + b.w * 0.5, b.y - 62);
+            ctx.lineTo(b.x + b.w * 0.75, b.y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(b.x + b.w * 0.5, b.y - 64, 6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Deterministic lit windows
+          var cols = Math.floor((b.w - 24) / 28);
+          var rows = Math.floor((bh - 30) / 34);
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              if ((i + r * 3 + c * 5) % 4 === 0) continue;
+              ctx.fillStyle = (i + r + c) % 5 === 0 ? '#bae6fd' : '#fef08a';
+              ctx.fillRect(b.x + 16 + c * 28, b.y + 18 + r * 34, 16, 20);
+            }
+          }
+        }
+
+        // Sparkling river with city reflections
+        var river = ctx.createLinearGradient(0, H * 0.65, 0, H * 0.80);
+        river.addColorStop(0, '#1e3a8a');
+        river.addColorStop(1, '#0f172a');
+        ctx.fillStyle = river;
+        ctx.fillRect(0, H * 0.65, W, H * 0.16);
+
+        var reflCols = ['#fde047', '#f472b6', '#38bdf8', '#fde047', '#c084fc'];
+        for (var rx = 40; rx < W - 40; rx += 85) {
+          ctx.fillStyle = reflCols[Math.floor(rx / 85) % reflCols.length];
+          ctx.globalAlpha = 0.45;
+          fillRoundRect(ctx, rx, H * 0.68 + ((rx % 3) * 14), 52, 8, 4);
+          fillRoundRect(ctx, rx + 14, H * 0.73 + ((rx % 2) * 10), 34, 6, 3);
+        }
+        ctx.globalAlpha = 1;
+
+        // Foreground riverside boulevard road
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(0, H * 0.80, W, H * 0.20);
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(0, H * 0.80, W, 16);
+        // Dashed yellow lane line
+        ctx.fillStyle = '#facc15';
+        for (var lx = 24; lx < W; lx += 96) {
+          fillRoundRect(ctx, lx, H * 0.90, 56, 10, 5);
+        }
+
+        // Glowing warm streetlamps
+        for (var lamp = W * 0.14; lamp < W; lamp += W * 0.24) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(lamp - 4, H * 0.72, 8, H * 0.09);
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.28)';
+          ctx.beginPath();
+          ctx.arc(lamp, H * 0.72, 34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(lamp, H * 0.72, 12, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawGardenScene(ctx, W, H) {
+        // Fresh pastel spring sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+        sky.addColorStop(0, '#bae6fd');
+        sky.addColorStop(0.65, '#e0f2fe');
+        sky.addColorStop(1, '#fff1f2');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.58);
+
+        drawSun(ctx, W * 0.85, H * 0.15, W * 0.058);
+        drawCloud(ctx, W * 0.44, H * 0.10, W * 0.19, H * 0.068, 0.96);
+        drawCloud(ctx, W * 0.66, H * 0.19, W * 0.15, H * 0.056, 0.92);
+
+        // Soft spring rolling hills
+        ctx.fillStyle = '#bbf7d0';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.74, H * 0.59, W * 0.40, H * 0.18, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#86efac';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.26, H * 0.60, W * 0.36, H * 0.16, 0, Math.PI, 0);
+        ctx.fill();
+
+        // Cute white garden picket fence across middle
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, H * 0.51, W, 11);
+        ctx.fillRect(0, H * 0.56, W, 11);
+        for (var px = 14; px < W; px += 46) {
+          ctx.beginPath();
+          ctx.moveTo(px, H * 0.60);
+          ctx.lineTo(px, H * 0.48);
+          ctx.lineTo(px + 9, H * 0.465);
+          ctx.lineTo(px + 18, H * 0.48);
+          ctx.lineTo(px + 18, H * 0.60);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Lush green garden lawn
+        var lawn = ctx.createLinearGradient(0, H * 0.58, 0, H);
+        lawn.addColorStop(0, '#86efac');
+        lawn.addColorStop(1, '#22c55e');
+        ctx.fillStyle = lawn;
+        ctx.fillRect(0, H * 0.58, W, H * 0.42);
+
+        // Curving stepping-stone garden path
+        var stones = [
+          [0.50, 0.63, 34, 14], [0.47, 0.69, 40, 16], [0.52, 0.76, 46, 18],
+          [0.48, 0.84, 54, 21], [0.53, 0.93, 62, 24]
+        ];
+        for (var st = 0; st < stones.length; st++) {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.ellipse(W * stones[st][0], H * stones[st][1], stones[st][2], stones[st][3], 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.ellipse(W * stones[st][0], H * stones[st][1] - 3, stones[st][2] * 0.85, stones[st][3] * 0.72, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Blossoming Cherry Blossom (Sakura) Tree on left
+        ctx.strokeStyle = '#7c4a2d';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 42;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.08, H * 0.78);
+        ctx.quadraticCurveTo(W * 0.10, H * 0.52, W * 0.16, H * 0.30);
+        ctx.stroke();
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.13, H * 0.44);
+        ctx.quadraticCurveTo(W * 0.24, H * 0.34, W * 0.34, H * 0.28);
+        ctx.stroke();
+
+        // Layered pink sakura canopy
+        var puffs = [
+          [0.06, 0.26, 95, '#f9a8d4'], [0.16, 0.18, 108, '#fbcfe8'], [0.28, 0.24, 92, '#f9a8d4'],
+          [0.37, 0.30, 74, '#fbcfe8'], [0.18, 0.32, 82, '#f472b6'], [0.04, 0.38, 72, '#fbcfe8']
+        ];
+        for (var p = 0; p < puffs.length; p++) {
+          ctx.fillStyle = puffs[p][3];
+          ctx.beginPath();
+          ctx.arc(W * puffs[p][0], H * puffs[p][1], puffs[p][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Floating pink sakura petals
+        var petals = [[0.42,0.34],[0.52,0.40],[0.36,0.46],[0.60,0.32],[0.28,0.52],[0.68,0.42]];
+        ctx.fillStyle = '#f9a8d4';
+        for (var pt = 0; pt < petals.length; pt++) {
+          ctx.beginPath();
+          ctx.ellipse(W * petals[pt][0], H * petals[pt][1], 9, 5, 0.5 + pt * 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Cute wooden birdhouse on right
+        ctx.fillStyle = '#a16207';
+        ctx.fillRect(W * 0.87 - 8, H * 0.48, 16, H * 0.28);
+        ctx.fillStyle = '#fef3c7';
+        fillRoundRect(ctx, W * 0.87 - 36, H * 0.40, 72, 74, 10);
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.87 - 48, H * 0.41);
+        ctx.lineTo(W * 0.87, H * 0.33);
+        ctx.lineTo(W * 0.87 + 48, H * 0.41);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.arc(W * 0.87, H * 0.44, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Colorful spring tulips & daisies in foreground flowerbeds
+        function drawTulip(tx, ty, col, sc) {
+          ctx.strokeStyle = '#15803d';
+          ctx.lineWidth = 6 * sc;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(tx, ty + 48 * sc);
+          ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(tx, ty, 18 * sc, 0, Math.PI);
+          ctx.lineTo(tx - 18 * sc, ty - 16 * sc);
+          ctx.lineTo(tx - 7 * sc, ty - 4 * sc);
+          ctx.lineTo(tx, ty - 20 * sc);
+          ctx.lineTo(tx + 7 * sc, ty - 4 * sc);
+          ctx.lineTo(tx + 18 * sc, ty - 16 * sc);
+          ctx.closePath();
+          ctx.fill();
+        }
+        var tulips = [
+          [0.09, 0.86, '#fb7185', 1.1], [0.16, 0.82, '#facc15', 0.95], [0.23, 0.88, '#c084fc', 1.05],
+          [0.31, 0.84, '#f472b6', 0.92], [0.70, 0.85, '#facc15', 0.98], [0.78, 0.89, '#fb7185', 1.12],
+          [0.86, 0.84, '#c084fc', 1.0], [0.93, 0.88, '#f472b6', 1.05]
+        ];
+        for (var tl = 0; tl < tulips.length; tl++) {
+          drawTulip(W * tulips[tl][0], H * tulips[tl][1], tulips[tl][2], tulips[tl][3]);
+        }
+      }
+
+      function drawCampScene(ctx, W, H) {
+        // Serene starry mountain night sky
+        var sky = ctx.createLinearGradient(0, 0, 0, H * 0.64);
+        sky.addColorStop(0, '#0b132b');
+        sky.addColorStop(0.55, '#1c2541');
+        sky.addColorStop(1, '#3a506b');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.66);
+
+        // Soft Milky Way stardust ribbon
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.24);
+        ctx.rotate(-0.22);
+        var mw = ctx.createRadialGradient(0, 0, 20, 0, 0, 420);
+        mw.addColorStop(0, 'rgba(196, 181, 253, 0.22)');
+        mw.addColorStop(0.6, 'rgba(125, 211, 252, 0.10)');
+        mw.addColorStop(1, 'rgba(125, 211, 252, 0)');
+        ctx.fillStyle = mw;
+        ctx.scale(1.6, 0.45);
+        ctx.beginPath();
+        ctx.arc(0, 0, 420, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Twinkling night stars
+        var stars = [
+          [75,65,4.5],[170,130,3.5],[270,70,5],[380,120,4],[490,65,5.5],[620,115,4],
+          [730,68,5],[850,110,4],[960,72,5],[1090,125,4.5],[140,220,3.5],[330,210,4],
+          [560,195,4.5],[790,215,3.5],[1010,205,4],[1130,240,3.5],[450,275,3.5],[680,255,4]
+        ];
+        ctx.fillStyle = '#fef9c3';
+        for (var i = 0; i < stars.length; i++) {
+          ctx.beginPath();
+          ctx.arc(stars[i][0], stars[i][1], stars[i][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Golden shooting star
+        var shoot = ctx.createLinearGradient(W * 0.55, H * 0.14, W * 0.72, H * 0.08);
+        shoot.addColorStop(0, '#fef08a');
+        shoot.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.strokeStyle = shoot;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.55, H * 0.14);
+        ctx.lineTo(W * 0.72, H * 0.08);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(W * 0.55, H * 0.14, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Warm Crescent Moon top-right
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(W * 0.86, H * 0.17, 50, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#17203a';
+        ctx.beginPath();
+        ctx.arc(W * 0.86 + 20, H * 0.17 - 10, 44, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Layered mountain silhouettes
+        ctx.fillStyle = '#26466d';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.64);
+        ctx.lineTo(W * 0.22, H * 0.34);
+        ctx.lineTo(W * 0.44, H * 0.56);
+        ctx.lineTo(W * 0.68, H * 0.30);
+        ctx.lineTo(W * 0.92, H * 0.54);
+        ctx.lineTo(W, H * 0.44);
+        ctx.lineTo(W, H * 0.66);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#17304d';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.66);
+        ctx.lineTo(W * 0.14, H * 0.48);
+        ctx.lineTo(W * 0.38, H * 0.62);
+        ctx.lineTo(W * 0.58, H * 0.44);
+        ctx.lineTo(W * 0.82, H * 0.62);
+        ctx.lineTo(W, H * 0.52);
+        ctx.lineTo(W, H * 0.68);
+        ctx.closePath();
+        ctx.fill();
+
+        // Forest clearing ground
+        var ground = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        ground.addColorStop(0, '#2d6a4f');
+        ground.addColorStop(1, '#1b4332');
+        ctx.fillStyle = ground;
+        ctx.fillRect(0, H * 0.62, W, H * 0.38);
+
+        // Dark evergreen pine silhouettes left & right
+        function drawNightPine(px, py, s) {
+          ctx.fillStyle = '#122f24';
+          var layers = [[0, 62], [32, 82], [68, 100]];
+          for (var l = 0; l < layers.length; l++) {
+            ctx.beginPath();
+            ctx.moveTo(px, py + layers[l][0] * s);
+            ctx.lineTo(px - layers[l][1] * s, py + (layers[l][0] + 68) * s);
+            ctx.lineTo(px + layers[l][1] * s, py + (layers[l][0] + 68) * s);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        drawNightPine(W * 0.07, H * 0.42, 1.15);
+        drawNightPine(W * 0.17, H * 0.48, 0.85);
+        drawNightPine(W * 0.92, H * 0.41, 1.18);
+        drawNightPine(W * 0.82, H * 0.49, 0.84);
+
+        // Warm firelight glow across campsite ground
+        var glow = ctx.createRadialGradient(W * 0.62, H * 0.80, 14, W * 0.62, H * 0.80, 240);
+        glow.addColorStop(0, 'rgba(251, 191, 36, 0.46)');
+        glow.addColorStop(0.55, 'rgba(249, 115, 22, 0.18)');
+        glow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.ellipse(W * 0.62, H * 0.82, 240, 120, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cozy A-frame camping tent on left-center
+        var tx = W * 0.30, ty = H * 0.78;
+        // Side panel
+        ctx.fillStyle = '#ea580c';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 175);
+        ctx.lineTo(tx + 165, ty - 145);
+        ctx.lineTo(tx + 225, ty - 10);
+        ctx.lineTo(tx + 95, ty);
+        ctx.closePath();
+        ctx.fill();
+        // Front A-frame triangle
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 175);
+        ctx.lineTo(tx - 115, ty);
+        ctx.lineTo(tx + 115, ty);
+        ctx.closePath();
+        ctx.fill();
+        // Warm glowing tent doorway
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 110);
+        ctx.lineTo(tx - 54, ty);
+        ctx.lineTo(tx + 54, ty);
+        ctx.closePath();
+        ctx.fill();
+        // Tent flag
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 175);
+        ctx.lineTo(tx, ty - 208);
+        ctx.lineTo(tx + 34, ty - 192);
+        ctx.lineTo(tx, ty - 178);
+        ctx.closePath();
+        ctx.fill();
+
+        // Wooden sitting log right of fire
+        ctx.fillStyle = '#78350f';
+        fillRoundRect(ctx, W * 0.74, H * 0.81, 130, 34, 16);
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath();
+        ctx.ellipse(W * 0.74 + 12, H * 0.81 + 17, 12, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crackling Campfire at center-right
+        var fx = W * 0.62, fy = H * 0.82;
+        // Crossed firewood logs
+        ctx.strokeStyle = '#7c2d12';
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(fx - 46, fy + 16);
+        ctx.lineTo(fx + 46, fy - 4);
+        ctx.moveTo(fx - 42, fy - 6);
+        ctx.lineTo(fx + 44, fy + 16);
+        ctx.stroke();
+        // Ring of stones
+        ctx.fillStyle = '#94a3b8';
+        var stones = [-48, -28, -8, 12, 32, 50];
+        for (var st = 0; st < stones.length; st++) {
+          ctx.beginPath();
+          ctx.ellipse(fx + stones[st], fy + 22 + (st % 2) * 4, 15, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Layered flames
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(fx - 38, fy + 8);
+        ctx.quadraticCurveTo(fx - 46, fy - 45, fx - 6, fy - 95);
+        ctx.quadraticCurveTo(fx + 14, fy - 52, fx + 24, fy - 76);
+        ctx.quadraticCurveTo(fx + 48, fy - 32, fx + 36, fy + 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.moveTo(fx - 22, fy + 8);
+        ctx.quadraticCurveTo(fx - 24, fy - 30, fx, fy - 66);
+        ctx.quadraticCurveTo(fx + 26, fy - 28, fx + 22, fy + 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.ellipse(fx, fy - 8, 12, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Rising golden sparks
+        var sparks = [[-22,-112,4],[8,-132,3.5],[28,-102,4],[-8,-154,3],[18,-146,3.5]];
+        ctx.fillStyle = '#fde047';
+        for (var sk = 0; sk < sparks.length; sk++) {
+          ctx.beginPath();
+          ctx.arc(fx + sparks[sk][0], fy + sparks[sk][1], sparks[sk][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
       function drawSceneBackground(ctx, W, H, themeId) {
         ctx.clearRect(0, 0, W, H);
         if (themeId === 'rainbow') {
@@ -1256,6 +2282,18 @@
           drawPartyScene(ctx, W, H);
         } else if (themeId === 'winter') {
           drawWinterScene(ctx, W, H);
+        } else if (themeId === 'farm') {
+          drawFarmScene(ctx, W, H);
+        } else if (themeId === 'castle') {
+          drawCastleScene(ctx, W, H);
+        } else if (themeId === 'dino') {
+          drawDinoScene(ctx, W, H);
+        } else if (themeId === 'city') {
+          drawCityScene(ctx, W, H);
+        } else if (themeId === 'garden') {
+          drawGardenScene(ctx, W, H);
+        } else if (themeId === 'camp') {
+          drawCampScene(ctx, W, H);
         } else {
           drawMeadowBase(ctx, W, H, false);
         }
@@ -1349,7 +2387,9 @@
 
       function applyPlacedTransform(item, dragging) {
         var sc = (item.scale || 1) * (dragging ? 1.12 : 1);
-        item.el.style.transform = 'translate(-50%,-50%) scale(' + sc + ')';
+        var fx = item.flip ? -1 : 1;
+        var rot = item.rot || 0;
+        item.el.style.transform = 'translate(-50%,-50%) rotate(' + rot + 'deg) scale(' + (fx * sc) + ',' + sc + ')';
       }
 
       function selectPlacedItem(item) {
@@ -1360,7 +2400,10 @@
         if (selectedPlaced && selectedPlaced.el) {
           selectedPlaced.el.classList.add('active');
         }
-        btnDeleteSel.disabled = !selectedPlaced;
+        var off = !selectedPlaced;
+        btnFlipSel.disabled = off;
+        btnRotateSel.disabled = off;
+        btnDeleteSel.disabled = off;
       }
 
       function findPlacedByEl(el) {
@@ -1391,14 +2434,36 @@
         el.setAttribute('aria-label', 'Sticker đã dán ' + selected);
         scene.appendChild(el);
 
-        var item = { el: el, emoji: selected, x: pos.x, y: pos.y, scale: currentScale };
+        var item = { el: el, emoji: selected, x: pos.x, y: pos.y, scale: currentScale, flip: false, rot: 0 };
         applyPlacedTransform(item, false);
         placed.push(item);
         selectPlacedItem(item);
         updateCount();
         sceneHint.classList.add('hide');
-        status.textContent = 'Đã dán ' + selected + '! Con có thể kéo để dời chỗ nhé.';
+        status.textContent = 'Đã dán ' + selected + '! Con có thể kéo, lật hoặc xoay hình nhé.';
         playTone(660, 0.07);
+      }
+
+      function flipSelected() {
+        if (!selectedPlaced) {
+          status.textContent = 'Con hãy chạm vào 1 sticker trên tranh để chọn trước nhé!';
+          return;
+        }
+        selectedPlaced.flip = !selectedPlaced.flip;
+        applyPlacedTransform(selectedPlaced, false);
+        playTone(640, 0.06, 'sine', 0.1);
+        status.textContent = 'Đã lật hướng ' + selectedPlaced.emoji + '!';
+      }
+
+      function rotateSelected() {
+        if (!selectedPlaced) {
+          status.textContent = 'Con hãy chạm vào 1 sticker trên tranh để chọn trước nhé!';
+          return;
+        }
+        selectedPlaced.rot = ((selectedPlaced.rot || 0) + 30) % 360;
+        applyPlacedTransform(selectedPlaced, false);
+        playTone(700, 0.06, 'triangle', 0.1);
+        status.textContent = 'Đã xoay ' + selectedPlaced.emoji + '!';
       }
 
       function removePlacedItem(item) {
@@ -1526,7 +2591,7 @@
         }
       }
 
-      // Export artwork as PNG (1200x900) — supports ALL 8 background themes & sticker scales!
+      // Export artwork as PNG (1200x900) — supports ALL 14 background themes, scale, flip & rotation!
       function savePicturePng() {
         try {
           var W = 1200;
@@ -1538,7 +2603,7 @@
 
           drawSceneBackground(ctx, W, H, currentTheme);
 
-          // Draw all placed stickers at exact % coordinates and scale
+          // Draw all placed stickers at exact % coordinates, scale, flip & rotation
           ctx.save();
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -1550,8 +2615,13 @@
             var px = (st.x / 100) * W;
             var py = (st.y / 100) * H;
             var fontSize = Math.round(86 * (st.scale || 1));
+            ctx.save();
+            ctx.translate(px, py);
+            if (st.rot) ctx.rotate((st.rot * Math.PI) / 180);
+            if (st.flip) ctx.scale(-1, 1);
             ctx.font = fontSize + 'px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
-            ctx.fillText(st.emoji, px, py);
+            ctx.fillText(st.emoji, 0, 0);
+            ctx.restore();
           }
           ctx.restore();
 
@@ -1629,7 +2699,7 @@
               playTone(620, 0.05, 'sine', 0.09);
               status.textContent = 'Đã dời ' + item.emoji + ' đến vị trí mới!';
             } else {
-              status.textContent = 'Đang chọn ' + item.emoji + ' — kéo để dời, đổi cỡ hoặc bấm 🗑️ để xóa!';
+              status.textContent = 'Đang chọn ' + item.emoji + ' — kéo để dời, lật/xoay, đổi cỡ hoặc bấm 🗑️ để xóa!';
             }
             dragState = null;
           }
@@ -1667,8 +2737,12 @@
         });
       });
 
-      // Keyboard delete shortcut for selected sticker
+      // Keyboard shortcuts (Delete/Backspace for selected sticker, Escape to close modal)
       document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('show')) {
+          hidePraise();
+          return;
+        }
         if ((e.key === 'Delete' || e.key === 'Backspace') && selectedPlaced && !overlay.classList.contains('show')) {
           if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
           e.preventDefault();
@@ -1676,6 +2750,8 @@
         }
       });
 
+      btnFlipSel.addEventListener('click', flipSelected);
+      btnRotateSel.addEventListener('click', rotateSelected);
       btnDeleteSel.addEventListener('click', deleteSelected);
       document.getElementById('btnUndo').addEventListener('click', undoLast);
       document.getElementById('btnClear').addEventListener('click', clearAll);

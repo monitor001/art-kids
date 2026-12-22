@@ -137,6 +137,13 @@
       flex-direction: column;
       gap: 10px;
     }
+    .picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .picker-row {
       display: flex;
       align-items: center;
@@ -151,11 +158,41 @@
       margin-right: 2px;
       white-space: nowrap;
     }
+    .theme-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FFF7E0;
+      border: 2px solid #F7D78C;
+      color: #9A6414;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .theme-progress.all-done {
+      background: #DFF6E8;
+      border-color: #7AD3A1;
+      color: #217A4B;
+    }
     .theme-tabs {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       justify-content: center;
+      width: 100%;
+    }
+    .theme-tabs::-webkit-scrollbar {
+      height: 6px;
+    }
+    .theme-tabs::-webkit-scrollbar-track {
+      background: #F9EFE2;
+      border-radius: 999px;
+    }
+    .theme-tabs::-webkit-scrollbar-thumb {
+      background: #EBC8A4;
+      border-radius: 999px;
     }
     .theme-tab {
       appearance: none;
@@ -164,15 +201,17 @@
       background: #FFFDF9;
       color: #5A463B;
       border-radius: 999px;
-      padding: 8px 14px;
-      min-height: 44px;
-      font-size: 16px;
+      padding: 7px 12px;
+      min-height: 42px;
+      font-size: 15px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex: 0 0 auto;
+      white-space: nowrap;
       box-shadow: 0 3px 0 #EFE0CE;
       transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
       touch-action: manipulation;
@@ -180,11 +219,39 @@
     .theme-tab:hover { background: #FFF5E6; border-color: #FFCA99; }
     .theme-tab:active { transform: translateY(2px); }
     .theme-tab:focus-visible { outline: 4px solid #9FD0FF; outline-offset: 2px; }
+    .theme-tab.completed {
+      background: #EEFBF3;
+      border-color: #8DD9AE;
+      color: #246A46;
+      box-shadow: 0 3px 0 #CBEAD7;
+    }
+    .theme-tab.completed:hover {
+      background: #E2F7EB;
+      border-color: #63C78D;
+    }
     .theme-tab.active {
       background: linear-gradient(180deg, #FFB470, #FF8A5B);
       color: #fff;
       border-color: #FF9F6E;
       box-shadow: 0 3px 0 #D8693E;
+    }
+    .theme-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: #3BBF78;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+    .theme-tab.active .theme-check {
+      background: rgba(255,255,255,0.28);
+      color: #fff;
     }
     .level-tabs {
       display: flex;
@@ -576,8 +643,18 @@
     @media (max-width: 700px) {
       body { padding: 10px; }
       .board-wrap { padding: 12px; }
-      .picker-panel { padding: 10px; border-radius: 20px; }
-      .theme-tab { font-size: 14px; padding: 7px 11px; min-height: 40px; }
+      .picker-panel { padding: 10px 10px 9px; border-radius: 20px; gap: 8px; }
+      .theme-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        padding: 2px 2px 6px;
+        scrollbar-width: thin;
+      }
+      .theme-tab { font-size: 14px; padding: 6px 11px; min-height: 40px; scroll-snap-align: start; }
+      .theme-progress { font-size: 13px; padding: 3px 10px; }
       .level-tab { font-size: 14px; padding: 6px 11px; min-height: 38px; }
       .columns {
         grid-template-columns: minmax(86px, 0.72fr) minmax(0, 1.28fr);
@@ -598,7 +675,8 @@
       body { padding: 8px; }
       .hero { padding: 12px 10px 10px; border-radius: 20px; }
       .board-wrap { padding: 10px; border-radius: 20px; }
-      .picker-label { display: none; }
+      .picker-row .picker-label { display: none; }
+      .picker-head .picker-label { font-size: 14px; }
       .columns {
         grid-template-columns: minmax(82px, 0.64fr) minmax(0, 1.36fr);
         gap: 24px;
@@ -639,10 +717,11 @@
     </div>
 
     <div class="picker-panel" aria-label="Chọn chủ đề và số cặp">
-      <div class="picker-row">
-        <span class="picker-label">Chủ đề:</span>
-        <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="Chọn chủ đề hình"></div>
+      <div class="picker-head">
+        <span class="picker-label">🎨 Chọn chủ đề:</span>
+        <span class="theme-progress" id="themeProgressBadge" aria-live="polite">🏆 0/12 chủ đề</span>
       </div>
+      <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="Chọn chủ đề hình"></div>
       <div class="picker-row">
         <span class="picker-label">Số cặp:</span>
         <div class="level-tabs" id="levelTabs" role="group" aria-label="Chọn độ khó số cặp"></div>
@@ -702,7 +781,9 @@
             { id: 'dv-sutu', emoji: '🦁', name: 'Sư tử' },
             { id: 'dv-khi', emoji: '🐵', name: 'Con khỉ' },
             { id: 'dv-ech', emoji: '🐸', name: 'Con ếch' },
-            { id: 'dv-vit', emoji: '🦆', name: 'Con vịt' }
+            { id: 'dv-vit', emoji: '🦆', name: 'Con vịt' },
+            { id: 'dv-heo', emoji: '🐷', name: 'Con heo' },
+            { id: 'dv-gautruc', emoji: '🐼', name: 'Gấu trúc' }
           ]
         },
         {
@@ -719,7 +800,9 @@
             { id: 'tc-thom', emoji: '🍍', name: 'Quả dứa' },
             { id: 'tc-le', emoji: '🍐', name: 'Quả lê' },
             { id: 'tc-dao', emoji: '🍑', name: 'Quả đào' },
-            { id: 'tc-cherry', emoji: '🍒', name: 'Anh đào' }
+            { id: 'tc-cherry', emoji: '🍒', name: 'Anh đào' },
+            { id: 'tc-xoai', emoji: '🥭', name: 'Quả xoài' },
+            { id: 'tc-kiwi', emoji: '🥝', name: 'Quả kiwi' }
           ]
         },
         {
@@ -736,7 +819,9 @@
             { id: 'pt-thuyen', emoji: '⛵', name: 'Thuyền buồm' },
             { id: 'pt-xedap', emoji: '🚲', name: 'Xe đạp' },
             { id: 'pt-xemay', emoji: '🛵', name: 'Xe máy' },
-            { id: 'pt-tructhang', emoji: '🚁', name: 'Trực thăng' }
+            { id: 'pt-tructhang', emoji: '🚁', name: 'Trực thăng' },
+            { id: 'pt-cuuthuong', emoji: '🚑', name: 'Xe cứu thương' },
+            { id: 'pt-xetai', emoji: '🚚', name: 'Xe tải' }
           ]
         },
         {
@@ -753,7 +838,9 @@
             { id: 'dd-camap', emoji: '🦈', name: 'Cá mập' },
             { id: 'dd-tom', emoji: '🦐', name: 'Con tôm' },
             { id: 'dd-voso', emoji: '🐚', name: 'Vỏ sò' },
-            { id: 'dd-canhcut', emoji: '🐧', name: 'Cánh cụt' }
+            { id: 'dd-canhcut', emoji: '🐧', name: 'Cánh cụt' },
+            { id: 'dd-muc', emoji: '🦑', name: 'Con mực' },
+            { id: 'dd-canoc', emoji: '🐡', name: 'Cá nóc' }
           ]
         },
         {
@@ -770,7 +857,9 @@
             { id: 'da-burger', emoji: '🍔', name: 'Hamburger' },
             { id: 'da-keo', emoji: '🍭', name: 'Kẹo mút' },
             { id: 'da-socola', emoji: '🍫', name: 'Sô-cô-la' },
-            { id: 'da-banhquy', emoji: '🍪', name: 'Bánh quy' }
+            { id: 'da-banhquy', emoji: '🍪', name: 'Bánh quy' },
+            { id: 'da-khoaitay', emoji: '🍟', name: 'Khoai tây chiên' },
+            { id: 'da-baprang', emoji: '🍿', name: 'Bắp rang bơ' }
           ]
         },
         {
@@ -787,7 +876,123 @@
             { id: 'vt-cauvong', emoji: '🌈', name: 'Cầu vồng' },
             { id: 'vt-may', emoji: '☁️', name: 'Đám mây' },
             { id: 'vt-phihanhgia', emoji: '👨‍🚀', name: 'Phi hành gia' },
-            { id: 'vt-diabay', emoji: '🛸', name: 'Đĩa bay' }
+            { id: 'vt-diabay', emoji: '🛸', name: 'Đĩa bay' },
+            { id: 'vt-saobang', emoji: '🌠', name: 'Sao băng' },
+            { id: 'vt-kinhvienvong', emoji: '🔭', name: 'Kính thiên văn' }
+          ]
+        },
+        {
+          id: 'khung-long-rung',
+          icon: '🦕',
+          name: 'Khủng long & Rừng',
+          items: [
+            { id: 'kl-codai', emoji: '🦕', name: 'Khủng long cổ dài' },
+            { id: 'kl-baochua', emoji: '🦖', name: 'Khủng long bạo chúa' },
+            { id: 'kl-huou', emoji: '🦒', name: 'Hươu cao cổ' },
+            { id: 'kl-nguavan', emoji: '🦓', name: 'Ngựa vằn' },
+            { id: 'kl-ho', emoji: '🐯', name: 'Con hổ' },
+            { id: 'kl-koala', emoji: '🐨', name: 'Gấu túi' },
+            { id: 'kl-soc', emoji: '🐿️', name: 'Con sóc' },
+            { id: 'kl-nhim', emoji: '🦔', name: 'Con nhím' },
+            { id: 'kl-cu', emoji: '🦉', name: 'Chim cú' },
+            { id: 'kl-nai', emoji: '🦌', name: 'Con nai' },
+            { id: 'kl-chuottui', emoji: '🦘', name: 'Chuột túi' },
+            { id: 'kl-ran', emoji: '🐍', name: 'Con rắn' }
+          ]
+        },
+        {
+          id: 'hoa-thien-nhien',
+          icon: '🌸',
+          name: 'Hoa & Thiên nhiên',
+          items: [
+            { id: 'tn-anhdao', emoji: '🌸', name: 'Hoa anh đào' },
+            { id: 'tn-huongduong', emoji: '🌻', name: 'Hoa hướng dương' },
+            { id: 'tn-hoahong', emoji: '🌹', name: 'Hoa hồng' },
+            { id: 'tn-tulip', emoji: '🌷', name: 'Hoa tulip' },
+            { id: 'tn-cayxanh', emoji: '🌳', name: 'Cây xanh' },
+            { id: 'tn-xuongrong', emoji: '🌵', name: 'Xương rồng' },
+            { id: 'tn-nam', emoji: '🍄', name: 'Cây nấm' },
+            { id: 'tn-buom', emoji: '🦋', name: 'Con bướm' },
+            { id: 'tn-ong', emoji: '🐝', name: 'Con ong' },
+            { id: 'tn-borua', emoji: '🐞', name: 'Bọ rùa' },
+            { id: 'tn-laphong', emoji: '🍁', name: 'Lá phong' },
+            { id: 'tn-co4la', emoji: '🍀', name: 'Cỏ bốn lá' }
+          ]
+        },
+        {
+          id: 'do-choi-am-nhac',
+          icon: '🎵',
+          name: 'Đồ chơi & Âm nhạc',
+          items: [
+            { id: 'dc-bongbay', emoji: '🎈', name: 'Bóng bay' },
+            { id: 'dc-gaubong', emoji: '🧸', name: 'Gấu bông' },
+            { id: 'dc-manhghep', emoji: '🧩', name: 'Mảnh ghép' },
+            { id: 'dc-robot', emoji: '🤖', name: 'Người máy' },
+            { id: 'dc-bongda', emoji: '⚽', name: 'Quả bóng đá' },
+            { id: 'dc-dieu', emoji: '🪁', name: 'Con diều' },
+            { id: 'dc-trong', emoji: '🥁', name: 'Cái trống' },
+            { id: 'dc-guitar', emoji: '🎸', name: 'Đàn ghi-ta' },
+            { id: 'dc-piano', emoji: '🎹', name: 'Đàn piano' },
+            { id: 'dc-ken', emoji: '🎺', name: 'Cái kèn' },
+            { id: 'dc-violin', emoji: '🎻', name: 'Đàn vi-ô-lông' },
+            { id: 'dc-micro', emoji: '🎤', name: 'Mi-crô' }
+          ]
+        },
+        {
+          id: 'quan-ao',
+          icon: '👕',
+          name: 'Quần áo & Phụ kiện',
+          items: [
+            { id: 'qa-aothun', emoji: '👕', name: 'Áo thun' },
+            { id: 'qa-vay', emoji: '👗', name: 'Chiếc váy' },
+            { id: 'qa-quan', emoji: '👖', name: 'Quần dài' },
+            { id: 'qa-aokhoac', emoji: '🧥', name: 'Áo khoác' },
+            { id: 'qa-mu', emoji: '🧢', name: 'Mũ lưỡi trai' },
+            { id: 'qa-giay', emoji: '👟', name: 'Giày thể thao' },
+            { id: 'qa-tat', emoji: '🧦', name: 'Đôi tất' },
+            { id: 'qa-kinh', emoji: '🕶️', name: 'Kính râm' },
+            { id: 'qa-gangtay', emoji: '🧤', name: 'Găng tay' },
+            { id: 'qa-khan', emoji: '🧣', name: 'Khăn quàng' },
+            { id: 'qa-tuixach', emoji: '👜', name: 'Túi xách' },
+            { id: 'qa-o', emoji: '☔', name: 'Chiếc ô' }
+          ]
+        },
+        {
+          id: 'do-dung-hoc-tap',
+          icon: '✏️',
+          name: 'Đồ dùng học tập',
+          items: [
+            { id: 'ht-butchi', emoji: '✏️', name: 'Bút chì' },
+            { id: 'ht-butsap', emoji: '🖍️', name: 'Bút sáp màu' },
+            { id: 'ht-cove', emoji: '🖌️', name: 'Cọ vẽ' },
+            { id: 'ht-bangmau', emoji: '🎨', name: 'Bảng màu' },
+            { id: 'ht-sach', emoji: '📚', name: 'Chồng sách' },
+            { id: 'ht-vo', emoji: '📓', name: 'Quyển vở' },
+            { id: 'ht-thuoc', emoji: '📏', name: 'Thước kẻ' },
+            { id: 'ht-keo', emoji: '✂️', name: 'Cái kéo' },
+            { id: 'ht-balo', emoji: '🎒', name: 'Ba lô đi học' },
+            { id: 'ht-kinhlup', emoji: '🔍', name: 'Kính lúp' },
+            { id: 'ht-bantinh', emoji: '🧮', name: 'Bàn tính' },
+            { id: 'ht-dongho', emoji: '⏰', name: 'Đồng hồ' }
+          ]
+        },
+        {
+          id: 'co-tich-le-hoi',
+          icon: '👑',
+          name: 'Cổ tích & Lễ hội',
+          items: [
+            { id: 'ct-vuongmien', emoji: '👑', name: 'Vương miện' },
+            { id: 'ct-laudai', emoji: '🏰', name: 'Lâu đài' },
+            { id: 'ct-kylan', emoji: '🦄', name: 'Kỳ lân' },
+            { id: 'ct-rong', emoji: '🐉', name: 'Con rồng' },
+            { id: 'ct-cotien', emoji: '🧚', name: 'Cô tiên' },
+            { id: 'ct-hopqua', emoji: '🎁', name: 'Hộp quà' },
+            { id: 'ct-denlong', emoji: '🏮', name: 'Đèn lồng' },
+            { id: 'ct-caythong', emoji: '🎄', name: 'Cây thông' },
+            { id: 'ct-nguoituyet', emoji: '☃️', name: 'Người tuyết' },
+            { id: 'ct-bingo', emoji: '🎃', name: 'Bí ngô' },
+            { id: 'ct-phaohoa', emoji: '🎆', name: 'Pháo hoa' },
+            { id: 'ct-onggianoel', emoji: '🎅', name: 'Ông già Noel' }
           ]
         },
         {
@@ -825,10 +1030,13 @@
       var soundBtn = document.getElementById('soundBtn');
       var themeTabsEl = document.getElementById('themeTabs');
       var levelTabsEl = document.getElementById('levelTabs');
+      var themeProgressBadge = document.getElementById('themeProgressBadge');
 
       var currentThemeId = 'dong-vat';
       var pairCount = 5;
       var currentPairs = [];
+      var completedThemes = {};
+      var lastRoundIdsByTheme = {};
       var selectedLeftId = null;
       var matched = {};
       var matchedCount = 0;
@@ -979,32 +1187,117 @@
         return all;
       }
 
+      function getTotalMainThemes() {
+        var total = 0;
+        for (var i = 0; i < THEMES.length; i++) {
+          if (!THEMES[i].mixed) total += 1;
+        }
+        return total;
+      }
+
+      function getCompletedMainThemesCount() {
+        var count = 0;
+        for (var i = 0; i < THEMES.length; i++) {
+          if (!THEMES[i].mixed && completedThemes[THEMES[i].id]) count += 1;
+        }
+        return count;
+      }
+
+      function updateThemeProgress() {
+        if (!themeProgressBadge) return;
+        var done = getCompletedMainThemesCount();
+        var total = getTotalMainThemes();
+        themeProgressBadge.textContent = '🏆 ' + done + '/' + total + ' chủ đề';
+        themeProgressBadge.classList.toggle('all-done', done >= total && total > 0);
+      }
+
       function drawPairsForRound() {
         var theme = getCurrentTheme();
-        var pool = shuffle(getPoolForTheme(theme));
-        return pool.slice(0, Math.min(pairCount, pool.length));
+        var pool = getPoolForTheme(theme);
+        var prevIds = lastRoundIdsByTheme[theme.id] || {};
+        var fresh = [];
+        var repeated = [];
+        for (var i = 0; i < pool.length; i++) {
+          if (prevIds[pool[i].id]) {
+            repeated.push(pool[i]);
+          } else {
+            fresh.push(pool[i]);
+          }
+        }
+        var ordered = shuffle(fresh).concat(shuffle(repeated));
+        var picked = ordered.slice(0, Math.min(pairCount, ordered.length));
+        var nextPrev = {};
+        for (var j = 0; j < picked.length; j++) {
+          nextPrev[picked[j].id] = true;
+        }
+        lastRoundIdsByTheme[theme.id] = nextPrev;
+        return picked;
+      }
+
+      function scrollActiveThemeIntoView() {
+        try {
+          var activeBtn = themeTabsEl.querySelector('.theme-tab.active');
+          if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+            activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        } catch (e) {}
       }
 
       function renderSelectors() {
+        var prevScrollLeft = themeTabsEl.scrollLeft || 0;
         themeTabsEl.innerHTML = '';
         for (var i = 0; i < THEMES.length; i++) {
-          (function (theme) {
+          (function (theme, idx) {
+            var isActive = theme.id === currentThemeId;
+            var isDone = !!completedThemes[theme.id];
             var btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'theme-tab' + (theme.id === currentThemeId ? ' active' : '');
+            btn.className = 'theme-tab' + (isDone ? ' completed' : '') + (isActive ? ' active' : '');
             btn.setAttribute('role', 'tab');
-            btn.setAttribute('aria-selected', theme.id === currentThemeId ? 'true' : 'false');
-            btn.textContent = theme.icon + ' ' + theme.name;
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            btn.setAttribute('data-theme-index', String(idx));
+            btn.setAttribute('aria-label', theme.name + (isDone ? ' (đã hoàn thành)' : ''));
+
+            var labelSpan = document.createElement('span');
+            labelSpan.textContent = theme.icon + ' ' + theme.name;
+            btn.appendChild(labelSpan);
+
+            if (isDone) {
+              var chk = document.createElement('span');
+              chk.className = 'theme-check';
+              chk.setAttribute('aria-hidden', 'true');
+              chk.textContent = '✓';
+              btn.appendChild(chk);
+            }
+
             btn.addEventListener('click', function () {
               if (currentThemeId === theme.id) return;
               currentThemeId = theme.id;
               playSound('pop');
               renderSelectors();
+              scrollActiveThemeIntoView();
               render();
             });
+            btn.addEventListener('keydown', function (e) {
+              if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                var delta = e.key === 'ArrowRight' ? 1 : -1;
+                var nextIdx = (idx + delta + THEMES.length) % THEMES.length;
+                currentThemeId = THEMES[nextIdx].id;
+                playSound('pop');
+                renderSelectors();
+                scrollActiveThemeIntoView();
+                var nextBtn = themeTabsEl.querySelector('[data-theme-index="' + nextIdx + '"]');
+                if (nextBtn) nextBtn.focus();
+                render();
+              }
+            });
             themeTabsEl.appendChild(btn);
-          })(THEMES[i]);
+          })(THEMES[i], i);
         }
+        themeTabsEl.scrollLeft = prevScrollLeft;
+
+        updateThemeProgress();
 
         levelTabsEl.innerHTML = '';
         for (var j = 0; j < LEVELS.length; j++) {
@@ -1037,6 +1330,7 @@
         var next = THEMES[(idx + 1) % THEMES.length];
         currentThemeId = next.id;
         renderSelectors();
+        scrollActiveThemeIntoView();
         render();
       }
 
@@ -1175,12 +1469,20 @@
       function onWin() {
         winTimer = null;
         var theme = getCurrentTheme();
+        completedThemes[theme.id] = true;
+        renderSelectors();
         saveCompletion();
         playSound('win');
         launchConfetti();
+        var doneCount = getCompletedMainThemesCount();
+        var totalMain = getTotalMainThemes();
         if (winEmoji) winEmoji.textContent = '🎉 ' + theme.icon + ' 🎉';
         if (winText) {
-          winText.textContent = 'Bé đã nối đúng hết ' + currentPairs.length + ' cặp chủ đề ' + theme.name + '. Tuyệt quá luôn!';
+          if (doneCount >= totalMain && totalMain > 0) {
+            winText.textContent = 'Bé đã nối đúng hết ' + currentPairs.length + ' cặp chủ đề ' + theme.name + ' và chinh phục trọn ' + totalMain + '/' + totalMain + ' chủ đề! Siêu giỏi luôn!';
+          } else {
+            winText.textContent = 'Bé đã nối đúng hết ' + currentPairs.length + ' cặp chủ đề ' + theme.name + '. Tuyệt quá luôn!';
+          }
         }
         setMessage('Giỏi quá! Bé nối đúng hết rồi! 🌟', 'good');
         winOverlay.classList.add('show');

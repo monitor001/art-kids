@@ -143,7 +143,7 @@
       gap: 8px;
       flex-wrap: wrap;
       margin: 12px auto 12px;
-      max-width: 780px;
+      max-width: 820px;
     }
     .mode-tab {
       appearance: none;
@@ -216,6 +216,84 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+    .question-row[hidden],
+    .mix-row[hidden] {
+      display: none !important;
+    }
+    .mix-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .mix-equation {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mix-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: #ffffff;
+      border: 3px solid #ecdff6;
+      border-radius: 20px;
+      padding: 6px 12px 7px;
+      min-width: 76px;
+      box-shadow: 0 4px 10px rgba(90, 60, 110, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .mix-chip--soft {
+      background: #eef3fa;
+    }
+    .mix-chip--mystery {
+      border-style: dashed;
+      border-color: #c5a3f5;
+      background: linear-gradient(180deg, #faf5ff, #f2e8ff);
+    }
+    .mix-chip--revealed {
+      animation: pop 0.55s ease;
+      border-style: solid;
+    }
+    .mix-drop {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mix-drop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12));
+    }
+    .mix-qmark {
+      font-size: 32px;
+      font-weight: 900;
+      color: #845ef7;
+      line-height: 1;
+    }
+    .mix-label {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .mix-op {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 900;
+      color: #7c5ca8;
+      line-height: 1;
+      padding: 0 2px;
     }
     .question {
       font-size: clamp(22px, 4.8vw, 40px);
@@ -591,6 +669,12 @@
       .listen-btn { font-size: 15px; padding: 8px 13px; }
       .mode-bar { gap: 6px; }
       .mode-tab { font-size: 13px; padding: 6px 10px; min-height: 38px; }
+      .mix-equation { gap: 5px; }
+      .mix-chip { min-width: 64px; padding: 5px 8px 6px; border-radius: 16px; }
+      .mix-drop { width: 34px; height: 34px; }
+      .mix-qmark { font-size: 26px; }
+      .mix-label { font-size: 11px; }
+      .mix-op { font-size: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -614,7 +698,7 @@
 
     <main class="card" role="main">
       <div class="title-wrap">
-        <div class="eyebrow">12 MÀU SẮC · 4 KIỂU CHƠI VUI</div>
+        <div class="eyebrow">12 MÀU SẮC · 5 KIỂU CHƠI VUI</div>
         <h1>Chọn Màu Đúng</h1>
       </div>
 
@@ -625,9 +709,13 @@
           <span class="round-style-pill" id="roundStylePill">🎨 Bảng màu cơ bản</span>
           <span class="question-label" id="questionLabel">Nghe nào, mình cùng tìm màu nhé!</span>
         </div>
-        <div class="question-row">
+        <div class="question-row" id="standardQuestionRow">
           <p class="question" id="question"><span id="promptPrefix">Con tìm ô màu</span> <span class="color-name" id="colorName">ĐỎ</span> nhé!</p>
           <button class="listen-btn" id="listenBtn" type="button" aria-label="Nghe lại câu hỏi">🔊 Nghe lại</button>
+        </div>
+        <div class="mix-row" id="mixQuestionRow" hidden>
+          <div class="mix-equation" id="mixEquation" aria-live="polite"></div>
+          <button class="listen-btn" id="mixListenBtn" type="button" aria-label="Nghe lại câu hỏi pha màu">🔊 Nghe lại</button>
         </div>
       </div>
 
@@ -670,7 +758,11 @@
             { emoji: '🍎', name: 'Quả táo' },
             { emoji: '🍓', name: 'Dâu tây' },
             { emoji: '🐞', name: 'Bọ rùa' },
-            { emoji: '🍒', name: 'Anh đào' }
+            { emoji: '🍒', name: 'Quả anh đào' },
+            { emoji: '🍅', name: 'Cà chua' },
+            { emoji: '🌶️', name: 'Quả ớt' },
+            { emoji: '🚒', name: 'Xe cứu hỏa' },
+            { emoji: '🌹', name: 'Hoa hồng đỏ' }
           ]
         },
         {
@@ -680,7 +772,11 @@
             { emoji: '🍌', name: 'Quả chuối' },
             { emoji: '🌻', name: 'Hướng dương' },
             { emoji: '🐥', name: 'Gà con' },
-            { emoji: '🍋', name: 'Quả chanh' }
+            { emoji: '🍋', name: 'Quả chanh' },
+            { emoji: '🌽', name: 'Bắp ngô' },
+            { emoji: '🧀', name: 'Phô mai' },
+            { emoji: '⭐', name: 'Ngôi sao' },
+            { emoji: '🚕', name: 'Xe taxi' }
           ]
         },
         {
@@ -690,7 +786,11 @@
             { emoji: '🐳', name: 'Cá voi' },
             { emoji: '🐬', name: 'Cá heo' },
             { emoji: '🌊', name: 'Sóng biển' },
-            { emoji: '🧢', name: 'Mũ lưỡi trai' }
+            { emoji: '🧢', name: 'Mũ lưỡi trai' },
+            { emoji: '👖', name: 'Quần bò' },
+            { emoji: '📘', name: 'Quyển sách' },
+            { emoji: '🦋', name: 'Chú bướm' },
+            { svgType: 'bucket', name: 'Xô đi biển' }
           ]
         },
         {
@@ -700,7 +800,11 @@
             { emoji: '🐸', name: 'Chú ếch' },
             { emoji: '🥦', name: 'Bông cải' },
             { emoji: '🍀', name: 'Cỏ bốn lá' },
-            { emoji: '🐢', name: 'Chú rùa' }
+            { emoji: '🐢', name: 'Chú rùa' },
+            { emoji: '🍐', name: 'Quả lê' },
+            { emoji: '🥑', name: 'Quả bơ' },
+            { emoji: '🥒', name: 'Dưa chuột' },
+            { emoji: '🌵', name: 'Xương rồng' }
           ]
         },
         {
@@ -709,8 +813,12 @@
           objects: [
             { emoji: '🥕', name: 'Củ cà rốt' },
             { emoji: '🍊', name: 'Quả cam' },
-            { emoji: '🎃', name: 'Bí ngô' },
-            { emoji: '🦊', name: 'Chú cáo' }
+            { emoji: '🎃', name: 'Quả bí ngô' },
+            { emoji: '🦊', name: 'Chú cáo' },
+            { emoji: '🏀', name: 'Bóng rổ' },
+            { emoji: '📙', name: 'Quyển vở' },
+            { svgType: 'juice', name: 'Ly nước cam' },
+            { svgType: 'cone', name: 'Chóp giao thông' }
           ]
         },
         {
@@ -720,7 +828,11 @@
             { emoji: '🍇', name: 'Chùm nho' },
             { emoji: '🍆', name: 'Cà tím' },
             { emoji: '☂️', name: 'Chiếc ô' },
-            { emoji: '🔮', name: 'Quả cầu' }
+            { emoji: '🔮', name: 'Quả cầu phép' },
+            { svgType: 'flowerpot', name: 'Hoa oải hương' },
+            { svgType: 'hat', name: 'Mũ phù thủy' },
+            { svgType: 'gift', name: 'Hộp quà tím' },
+            { svgType: 'octo', name: 'Bạch tuộc' }
           ]
         },
         {
@@ -730,7 +842,11 @@
             { emoji: '🌸', name: 'Hoa anh đào' },
             { emoji: '🐷', name: 'Chú heo' },
             { emoji: '🎀', name: 'Chiếc nơ' },
-            { emoji: '🌷', name: 'Hoa tulip' }
+            { emoji: '🌷', name: 'Hoa tulip' },
+            { emoji: '🌺', name: 'Hoa dâm bụt' },
+            { emoji: '🧁', name: 'Bánh kem nhỏ' },
+            { svgType: 'donut', name: 'Bánh vòng' },
+            { svgType: 'icecream', name: 'Que kem dâu' }
           ]
         },
         {
@@ -740,7 +856,11 @@
             { emoji: '🐻', name: 'Chú gấu' },
             { emoji: '🍫', name: 'Sô-cô-la' },
             { emoji: '🍪', name: 'Bánh quy' },
-            { emoji: '🌰', name: 'Hạt dẻ' }
+            { emoji: '🌰', name: 'Hạt dẻ' },
+            { emoji: '🥔', name: 'Khoai tây' },
+            { emoji: '🐵', name: 'Chú khỉ' },
+            { emoji: '🥥', name: 'Quả dừa' },
+            { emoji: '🦉', name: 'Chú cú mèo' }
           ]
         },
         {
@@ -750,7 +870,11 @@
             { emoji: '🎩', name: 'Mũ ảo thuật' },
             { emoji: '🐜', name: 'Chú kiến' },
             { emoji: '🕶️', name: 'Kính râm' },
-            { emoji: '🐾', name: 'Dấu chân' }
+            { emoji: '🐾', name: 'Dấu chân' },
+            { emoji: '🎥', name: 'Máy quay phim' },
+            { svgType: 'cat', name: 'Chú mèo mun' },
+            { svgType: 'wheel', name: 'Bánh xe' },
+            { svgType: 'cap', name: 'Mũ len đen' }
           ]
         },
         {
@@ -760,7 +884,11 @@
             { emoji: '⛄', name: 'Người tuyết' },
             { emoji: '☁️', name: 'Đám mây' },
             { emoji: '🐑', name: 'Chú cừu' },
-            { emoji: '🥛', name: 'Ly sữa' }
+            { emoji: '🥛', name: 'Ly sữa' },
+            { emoji: '🐇', name: 'Thỏ trắng' },
+            { emoji: '🕊️', name: 'Chim bồ câu' },
+            { emoji: '🍚', name: 'Bát cơm' },
+            { svgType: 'paperplane', name: 'Máy bay giấy' }
           ]
         },
         {
@@ -769,7 +897,11 @@
           objects: [
             { svgType: 'gem', name: 'Viên ngọc' },
             { svgType: 'cup', name: 'Chiếc cốc' },
-            { svgType: 'fish', name: 'Chú cá' }
+            { svgType: 'fish', name: 'Chú cá nhỏ' },
+            { svgType: 'shell', name: 'Vỏ sò ngọc' },
+            { svgType: 'leaf', name: 'Chiếc lá ngọc' },
+            { svgType: 'icepop', name: 'Que kem bạc hà' },
+            { svgType: 'bag', name: 'Túi xách ngọc' }
           ]
         },
         {
@@ -779,20 +911,60 @@
             { emoji: '🐘', name: 'Chú voi' },
             { emoji: '🐭', name: 'Chú chuột' },
             { emoji: '🐨', name: 'Gấu túi' },
-            { emoji: '🐺', name: 'Chú sói' }
+            { emoji: '🐺', name: 'Chú sói' },
+            { emoji: '🦏', name: 'Chú tê giác' },
+            { emoji: '🦈', name: 'Chú cá mập' },
+            { svgType: 'rock', name: 'Hòn đá cuội' },
+            { svgType: 'robot', name: 'Bạn rô-bốt' }
           ]
         }
       ];
 
+      var COLOR_MAP = {};
+      for (var ci = 0; ci < COLORS.length; ci++) {
+        COLOR_MAP[COLORS[ci].id] = COLORS[ci];
+      }
+
       var MODES = [
         { id: 'basic', icon: '🎨', label: 'Bảng màu', fullLabel: '🎨 Bảng màu cơ bản' },
-        { id: 'objects', icon: '🍎', label: 'Đồ vật & Trái cây', fullLabel: '🍎 Đồ vật & Trái cây' },
-        { id: 'funshapes', icon: '🎈', label: 'Bóng bay & Hình vui', fullLabel: '🎈 Bóng bay & Hình vui' },
-        { id: 'mixed', icon: '🌈', label: 'Hỗn hợp vui', fullLabel: '🌈 Hỗn hợp vui nhộn' }
+        { id: 'objects', icon: '🍎', label: 'Đồ vật', fullLabel: '🍎 Đồ vật & Trái cây' },
+        { id: 'funshapes', icon: '🎈', label: 'Hình vẽ', fullLabel: '🎈 Hình vẽ sắc màu' },
+        { id: 'mixing', icon: '🧪', label: 'Pha màu', fullLabel: '🧪 Pha màu kỳ diệu' },
+        { id: 'mixed', icon: '🌈', label: 'Hỗn hợp', fullLabel: '🌈 Hỗn hợp vui nhộn' }
       ];
 
-      var BASIC_STYLES = ['swatch', 'splat', 'brush', 'drop', 'crayon', 'dab'];
-      var FUN_SHAPES = ['balloon', 'star', 'heart', 'cloud', 'flower', 'butterfly'];
+      var BASIC_STYLES = ['swatch', 'splat', 'brush', 'drop', 'crayon', 'dab', 'jar', 'palette'];
+      var MIX_TILE_STYLES = ['drop', 'jar', 'splat', 'palette', 'dab', 'swatch'];
+      var FUN_SHAPES = [
+        'balloon', 'star', 'heart', 'cloud', 'flower', 'butterfly',
+        'car', 'rocket', 'fish', 'crown', 'lollipop', 'house'
+      ];
+      var FUN_SHAPE_NAMES = {
+        balloon: 'Bóng bay',
+        star: 'Ngôi sao',
+        heart: 'Trái tim',
+        cloud: 'Đám mây',
+        flower: 'Bông hoa',
+        butterfly: 'Con bướm',
+        car: 'Ô tô con',
+        rocket: 'Tên lửa',
+        fish: 'Con cá nhỏ',
+        crown: 'Vương miện',
+        lollipop: 'Kẹo mút',
+        house: 'Ngôi nhà'
+      };
+
+      var MIX_RECIPES = [
+        { a: 'do', b: 'vang', result: 'cam' },
+        { a: 'xanhduong', b: 'vang', result: 'xanhla' },
+        { a: 'do', b: 'xanhduong', result: 'tim' },
+        { a: 'do', b: 'trang', result: 'hong' },
+        { a: 'den', b: 'trang', result: 'xam' },
+        { a: 'xanhla', b: 'xanhduong', result: 'xanhngoc' },
+        { a: 'cam', b: 'den', result: 'nau' },
+        { a: 'do', b: 'xanhla', result: 'nau' }
+      ];
+
       var TOTAL_ROUNDS = 10;
       var OPTION_COUNT = 6;
       var PRAISES = [
@@ -812,6 +984,9 @@
       var promptPrefixEl = document.getElementById('promptPrefix');
       var roundStylePillEl = document.getElementById('roundStylePill');
       var questionLabelEl = document.getElementById('questionLabel');
+      var standardQuestionRowEl = document.getElementById('standardQuestionRow');
+      var mixQuestionRowEl = document.getElementById('mixQuestionRow');
+      var mixEquationEl = document.getElementById('mixEquation');
       var feedbackEl = document.getElementById('feedback');
       var boardEl = document.getElementById('board');
       var progressEl = document.getElementById('progress');
@@ -824,6 +999,7 @@
       var finalScoreEl = document.getElementById('finalScore');
       var winDescEl = document.getElementById('winDesc');
       var listenBtn = document.getElementById('listenBtn');
+      var mixListenBtn = document.getElementById('mixListenBtn');
       var soundBtn = document.getElementById('soundBtn');
 
       var state = {
@@ -831,11 +1007,14 @@
         roundStyle: 'basic',
         score: 0,
         round: 1,
+        currentRound: null,
         target: null,
         options: [],
         locked: false,
-        plan: [],
-        stylePlan: []
+        rounds: [],
+        objectBags: {},
+        funShapeBag: [],
+        basicStyleBag: []
       };
 
       var svgSeq = 0;
@@ -849,6 +1028,11 @@
       function nextUid() {
         svgSeq += 1;
         return 'cm' + svgSeq;
+      }
+
+      function capitalizeFirst(str) {
+        if (!str) return '';
+        return str.charAt(0).toUpperCase() + str.slice(1);
       }
 
       function ensureAudio() {
@@ -923,17 +1107,25 @@
         if (styleId === 'objects') {
           return {
             pill: '🍎 Đồ vật & Trái cây',
-            sub: 'Tìm trái cây hoặc đồ vật mang đúng màu nha!',
+            sub: 'Tìm trái cây, con vật hoặc đồ vật mang đúng màu nha!',
             prefix: 'Con tìm đồ vật màu',
             spokenPrefix: 'Con tìm đồ vật màu '
           };
         }
         if (styleId === 'funshapes') {
           return {
-            pill: '🎈 Bóng bay & Hình vui',
-            sub: 'Tìm bóng bay hoặc hình vui có màu đúng nha!',
-            prefix: 'Con tìm hình vui màu',
-            spokenPrefix: 'Con tìm hình vui màu '
+            pill: '🎈 Hình vẽ sắc màu',
+            sub: 'Tìm hình vẽ đáng yêu có màu đúng nha!',
+            prefix: 'Con tìm hình vẽ màu',
+            spokenPrefix: 'Con tìm hình vẽ màu '
+          };
+        }
+        if (styleId === 'mixing') {
+          return {
+            pill: '🧪 Pha màu kỳ diệu',
+            sub: 'Pha hai giọt màu bên dưới sẽ ra màu gì nhỉ?',
+            prefix: '',
+            spokenPrefix: ''
           };
         }
         return {
@@ -944,14 +1136,25 @@
         };
       }
 
-      function speakPrompt(colorObj, styleId, force) {
-        if (!colorObj) return;
+      function buildSpokenText(roundObj) {
+        if (!roundObj || !roundObj.target) return '';
+        if (roundObj.style === 'mixing' && roundObj.mix) {
+          var aSpoken = roundObj.mix.a.spoken || roundObj.mix.a.name.toLowerCase();
+          var bSpoken = roundObj.mix.b.spoken || roundObj.mix.b.name.toLowerCase();
+          return capitalizeFirst(aSpoken) + ' pha với ' + bSpoken + ' ra màu gì?';
+        }
+        var cfg = getPromptConfig(roundObj.style);
+        return cfg.spokenPrefix + (roundObj.target.spoken || roundObj.target.name.toLowerCase()) + ' nhé!';
+      }
+
+      function speakPrompt(roundObj, force) {
+        if (!roundObj || !roundObj.target) return;
         if (!soundOn && !force) return;
         try {
           if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
           window.speechSynthesis.cancel();
-          var cfg = getPromptConfig(styleId || state.roundStyle);
-          var text = cfg.spokenPrefix + (colorObj.spoken || colorObj.name.toLowerCase()) + ' nhé!';
+          var text = buildSpokenText(roundObj);
+          if (!text) return;
           var utter = new SpeechSynthesisUtterance(text);
           utter.lang = 'vi-VN';
           utter.rate = 0.92;
@@ -978,8 +1181,8 @@
           stopSpeech();
         } else {
           playTone(640, 0.08, 'sine', 0.12);
-          if (state.target && !overlayEl.classList.contains('show')) {
-            speakPrompt(state.target, state.roundStyle, false);
+          if (state.currentRound && !overlayEl.classList.contains('show')) {
+            speakPrompt(state.currentRound, false);
           }
         }
       }
@@ -1012,6 +1215,7 @@
             btn.setAttribute('role', 'tab');
             btn.setAttribute('aria-selected', m.id === state.mode ? 'true' : 'false');
             btn.textContent = m.icon + ' ' + m.label;
+            btn.title = m.fullLabel;
             btn.addEventListener('click', function () {
               if (state.mode === m.id) return;
               state.mode = m.id;
@@ -1037,47 +1241,135 @@
         resetGame(true);
       }
 
-      function buildPlan() {
-        var pool = shuffle(COLORS.slice());
-        var plan = [];
-        while (plan.length < TOTAL_ROUNDS) {
-          if (pool.length === 0) pool = shuffle(COLORS.slice());
-          plan.push(pool.shift());
-        }
-        for (var i = 1; i < plan.length; i++) {
-          if (plan[i].id === plan[i - 1].id) {
-            for (var j = i + 1; j < plan.length; j++) {
-              if (plan[j].id !== plan[i - 1].id) {
-                var t = plan[i];
-                plan[i] = plan[j];
-                plan[j] = t;
-                break;
-              }
-            }
-          }
-        }
-        return plan;
-      }
-
       function buildStylePlan(modeId) {
         var styles = [];
         if (modeId !== 'mixed') {
           for (var i = 0; i < TOTAL_ROUNDS; i++) styles.push(modeId);
           return styles;
         }
-        var base = ['basic', 'objects', 'funshapes'];
+        var base = ['basic', 'objects', 'funshapes', 'mixing'];
         var bag = shuffle(base);
         while (styles.length < TOTAL_ROUNDS) {
           if (bag.length === 0) bag = shuffle(base);
-          styles.push(bag.shift());
+          var candidate = bag.shift();
+          if (styles.length > 0 && candidate === styles[styles.length - 1] && bag.length > 0) {
+            bag.push(candidate);
+            candidate = bag.shift();
+          }
+          styles.push(candidate);
         }
         return styles;
       }
 
-      function pickOptions(target) {
+      function buildRoundsPlan(modeId) {
+        var styles = buildStylePlan(modeId);
+        var colorBag = shuffle(COLORS.slice());
+        var mixBag = shuffle(MIX_RECIPES.slice());
+        var mixPass = 0;
+        var rounds = [];
+        var prevTargetId = null;
+
+        for (var i = 0; i < TOTAL_ROUNDS; i++) {
+          var st = styles[i];
+          if (st === 'mixing') {
+            if (mixBag.length === 0) {
+              mixBag = shuffle(MIX_RECIPES.slice());
+              mixPass += 1;
+            }
+            var pickIdx = 0;
+            for (var m = 0; m < mixBag.length; m++) {
+              if (mixBag[m].result !== prevTargetId) {
+                pickIdx = m;
+                break;
+              }
+            }
+            var rec = mixBag.splice(pickIdx, 1)[0];
+            var flip = mixPass > 0 ? true : (Math.random() < 0.35);
+            var colA = COLOR_MAP[flip ? rec.b : rec.a];
+            var colB = COLOR_MAP[flip ? rec.a : rec.b];
+            var colRes = COLOR_MAP[rec.result];
+            rounds.push({
+              style: 'mixing',
+              target: colRes,
+              mix: { a: colA, b: colB, result: colRes }
+            });
+            prevTargetId = colRes.id;
+          } else {
+            if (colorBag.length === 0) colorBag = shuffle(COLORS.slice());
+            var cIdx = 0;
+            for (var c = 0; c < colorBag.length; c++) {
+              if (colorBag[c].id !== prevTargetId) {
+                cIdx = c;
+                break;
+              }
+            }
+            var col = colorBag.splice(cIdx, 1)[0];
+            rounds.push({
+              style: st,
+              target: col,
+              mix: null
+            });
+            prevTargetId = col.id;
+          }
+        }
+        return rounds;
+      }
+
+      function pickOptions(roundObj) {
+        var target = roundObj.target;
+        if (roundObj.style === 'mixing' && roundObj.mix) {
+          var picks = [target];
+          var usedIds = {};
+          usedIds[target.id] = true;
+          if (!usedIds[roundObj.mix.a.id]) {
+            picks.push(roundObj.mix.a);
+            usedIds[roundObj.mix.a.id] = true;
+          }
+          if (!usedIds[roundObj.mix.b.id]) {
+            picks.push(roundObj.mix.b);
+            usedIds[roundObj.mix.b.id] = true;
+          }
+          var rest = shuffle(COLORS.filter(function (c) { return !usedIds[c.id]; }));
+          while (picks.length < OPTION_COUNT && rest.length > 0) {
+            picks.push(rest.shift());
+          }
+          return shuffle(picks);
+        }
         var others = shuffle(COLORS.filter(function (c) { return c.id !== target.id; }));
-        var picks = [target].concat(others.slice(0, OPTION_COUNT - 1));
-        return shuffle(picks);
+        var opts = [target].concat(others.slice(0, OPTION_COUNT - 1));
+        return shuffle(opts);
+      }
+
+      function pickObjectForColor(color) {
+        if (!state.objectBags[color.id] || state.objectBags[color.id].length === 0) {
+          state.objectBags[color.id] = shuffle(color.objects.slice());
+        }
+        return state.objectBags[color.id].shift();
+      }
+
+      function drawFromBag(bagKey, masterList, count) {
+        var result = [];
+        var usedThisRound = {};
+        while (result.length < count) {
+          if (!state[bagKey] || state[bagKey].length === 0) {
+            state[bagKey] = shuffle(masterList.slice());
+          }
+          var idx = -1;
+          for (var i = 0; i < state[bagKey].length; i++) {
+            if (!usedThisRound[state[bagKey][i]]) {
+              idx = i;
+              break;
+            }
+          }
+          if (idx === -1) {
+            state[bagKey] = shuffle(masterList.slice());
+            idx = 0;
+          }
+          var item = state[bagKey].splice(idx, 1)[0];
+          usedThisRound[item] = true;
+          result.push(item);
+        }
+        return result;
       }
 
       function svgBasicPaint(kind, color) {
@@ -1086,7 +1378,7 @@
         var botCol = color.isWhite ? '#edf1f6' : color.hex;
         var stroke = color.border;
         var sw = color.isWhite ? '4' : (color.isLight ? '3.5' : '3');
-        var shine = color.isWhite ? 'rgba(255,255,255,0.9)' : (color.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.52)');
+        var shine = color.isWhite ? 'rgba(255,255,255,0.92)' : (color.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.52)');
         var defs = '<defs><linearGradient id="g' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0%" stop-color="' + topCol + '"/><stop offset="100%" stop-color="' + botCol + '"/></linearGradient></defs>';
 
@@ -1122,6 +1414,27 @@
             '<circle cx="55" cy="55" r="42" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
             '<ellipse cx="40" cy="36" rx="13" ry="8" transform="rotate(-24 40 36)" fill="' + shine + '"/></svg>';
         }
+        if (kind === 'jar') {
+          var lidFill = color.isWhite ? '#dde6f0' : '#f5f7fa';
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M30 22 C30 12 80 12 80 22" fill="none" stroke="#8d99a6" stroke-width="4" stroke-linecap="round"/>' +
+            '<rect x="20" y="30" width="70" height="66" rx="14" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<rect x="14" y="21" width="82" height="14" rx="7" fill="' + lidFill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<path d="M24 35 Q29 56 36 44 Q42 35 47 50 Q53 64 60 44 Q66 34 72 48 Q78 57 85 35 Z" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<rect x="29" y="54" width="8" height="28" rx="4" fill="' + shine + '"/>' +
+            '<circle cx="66" cy="74" r="5" fill="' + shine + '"/></svg>';
+        }
+        if (kind === 'palette') {
+          var holeFill = color.isWhite ? '#e3ecf7' : '#ffffff';
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M55 15 C83 15 98 33 96 55 C94 72 80 77 72 72 C64 68 62 77 65 86 C68 94 56 97 44 95 C22 92 12 73 14 52 C16 30 32 15 55 15 Z" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<circle cx="77" cy="56" r="8.5" fill="' + holeFill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="34" cy="40" r="8" fill="' + shine + '"/>' +
+            '<circle cx="54" cy="30" r="7.5" fill="' + shine + '"/>' +
+            '<circle cx="73" cy="35" r="7" fill="' + shine + '"/>' +
+            '<circle cx="31" cy="63" r="7.5" fill="' + shine + '"/>' +
+            '<circle cx="46" cy="80" r="6.5" fill="' + shine + '"/></svg>';
+        }
         // swatch (rounded square)
         return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
           '<rect x="14" y="14" width="82" height="82" rx="24" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
@@ -1137,6 +1450,7 @@
         var faceCol = color.isDark ? '#f1f3f5' : '#3a2c44';
         var cheekCol = color.isDark ? 'rgba(255,160,190,0.55)' : 'rgba(255,110,150,0.35)';
         var shine = color.isWhite ? 'rgba(255,255,255,0.92)' : (color.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.52)');
+        var winCol = color.isWhite ? '#dceaf7' : '#e8f6ff';
         var defs = '<defs><linearGradient id="f' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0%" stop-color="' + topCol + '"/><stop offset="100%" stop-color="' + botCol + '"/></linearGradient></defs>';
 
@@ -1182,42 +1496,323 @@
             '<circle cx="49" cy="53" r="2.8" fill="#3a2c44"/><circle cx="61" cy="53" r="2.8" fill="#3a2c44"/>' +
             '<path d="M50 60 Q55 65 60 60" fill="none" stroke="#3a2c44" stroke-width="2.6" stroke-linecap="round"/></svg>';
         }
-        // butterfly
+        if (kind === 'butterfly') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M52 50 C34 18 10 20 12 45 C14 62 32 62 50 56 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M58 50 C76 18 100 20 98 45 C96 62 78 62 60 56 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M52 58 C34 62 18 76 26 89 C34 100 50 86 53 66 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M58 58 C76 62 92 76 84 89 C76 100 60 86 57 66 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<rect x="50" y="34" width="10" height="44" rx="5" fill="#4a3563"/>' +
+            '<path d="M53 35 Q45 20 38 22" fill="none" stroke="#4a3563" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M57 35 Q65 20 72 22" fill="none" stroke="#4a3563" stroke-width="2.8" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'car') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M12 69 C12 56 18 51 28 50 L37 33 C41 26 48 25 60 25 C71 25 78 29 83 49 L92 51 C98 53 100 59 100 67 V74 C100 78 96 80 91 80 H19 C14 80 12 76 12 69 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M40 48 L45 34 C47 31 51 30 56 30 V48 Z" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<path d="M62 30 C69 30 73 33 76 48 H62 Z" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<circle cx="92" cy="61" r="4.5" fill="#ffe066" stroke="#b38600" stroke-width="1.8"/>' +
+            '<ellipse cx="32" cy="58" rx="9" ry="3.5" fill="' + shine + '"/>' +
+            '<circle cx="32" cy="80" r="12" fill="#3a3545" stroke="#1f1b26" stroke-width="3"/>' +
+            '<circle cx="32" cy="80" r="5" fill="#e9ecef"/>' +
+            '<circle cx="78" cy="80" r="12" fill="#3a3545" stroke="#1f1b26" stroke-width="3"/>' +
+            '<circle cx="78" cy="80" r="5" fill="#e9ecef"/>' +
+            '<path d="M49 67 Q55 72 61 67" fill="none" stroke="' + faceCol + '" stroke-width="2.6" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'rocket') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M46 82 Q55 104 64 82 Q55 91 46 82 Z" fill="#ff922b" stroke="#d9480f" stroke-width="2.2" stroke-linejoin="round"/>' +
+            '<path d="M50 82 Q55 95 60 82 Z" fill="#ffe066"/>' +
+            '<path d="M36 58 L16 74 L24 84 L38 78 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M74 58 L94 74 L86 84 L72 78 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M55 10 C72 22 77 45 74 80 H36 C33 45 38 22 55 10 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="45" cy="30" rx="5" ry="10" transform="rotate(14 45 30)" fill="' + shine + '"/>' +
+            '<circle cx="55" cy="49" r="12" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="51" cy="47" r="2.3" fill="#3a2c44"/><circle cx="59" cy="47" r="2.3" fill="#3a2c44"/>' +
+            '<path d="M51 53 Q55 57 59 53" fill="none" stroke="#3a2c44" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<rect x="42" y="76" width="26" height="7" rx="3" fill="' + stroke + '"/></svg>';
+        }
+        if (kind === 'fish') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M40 34 C46 18 62 18 66 34 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<polygon points="73,56 99,34 93,56 99,78" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="48" cy="56" rx="34" ry="25" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<ellipse cx="46" cy="42" rx="14" ry="5" fill="' + shine + '"/>' +
+            '<circle cx="30" cy="49" r="6" fill="#ffffff" stroke="' + stroke + '" stroke-width="2.2"/>' +
+            '<circle cx="29" cy="49" r="3" fill="#2b2135"/>' +
+            '<circle cx="36" cy="58" r="4" fill="' + cheekCol + '"/>' +
+            '<path d="M21 61 Q27 66 33 61" fill="none" stroke="' + faceCol + '" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<path d="M50 46 Q59 56 50 66" fill="none" stroke="' + shine + '" stroke-width="3.6" stroke-linecap="round"/>' +
+            '<circle cx="12" cy="36" r="3.5" fill="#d0ebff" stroke="#74c0fc" stroke-width="1.5"/>' +
+            '<circle cx="17" cy="24" r="2.5" fill="#d0ebff" stroke="#74c0fc" stroke-width="1.4"/></svg>';
+        }
+        if (kind === 'crown') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M18 82 L14 36 L38 54 L55 24 L72 54 L96 36 L92 82 Q55 90 18 82 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<circle cx="14" cy="32" r="6" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.8"/>' +
+            '<circle cx="55" cy="20" r="7" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.8"/>' +
+            '<circle cx="96" cy="32" r="6" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.8"/>' +
+            '<ellipse cx="36" cy="60" rx="7" ry="4" transform="rotate(-15 36 60)" fill="' + shine + '"/>' +
+            '<path d="M21 75 Q55 82 89 75" fill="none" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="45" cy="63" r="3.2" fill="' + faceCol + '"/><circle cx="65" cy="63" r="3.2" fill="' + faceCol + '"/>' +
+            '<path d="M49 70 Q55 75 61 70" fill="none" stroke="' + faceCol + '" stroke-width="2.8" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'lollipop') {
+          return '<svg viewBox="0 0 110 118" aria-hidden="true">' + defs +
+            '<rect x="51" y="72" width="8" height="40" rx="4" fill="#fff4e6" stroke="#b08968" stroke-width="2.5"/>' +
+            '<polygon points="55,79 41,72 41,86" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<polygon points="55,79 69,72 69,86" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<circle cx="55" cy="79" r="4" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<circle cx="55" cy="43" r="32" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<path d="M55 43 C55 35 64 35 64 43 C64 53 45 53 45 42 C45 28 72 28 72 44 C72 60 44 65 35 53" fill="none" stroke="' + shine + '" stroke-width="4.8" stroke-linecap="round"/>' +
+            '<circle cx="42" cy="27" r="5" fill="' + shine + '"/></svg>';
+        }
+        // house
         return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
-          '<path d="M52 50 C34 18 10 20 12 45 C14 62 32 62 50 56 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
-          '<path d="M58 50 C76 18 100 20 98 45 C96 62 78 62 60 56 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
-          '<path d="M52 58 C34 62 18 76 26 89 C34 100 50 86 53 66 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
-          '<path d="M58 58 C76 62 92 76 84 89 C76 100 60 86 57 66 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
-          '<rect x="50" y="34" width="10" height="44" rx="5" fill="#4a3563"/>' +
-          '<path d="M53 35 Q45 20 38 22" fill="none" stroke="#4a3563" stroke-width="2.8" stroke-linecap="round"/>' +
-          '<path d="M57 35 Q65 20 72 22" fill="none" stroke="#4a3563" stroke-width="2.8" stroke-linecap="round"/></svg>';
+          '<rect x="72" y="20" width="12" height="22" rx="3" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+          '<rect x="22" y="48" width="66" height="48" rx="8" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+          '<polygon points="12,52 55,15 98,52" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+          '<path d="M30 44 L55 24 L74 39" fill="none" stroke="' + shine + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="55" cy="39" r="7" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
+          '<rect x="44" y="64" width="22" height="32" rx="10" fill="#fffdf7" stroke="' + stroke + '" stroke-width="2.8"/>' +
+          '<circle cx="60" cy="80" r="2.5" fill="' + stroke + '"/>' +
+          '<rect x="28" y="62" width="10" height="10" rx="2.5" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.2"/>' +
+          '<rect x="72" y="62" width="10" height="10" rx="2.5" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.2"/></svg>';
       }
 
-      function svgTealObject(svgType, color) {
+      function svgColorObject(svgType, color) {
         var uid = nextUid();
-        var defs = '<defs><linearGradient id="t' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="' + color.lightHex + '"/><stop offset="100%" stop-color="' + color.hex + '"/></linearGradient></defs>';
+        var topCol = color.isWhite ? '#ffffff' : color.lightHex;
+        var botCol = color.isWhite ? '#e9eff6' : color.hex;
+        var stroke = color.border;
+        var faceCol = color.isDark ? '#f1f3f5' : '#2f243a';
+        var shine = color.isWhite ? 'rgba(255,255,255,0.92)' : (color.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.58)');
+        var defs = '<defs><linearGradient id="o' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + topCol + '"/><stop offset="100%" stop-color="' + botCol + '"/></linearGradient></defs>';
+
         if (svgType === 'cup') {
           return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
-            '<path d="M72 36 C86 36 86 64 72 64" fill="none" stroke="' + color.border + '" stroke-width="8" stroke-linecap="round"/>' +
-            '<path d="M22 26 H74 V66 C74 80 63 88 48 88 C33 88 22 80 22 66 Z" fill="url(#t' + uid + ')" stroke="' + color.border + '" stroke-width="4" stroke-linejoin="round"/>' +
-            '<ellipse cx="48" cy="26" rx="26" ry="7" fill="#c3fae8" stroke="' + color.border + '" stroke-width="3.5"/>' +
-            '<circle cx="40" cy="54" r="3" fill="#0b5345"/><circle cx="56" cy="54" r="3" fill="#0b5345"/>' +
-            '<path d="M43 62 Q48 67 53 62" fill="none" stroke="#0b5345" stroke-width="2.8" stroke-linecap="round"/></svg>';
+            '<path d="M72 36 C86 36 86 64 72 64" fill="none" stroke="' + stroke + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<path d="M22 26 H74 V66 C74 80 63 88 48 88 C33 88 22 80 22 66 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<ellipse cx="48" cy="26" rx="26" ry="7" fill="#c3fae8" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="40" cy="54" r="3" fill="' + faceCol + '"/><circle cx="56" cy="54" r="3" fill="' + faceCol + '"/>' +
+            '<path d="M43 62 Q48 67 53 62" fill="none" stroke="' + faceCol + '" stroke-width="2.8" stroke-linecap="round"/></svg>';
         }
         if (svgType === 'fish') {
           return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
-            '<polygon points="72,50 94,30 90,50 94,70" fill="url(#t' + uid + ')" stroke="' + color.border + '" stroke-width="3.5" stroke-linejoin="round"/>' +
-            '<ellipse cx="46" cy="50" rx="34" ry="24" fill="url(#t' + uid + ')" stroke="' + color.border + '" stroke-width="3.5"/>' +
+            '<polygon points="72,50 94,30 90,50 94,70" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<ellipse cx="46" cy="50" rx="34" ry="24" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
             '<circle cx="29" cy="45" r="4.5" fill="#fff"/><circle cx="28" cy="45" r="2.5" fill="#0b5345"/>' +
             '<path d="M20 55 Q27 60 33 55" fill="none" stroke="#0b5345" stroke-width="2.8" stroke-linecap="round"/>' +
             '<path d="M46 38 Q54 50 46 62" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.5" stroke-linecap="round"/></svg>';
         }
-        // gem
+        if (svgType === 'gem') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="24,18 76,18 92,40 50,88 8,40" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polyline points="8,40 92,40" fill="none" stroke="#c3fae8" stroke-width="3"/>' +
+            '<polyline points="24,18 36,40 50,88 64,40 76,18" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.8" stroke-linejoin="round"/></svg>';
+        }
+        if (svgType === 'shell') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M50 86 L34 86 L38 74 C16 70 10 48 16 32 C22 18 36 14 50 14 C64 14 78 18 84 32 C90 48 84 70 62 74 L66 86 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<path d="M50 72 V18 M50 72 L30 22 M50 72 L70 22 M50 72 L18 40 M50 72 L82 40" fill="none" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'leaf') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M18 82 C16 40 42 14 84 16 C86 58 60 84 18 82 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<path d="M14 86 L72 28" fill="none" stroke="' + stroke + '" stroke-width="3.6" stroke-linecap="round"/>' +
+            '<path d="M36 64 L34 46 M50 50 L48 34 M42 58 L60 56" fill="none" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'icepop') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<rect x="44" y="66" width="12" height="24" rx="5" fill="#f3d5b5" stroke="#a67c52" stroke-width="3"/>' +
+            '<path d="M28 68 V36 C28 20 38 12 50 12 C62 12 72 20 72 36 V68 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<rect x="38" y="24" width="6" height="32" rx="3" fill="' + shine + '"/>' +
+            '<rect x="56" y="24" width="6" height="32" rx="3" fill="' + shine + '"/></svg>';
+        }
+        if (svgType === 'bag') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M36 34 C36 16 64 16 64 34" fill="none" stroke="' + stroke + '" stroke-width="5" stroke-linecap="round"/>' +
+            '<rect x="18" y="34" width="64" height="52" rx="14" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<path d="M22 46 Q50 62 78 46" fill="none" stroke="' + shine + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="50" cy="57" r="5" fill="#fff9db" stroke="' + stroke + '" stroke-width="2.5"/></svg>';
+        }
+        if (svgType === 'bucket') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M24 30 C24 10 76 10 76 30" fill="none" stroke="' + stroke + '" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<polygon points="20,32 80,32 70,86 30,86" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<rect x="16" y="26" width="68" height="12" rx="6" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<polygon points="50,48 54,57 64,58 56,64 58,74 50,69 42,74 44,64 36,58 46,57" fill="#ffe066" stroke="' + stroke + '" stroke-width="2"/></svg>';
+        }
+        if (svgType === 'juice') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M62 28 L72 10 L82 14" fill="none" stroke="#ff595e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<polygon points="24,26 76,26 68,88 32,88" fill="#fff8eb" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="28,38 72,38 66,84 34,84" fill="url(#o' + uid + ')"/>' +
+            '<ellipse cx="50" cy="38" rx="22" ry="5" fill="#ffd8a8" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<rect x="35" y="48" width="6" height="26" rx="3" fill="' + shine + '"/></svg>';
+        }
+        if (svgType === 'cone') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<rect x="14" y="78" width="72" height="12" rx="6" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<polygon points="44,16 56,16 74,78 26,78" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="39,36 61,36 65,48 35,48" fill="#ffffff" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<polygon points="32,58 68,58 71,68 29,68" fill="#ffffff" stroke="' + stroke + '" stroke-width="2"/></svg>';
+        }
+        if (svgType === 'flowerpot') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<line x1="50" y1="86" x2="50" y2="42" stroke="#40c057" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M50 74 Q32 66 28 54 Q42 54 50 66 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="2.5"/>' +
+            '<path d="M50 74 Q68 66 72 54 Q58 54 50 66 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="2.5"/>' +
+            '<circle cx="50" cy="22" r="11" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="38" cy="34" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="62" cy="34" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="42" cy="48" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="58" cy="48" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="50" cy="36" r="8" fill="#ffe066" stroke="' + stroke + '" stroke-width="2.5"/></svg>';
+        }
+        if (svgType === 'hat') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<ellipse cx="50" cy="76" rx="40" ry="12" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<path d="M24 72 L46 16 C48 12 56 14 60 22 L76 72 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<path d="M28 64 Q50 72 72 64" fill="none" stroke="#ffd43b" stroke-width="7" stroke-linecap="round"/>' +
+            '<polygon points="50,36 53,43 60,44 55,48 56,55 50,51 44,55 45,48 40,44 47,43" fill="#ffe066"/></svg>';
+        }
+        if (svgType === 'gift') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M50 30 C36 12 24 22 34 32 M50 30 C64 12 76 22 66 32" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>' +
+            '<rect x="18" y="34" width="64" height="52" rx="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<rect x="14" y="28" width="72" height="16" rx="6" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<rect x="44" y="28" width="12" height="58" fill="#ffd43b" stroke="' + stroke + '" stroke-width="2.2"/></svg>';
+        }
+        if (svgType === 'octo') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M26 60 C16 74 16 86 24 86 C32 86 34 74 38 66 C40 78 42 88 50 88 C58 88 60 78 62 66 C66 74 68 86 76 86 C84 86 84 74 74 60 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<circle cx="50" cy="44" r="28" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<ellipse cx="38" cy="28" rx="8" ry="5" transform="rotate(-20 38 28)" fill="' + shine + '"/>' +
+            '<circle cx="39" cy="45" r="4" fill="#fff"/><circle cx="39" cy="45" r="2.2" fill="#2b2135"/>' +
+            '<circle cx="61" cy="45" r="4" fill="#fff"/><circle cx="61" cy="45" r="2.2" fill="#2b2135"/>' +
+            '<path d="M44 54 Q50 60 56 54" fill="none" stroke="#2b2135" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'donut') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<circle cx="50" cy="50" r="38" fill="#f2c68d" stroke="#b07d44" stroke-width="3.5"/>' +
+            '<path d="M50 13 C72 13 87 28 87 48 C87 58 80 62 74 58 C68 54 66 64 58 64 C52 64 48 58 42 63 C35 68 24 62 20 56 C14 48 13 44 13 48 C13 28 28 13 50 13 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="50" cy="50" r="34" fill="none" stroke="url(#o' + uid + ')" stroke-width="14"/>' +
+            '<circle cx="50" cy="50" r="14" fill="#fffdf9" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<line x1="30" y1="30" x2="36" y2="26" stroke="#fff3bf" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="64" y1="28" x2="71" y2="33" stroke="#a5d8ff" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="72" y1="54" x2="76" y2="61" stroke="#b2f2bb" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="28" y1="64" x2="35" y2="69" stroke="#ffe066" stroke-width="4" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'icecream') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="34,54 66,54 50,92" fill="#f3c68f" stroke="#b07d44" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<circle cx="36" cy="46" r="16" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="64" cy="46" r="16" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="50" cy="30" r="18" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<ellipse cx="44" cy="24" rx="6" ry="4" fill="' + shine + '"/>' +
+            '<circle cx="50" cy="14" r="5" fill="#ff4747" stroke="#c92a2a" stroke-width="2"/></svg>';
+        }
+        if (svgType === 'cat') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="22,42 18,14 44,28" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<polygon points="78,42 82,14 56,28" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<ellipse cx="50" cy="56" rx="34" ry="30" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<circle cx="37" cy="52" r="5.5" fill="#ffe066"/><circle cx="37" cy="52" r="2.5" fill="#12151a"/>' +
+            '<circle cx="63" cy="52" r="5.5" fill="#ffe066"/><circle cx="63" cy="52" r="2.5" fill="#12151a"/>' +
+            '<polygon points="46,60 54,60 50,65" fill="#ffa8ce"/>' +
+            '<path d="M43 68 Q50 73 57 68" fill="none" stroke="#f1f3f5" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<line x1="12" y1="58" x2="26" y2="60" stroke="#4f5766" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<line x1="74" y1="60" x2="88" y2="58" stroke="#4f5766" stroke-width="2.5" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'wheel') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<circle cx="50" cy="50" r="38" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<circle cx="50" cy="50" r="20" fill="#dee2e6" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="50" cy="50" r="7" fill="' + stroke + '"/>' +
+            '<circle cx="50" cy="36" r="2.8" fill="#495057"/><circle cx="50" cy="64" r="2.8" fill="#495057"/>' +
+            '<circle cx="36" cy="50" r="2.8" fill="#495057"/><circle cx="64" cy="50" r="2.8" fill="#495057"/></svg>';
+        }
+        if (svgType === 'cap') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<circle cx="50" cy="18" r="9" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<path d="M20 68 C20 34 34 24 50 24 C66 24 80 34 80 68 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<rect x="14" y="64" width="72" height="18" rx="9" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<line x1="30" y1="67" x2="30" y2="79" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="50" y1="67" x2="50" y2="79" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="70" y1="67" x2="70" y2="79" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'paperplane') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="10,48 88,16 66,84 46,62" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="46,62 88,16 38,56" fill="#dce4ee" stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round"/>' +
+            '<polyline points="46,62 46,79 58,69" fill="#cfd9e6" stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+        if (svgType === 'rock') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M16 74 C10 56 22 30 44 24 C64 18 86 32 88 54 C90 72 78 82 54 84 C32 86 20 82 16 74 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<ellipse cx="42" cy="38" rx="12" ry="6" transform="rotate(-18 42 38)" fill="' + shine + '"/>' +
+            '<circle cx="40" cy="56" r="3.4" fill="#2b2135"/><circle cx="62" cy="56" r="3.4" fill="#2b2135"/>' +
+            '<path d="M45 64 Q51 70 57 64" fill="none" stroke="#2b2135" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        // robot
         return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
-          '<polygon points="24,18 76,18 92,40 50,88 8,40" fill="url(#t' + uid + ')" stroke="' + color.border + '" stroke-width="4" stroke-linejoin="round"/>' +
-          '<polyline points="8,40 92,40" fill="none" stroke="#c3fae8" stroke-width="3"/>' +
-          '<polyline points="24,18 36,40 50,88 64,40 76,18" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.8" stroke-linejoin="round"/></svg>';
+          '<line x1="50" y1="26" x2="50" y2="14" stroke="' + stroke + '" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="50" cy="12" r="5" fill="#ffd43b" stroke="' + stroke + '" stroke-width="2.5"/>' +
+          '<rect x="12" y="44" width="10" height="18" rx="5" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+          '<rect x="78" y="44" width="10" height="18" rx="5" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+          '<rect x="20" y="26" width="60" height="58" rx="16" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+          '<rect x="30" y="38" width="40" height="22" rx="8" fill="#e9ecef" stroke="' + stroke + '" stroke-width="2.8"/>' +
+          '<circle cx="41" cy="49" r="4" fill="#339af0"/><circle cx="59" cy="49" r="4" fill="#339af0"/>' +
+          '<rect x="36" y="68" width="28" height="7" rx="3.5" fill="#dee2e6" stroke="' + stroke + '" stroke-width="2.2"/></svg>';
+      }
+
+      function createMixDropChip(color, isMystery) {
+        var chip = document.createElement('div');
+        if (isMystery) {
+          chip.className = 'mix-chip mix-chip--mystery';
+          chip.id = 'mixResultChip';
+          chip.innerHTML = '<div class="mix-drop" aria-hidden="true"><span class="mix-qmark">?</span></div>' +
+            '<div class="mix-label" style="color:#7048e8">MÀU GÌ?</div>';
+          return chip;
+        }
+        chip.className = 'mix-chip' + (color.isWhite ? ' mix-chip--soft' : '');
+        chip.style.borderColor = color.border;
+        chip.innerHTML = '<div class="mix-drop" aria-hidden="true">' + svgBasicPaint('drop', color) + '</div>' +
+          '<div class="mix-label" style="color:' + color.text + '">' + color.name + '</div>';
+        return chip;
+      }
+
+      function renderMixEquation(mix) {
+        mixEquationEl.innerHTML = '';
+        mixEquationEl.appendChild(createMixDropChip(mix.a, false));
+
+        var plus = document.createElement('span');
+        plus.className = 'mix-op';
+        plus.textContent = '+';
+        plus.setAttribute('aria-hidden', 'true');
+        mixEquationEl.appendChild(plus);
+
+        mixEquationEl.appendChild(createMixDropChip(mix.b, false));
+
+        var eq = document.createElement('span');
+        eq.className = 'mix-op';
+        eq.textContent = '=';
+        eq.setAttribute('aria-hidden', 'true');
+        mixEquationEl.appendChild(eq);
+
+        mixEquationEl.appendChild(createMixDropChip(null, true));
+      }
+
+      function revealMixResult(color) {
+        var resultChip = document.getElementById('mixResultChip');
+        if (!resultChip || !color) return;
+        resultChip.className = 'mix-chip mix-chip--revealed' + (color.isWhite ? ' mix-chip--soft' : '');
+        resultChip.style.borderColor = color.border;
+        resultChip.style.background = color.isWhite ? '#eef3fa' : color.badgeBg;
+        resultChip.innerHTML = '<div class="mix-drop" aria-hidden="true">' + svgBasicPaint('drop', color) + '</div>' +
+          '<div class="mix-label" style="color:' + color.text + '">' + color.name + '</div>';
       }
 
       function renderProgress() {
@@ -1243,31 +1838,41 @@
         feedbackEl.className = 'feedback' + (type ? ' ' + type : '');
       }
 
-      function pickRandom(list) {
-        return list[Math.floor(Math.random() * list.length)];
-      }
-
       function renderRound(shouldSpeak) {
         state.locked = false;
-        state.target = state.plan[state.round - 1];
-        state.roundStyle = state.stylePlan[state.round - 1];
-        state.options = pickOptions(state.target);
+        state.currentRound = state.rounds[state.round - 1];
+        state.target = state.currentRound.target;
+        state.roundStyle = state.currentRound.style;
+        state.options = pickOptions(state.currentRound);
 
         var cfg = getPromptConfig(state.roundStyle);
         roundStylePillEl.textContent = cfg.pill;
         questionLabelEl.textContent = cfg.sub;
-        promptPrefixEl.textContent = cfg.prefix;
 
-        colorNameEl.textContent = state.target.name;
-        colorNameEl.style.color = state.target.text;
-        colorNameEl.style.borderColor = state.target.border;
-        colorNameEl.style.background = state.target.badgeBg;
+        if (state.roundStyle === 'mixing' && state.currentRound.mix) {
+          standardQuestionRowEl.hidden = true;
+          mixQuestionRowEl.hidden = false;
+          renderMixEquation(state.currentRound.mix);
+          setFeedback('Pha hai màu trên ra màu nào? Bé bấm chọn nhé! 🧪', '');
+        } else {
+          standardQuestionRowEl.hidden = false;
+          mixQuestionRowEl.hidden = true;
+          promptPrefixEl.textContent = cfg.prefix;
+          colorNameEl.textContent = state.target.name;
+          colorNameEl.style.color = state.target.text;
+          colorNameEl.style.borderColor = state.target.border;
+          colorNameEl.style.background = state.target.badgeBg;
+          setFeedback('Bé bấm vào ô đúng nha!', '');
+        }
 
-        setFeedback('Bé bấm vào ô đúng nha!', '');
         boardEl.innerHTML = '';
 
-        var basicKinds = shuffle(BASIC_STYLES.slice());
-        var funKinds = shuffle(FUN_SHAPES.slice());
+        var basicKinds = state.roundStyle === 'mixing'
+          ? shuffle(MIX_TILE_STYLES.slice())
+          : drawFromBag('basicStyleBag', BASIC_STYLES, OPTION_COUNT);
+        var funKinds = state.roundStyle === 'funshapes'
+          ? drawFromBag('funShapeBag', FUN_SHAPES, OPTION_COUNT)
+          : [];
 
         state.options.forEach(function (color, index) {
           var btn = document.createElement('button');
@@ -1277,10 +1882,11 @@
 
           var wrap = document.createElement('div');
           wrap.className = 'shape-wrap';
-          var chosenObj = null;
+          var chosenMeta = null;
 
           if (state.roundStyle === 'objects') {
-            chosenObj = pickRandom(color.objects);
+            var chosenObj = pickObjectForColor(color);
+            chosenMeta = { type: 'object', name: chosenObj.name };
             btn.setAttribute('aria-label', chosenObj.name);
             btn.title = chosenObj.name;
 
@@ -1288,7 +1894,7 @@
             vis.className = 'obj-visual';
             vis.setAttribute('aria-hidden', 'true');
             if (chosenObj.svgType) {
-              vis.innerHTML = svgTealObject(chosenObj.svgType, color);
+              vis.innerHTML = svgColorObject(chosenObj.svgType, color);
             } else {
               vis.textContent = chosenObj.emoji;
             }
@@ -1299,12 +1905,15 @@
             wrap.appendChild(vis);
             wrap.appendChild(lbl);
           } else if (state.roundStyle === 'funshapes') {
-            btn.setAttribute('aria-label', 'Hình màu ' + color.name);
-            btn.title = 'Màu ' + color.name;
+            var shapeKind = funKinds[index % funKinds.length];
+            var shapeLabel = FUN_SHAPE_NAMES[shapeKind] || 'Hình vẽ';
+            chosenMeta = { type: 'shape', name: shapeLabel };
+            btn.setAttribute('aria-label', shapeLabel + ' màu ' + color.name);
+            btn.title = shapeLabel + ' màu ' + color.name;
 
             var funShape = document.createElement('div');
             funShape.className = 'shape';
-            funShape.innerHTML = svgFunShape(funKinds[index % funKinds.length], color);
+            funShape.innerHTML = svgFunShape(shapeKind, color);
             wrap.appendChild(funShape);
           } else {
             btn.setAttribute('aria-label', 'Màu ' + color.name);
@@ -1318,21 +1927,21 @@
 
           btn.appendChild(wrap);
           btn.addEventListener('click', function () {
-            onPick(btn, color, chosenObj);
+            onPick(btn, color, chosenMeta);
           });
           boardEl.appendChild(btn);
         });
 
         updateHeader();
         renderProgress();
-        if (shouldSpeak) speakPrompt(state.target, state.roundStyle, false);
+        if (shouldSpeak) speakPrompt(state.currentRound, false);
       }
 
-      function onPick(btn, color, chosenObj) {
+      function onPick(btn, color, chosenMeta) {
         if (state.locked) return;
         ensureAudio();
         if (color.id === state.target.id) {
-          handleCorrect(btn, chosenObj);
+          handleCorrect(btn, chosenMeta);
         } else {
           handleWrong(btn);
         }
@@ -1343,20 +1952,33 @@
         void btn.offsetWidth;
         btn.classList.add('wrong');
         playWrongSound();
-        setFeedback('Thử lại nha! Con chọn lại lần nữa nhé 💛', 'try');
+        if (state.roundStyle === 'mixing') {
+          setFeedback('Thử lại nha! Pha hai giọt sơn xem ra màu gì nhé 🧪', 'try');
+        } else {
+          setFeedback('Thử lại nha! Con chọn lại lần nữa nhé 💛', 'try');
+        }
       }
 
-      function handleCorrect(btn, chosenObj) {
+      function handleCorrect(btn, chosenMeta) {
         state.locked = true;
         state.score += 1;
         btn.classList.add('correct');
         updateHeader();
         markCurrentDotDone();
-        if (chosenObj && chosenObj.name) {
-          setFeedback('Đúng rồi! ' + chosenObj.name + ' màu ' + state.target.spoken + '! 🌟', 'good');
+
+        if (state.roundStyle === 'mixing' && state.currentRound && state.currentRound.mix) {
+          var m = state.currentRound.mix;
+          revealMixResult(m.result);
+          setFeedback(
+            'Đúng rồi! ' + capitalizeFirst(m.a.spoken) + ' + ' + capitalizeFirst(m.b.spoken) + ' = ' + capitalizeFirst(m.result.spoken) + '! 🧪✨',
+            'good'
+          );
+        } else if (chosenMeta && chosenMeta.name) {
+          setFeedback('Đúng rồi! ' + chosenMeta.name + ' màu ' + state.target.spoken + '! 🌟', 'good');
         } else {
           setFeedback(PRAISES[Math.floor(Math.random() * PRAISES.length)], 'good');
         }
+
         playCorrectSound();
         burstStars(btn);
 
@@ -1369,6 +1991,7 @@
           clearTimeout(roundTimer);
           roundTimer = null;
         }
+        var delayMs = state.roundStyle === 'mixing' ? 1150 : 980;
         roundTimer = setTimeout(function () {
           roundTimer = null;
           if (state.round >= TOTAL_ROUNDS) {
@@ -1377,7 +2000,7 @@
             state.round += 1;
             renderRound(true);
           }
-        }, 980);
+        }, delayMs);
       }
 
       function markCurrentDotDone() {
@@ -1396,7 +2019,7 @@
         finalScoreEl.textContent = String(state.score);
         var modeObj = getModeObj(state.mode);
         if (winDescEl) {
-          winDescEl.textContent = 'Con đã hoàn thành 10 câu ở chế độ ' + modeObj.label + '. Tuyệt lắm!';
+          winDescEl.textContent = 'Con đã hoàn thành 10 câu ở chế độ ' + modeObj.fullLabel.replace(/^[^\s]+\s/, '') + '. Tuyệt lắm!';
         }
         overlayEl.classList.add('show');
         overlayEl.setAttribute('aria-hidden', 'false');
@@ -1444,14 +2067,14 @@
         for (var k = 0; k < soundTimers.length; k++) clearTimeout(soundTimers[k]);
         soundTimers = [];
 
-        var oldConfetti = document.querySelectorAll('.confetti');
-        for (var c = 0; c < oldConfetti.length; c++) {
-          if (oldConfetti[c].parentNode) oldConfetti[c].parentNode.removeChild(oldConfetti[c]);
+        var oldFx = document.querySelectorAll('.confetti, .burst-star');
+        for (var c = 0; c < oldFx.length; c++) {
+          if (oldFx[c].parentNode) oldFx[c].parentNode.removeChild(oldFx[c]);
         }
       }
 
       function launchConfetti() {
-        var colors = ['#ff6b6b', '#ffd93d', '#6bcB77', '#4d96ff', '#c77dff', '#ff9ecf'];
+        var colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#c77dff', '#ff9ecf'];
         var count = 36;
         for (var i = 0; i < count; i++) {
           (function (index) {
@@ -1480,6 +2103,7 @@
         for (var i = 0; i < 5; i++) {
           (function (idx) {
             var s = document.createElement('div');
+            s.className = 'burst-star';
             s.textContent = icons[idx % icons.length];
             s.style.position = 'fixed';
             s.style.left = originX + 'px';
@@ -1513,14 +2137,16 @@
         state.score = 0;
         state.round = 1;
         state.locked = false;
-        state.plan = buildPlan();
-        state.stylePlan = buildStylePlan(state.mode);
+        state.objectBags = {};
+        state.funShapeBag = [];
+        state.basicStyleBag = [];
+        state.rounds = buildRoundsPlan(state.mode);
         overlayEl.classList.remove('show');
         overlayEl.setAttribute('aria-hidden', 'true');
         renderRound(Boolean(fromUser));
       }
 
-      listenBtn.addEventListener('click', function () {
+      function onListenClick() {
         ensureAudio();
         if (!soundOn) {
           soundOn = true;
@@ -1529,10 +2155,13 @@
           soundBtn.setAttribute('aria-label', 'Tắt âm thanh');
         }
         playTone(620, 0.06, 'sine', 0.1);
-        speakPrompt(state.target, state.roundStyle, true);
-      });
+        speakPrompt(state.currentRound, true);
+      }
 
+      listenBtn.addEventListener('click', onListenClick);
+      mixListenBtn.addEventListener('click', onListenClick);
       soundBtn.addEventListener('click', toggleSound);
+
       replayBtn.addEventListener('click', function () {
         playTone(520, 0.07, 'sine', 0.11);
         resetGame(true);
@@ -1548,6 +2177,18 @@
       winNextModeBtn.addEventListener('click', function () {
         playTone(540, 0.07, 'sine', 0.11);
         switchToNextMode();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (overlayEl.classList.contains('show') || state.locked) return;
+        var num = parseInt(e.key, 10);
+        if (num >= 1 && num <= OPTION_COUNT) {
+          var tiles = boardEl.querySelectorAll('.tile');
+          if (tiles[num - 1] && !tiles[num - 1].disabled) {
+            tiles[num - 1].click();
+          }
+        }
       });
 
       window.addEventListener('beforeunload', stopSpeech);

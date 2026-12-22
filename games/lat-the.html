@@ -131,7 +131,7 @@
     /* Theme & difficulty picker */
     .picker-panel{
       margin-top:12px;
-      background:rgba(255,255,255,.78);
+      background:rgba(255,255,255,.82);
       border:3px solid #ffe0ef;
       border-radius:24px;
       padding:11px 12px;
@@ -140,6 +140,14 @@
       flex-direction:column;
       gap:9px;
     }
+    .picker-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      flex-wrap:wrap;
+      padding:0 2px;
+    }
     .picker-row{
       display:flex;
       align-items:center;
@@ -147,17 +155,53 @@
       gap:7px;
       flex-wrap:wrap;
     }
+    .picker-row.pack-row{
+      display:block;
+      width:100%;
+    }
     .picker-label{
       font-size:14px;
       font-weight:900;
       color:#86689c;
       white-space:nowrap;
     }
+    .progress-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      background:linear-gradient(180deg,#fff7d4 0%, #ffe699 100%);
+      color:#8a4f00;
+      border:2px solid #ffd266;
+      border-radius:999px;
+      padding:4px 12px;
+      font-size:13.5px;
+      font-weight:900;
+      white-space:nowrap;
+      box-shadow:0 2px 0 #efc158;
+    }
+    .progress-pill.all-done{
+      background:linear-gradient(180deg,#d8ffe0 0%, #98efad 100%);
+      color:#1b6a34;
+      border-color:#68d682;
+      box-shadow:0 2px 0 #4ab864;
+    }
     .tab-group{
       display:flex;
       gap:7px;
       flex-wrap:wrap;
       justify-content:center;
+    }
+    .tab-group.pack-tabs{
+      gap:6px;
+      scrollbar-width:thin;
+      scrollbar-color:#ffc2e0 transparent;
+    }
+    .tab-group.pack-tabs::-webkit-scrollbar{
+      height:6px;
+    }
+    .tab-group.pack-tabs::-webkit-scrollbar-thumb{
+      background:#ffc2e0;
+      border-radius:999px;
     }
     .pill-btn{
       appearance:none;
@@ -166,15 +210,16 @@
       background:#fff;
       color:#5b3d70;
       border-radius:999px;
-      padding:7px 13px;
-      min-height:40px;
+      padding:6px 12px;
+      min-height:38px;
       font-family:inherit;
-      font-size:15px;
+      font-size:14.5px;
       font-weight:800;
       cursor:pointer;
       display:inline-flex;
       align-items:center;
       gap:5px;
+      white-space:nowrap;
       box-shadow:0 3px 0 #ead7f5;
       transition:transform .1s ease, background .15s ease, border-color .15s ease;
       touch-action:manipulation;
@@ -182,11 +227,35 @@
     .pill-btn:hover{background:#fff4fa; border-color:#ffc2e0;}
     .pill-btn:active{transform:translateY(2px);}
     .pill-btn:focus-visible{outline:4px solid #a8dcff; outline-offset:2px;}
+    .pill-btn.done{
+      border-color:#9be3a6;
+      background:#f4fff6;
+      color:#2d6a3e;
+      box-shadow:0 3px 0 #bfe8c6;
+    }
+    .pill-btn .done-mark{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:18px;
+      height:18px;
+      border-radius:999px;
+      background:#4cc462;
+      color:#fff;
+      font-size:11px;
+      font-weight:900;
+      line-height:1;
+      margin-left:1px;
+    }
     .pill-btn.active{
       background:linear-gradient(180deg,#ff94c8 0%, #ff6eb4 100%);
       color:#fff;
       border-color:#ff84bf;
       box-shadow:0 3px 0 #d94a8f;
+    }
+    .pill-btn.active .done-mark{
+      background:#fff;
+      color:#e04b93;
     }
     .pill-btn.level-btn{
       border-color:#d8f2ec;
@@ -359,13 +428,40 @@
       background:linear-gradient(180deg,#ffffff 0%, #fff6fb 100%);
       border:4px solid #ffe0ef;
       transform:rotateY(180deg);
-      font-size:clamp(34px,8.5vw,54px);
+      flex-direction:column;
+      gap:3px;
+      padding:6px 4px;
+      font-size:clamp(32px,7.8vw,48px);
     }
     .board.board--easy .back-face{
-      font-size:clamp(42px,11vw,64px);
+      font-size:clamp(40px,10.5vw,60px);
+      gap:5px;
     }
     .board.board--hard .back-face{
-      font-size:clamp(30px,7.5vw,46px);
+      font-size:clamp(26px,6.8vw,40px);
+      gap:2px;
+      padding:4px 3px;
+    }
+    .back-face .emoji{
+      line-height:1;
+    }
+    .back-face .card-label{
+      font-size:clamp(10px,2.4vw,12.5px);
+      font-weight:800;
+      color:#674a7a;
+      line-height:1.12;
+      text-align:center;
+      max-width:100%;
+      overflow:hidden;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+    }
+    .board.board--easy .back-face .card-label{
+      font-size:clamp(12px,2.9vw,14px);
+    }
+    .board.board--hard .back-face .card-label{
+      font-size:clamp(9.5px,2.2vw,11.5px);
     }
     .card.matched .back-face{
       background:linear-gradient(180deg,#f0fff3 0%, #dcffe6 100%);
@@ -518,16 +614,31 @@
       100%{transform:translateY(110vh) rotate(720deg); opacity:.9}
     }
 
+    @media (max-width:600px){
+      .tab-group.pack-tabs{
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+        scroll-snap-type:x proximity;
+        padding:2px 2px 6px;
+      }
+      .tab-group.pack-tabs .pill-btn{
+        flex:0 0 auto;
+        scroll-snap-align:start;
+      }
+    }
     @media (max-width:480px){
       .wrap{padding:10px 10px 26px;}
-      .picker-panel{padding:9px 8px; border-radius:20px;}
-      .picker-label{display:none;}
+      .picker-panel{padding:9px 8px; border-radius:20px; gap:7px;}
+      .picker-row .picker-label{display:none;}
       .pill-btn{font-size:13.5px; padding:6px 10px; min-height:36px;}
+      .progress-pill{font-size:12.5px; padding:3px 10px;}
       .board{gap:8px; padding:8px; border-radius:22px;}
       .board.board--hard{gap:6px; padding:7px;}
       .card{min-height:92px;}
       .board.board--easy .card{min-height:108px;}
-      .board.board--hard .card{min-height:74px;}
+      .board.board--hard .card{min-height:78px;}
       .card,.card-inner,.face{border-radius:14px;}
       .front{border-width:3px;}
       .back-face{border-width:3px;}
@@ -538,7 +649,8 @@
     @media (max-width:360px){
       .board{gap:6px;}
       .front-text{display:none;}
-      .board.board--hard .card{min-height:66px;}
+      .board.board--hard .card{min-height:70px;}
+      .board.board--hard .back-face .card-label{font-size:9px;}
     }
     @media (prefers-reduced-motion: reduce){
       *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
@@ -562,9 +674,12 @@
     </div>
 
     <div class="picker-panel" aria-label="Chọn bộ thẻ và độ khó">
-      <div class="picker-row">
-        <span class="picker-label">Bộ thẻ:</span>
-        <div class="tab-group" id="packTabs" role="tablist" aria-label="Chọn bộ thẻ hình"></div>
+      <div class="picker-head">
+        <span class="picker-label">🎨 Bộ thẻ (13 chủ đề):</span>
+        <span class="progress-pill" id="progressBadge" aria-live="polite">🏆 0/12 bộ</span>
+      </div>
+      <div class="picker-row pack-row">
+        <div class="tab-group pack-tabs" id="packTabs" role="tablist" aria-label="Chọn bộ thẻ hình"></div>
       </div>
       <div class="picker-row">
         <span class="picker-label">Độ khó:</span>
@@ -632,7 +747,9 @@
             { emoji: '🦁', label: 'Sư tử' },
             { emoji: '🐘', label: 'Con voi' },
             { emoji: '🐵', label: 'Con khỉ' },
-            { emoji: '🐧', label: 'Cánh cụt' }
+            { emoji: '🐧', label: 'Cánh cụt' },
+            { emoji: '🦒', label: 'Hươu cao cổ' },
+            { emoji: '🐨', label: 'Gấu túi' }
           ]
         },
         {
@@ -653,7 +770,9 @@
             { emoji: '🍍', label: 'Quả dứa' },
             { emoji: '🍑', label: 'Quả đào' },
             { emoji: '🍒', label: 'Anh đào' },
-            { emoji: '🥝', label: 'Quả kiwi' }
+            { emoji: '🥝', label: 'Quả kiwi' },
+            { emoji: '🥭', label: 'Quả xoài' },
+            { emoji: '🍐', label: 'Quả lê' }
           ]
         },
         {
@@ -674,7 +793,9 @@
             { emoji: '⛵', label: 'Thuyền buồm' },
             { emoji: '🚲', label: 'Xe đạp' },
             { emoji: '🚁', label: 'Trực thăng' },
-            { emoji: '🛵', label: 'Xe máy' }
+            { emoji: '🛵', label: 'Xe máy' },
+            { emoji: '🚑', label: 'Xe cứu thương' },
+            { emoji: '🚜', label: 'Máy cày' }
           ]
         },
         {
@@ -695,7 +816,9 @@
             { emoji: '🦈', label: 'Cá mập' },
             { emoji: '🦐', label: 'Con tôm' },
             { emoji: '🐚', label: 'Vỏ sò' },
-            { emoji: '🐡', label: 'Cá nóc' }
+            { emoji: '🐡', label: 'Cá nóc' },
+            { emoji: '🦞', label: 'Tôm hùm' },
+            { emoji: '🦑', label: 'Con mực' }
           ]
         },
         {
@@ -716,7 +839,9 @@
             { emoji: '🛸', label: 'Đĩa bay' },
             { emoji: '🌈', label: 'Cầu vồng' },
             { emoji: '☁️', label: 'Đám mây' },
-            { emoji: '☄️', label: 'Sao chổi' }
+            { emoji: '☄️', label: 'Sao chổi' },
+            { emoji: '🛰️', label: 'Vệ tinh' },
+            { emoji: '🌠', label: 'Sao băng' }
           ]
         },
         {
@@ -737,7 +862,147 @@
             { emoji: '🍫', label: 'Sô-cô-la' },
             { emoji: '🍰', label: 'Bánh lát' },
             { emoji: '🥧', label: 'Bánh nướng' },
-            { emoji: '🍬', label: 'Viên kẹo' }
+            { emoji: '🍬', label: 'Viên kẹo' },
+            { emoji: '🍮', label: 'Bánh flan' },
+            { emoji: '🍧', label: 'Đá bào' }
+          ]
+        },
+        {
+          id: 'khung-long',
+          icon: '🦕',
+          name: 'Khủng long',
+          mascot: '🦖',
+          frontIcon: '🦕',
+          front1: '#9be382',
+          front2: '#52b755',
+          items: [
+            { emoji: '🦕', label: 'Khủng long cổ dài' },
+            { emoji: '🦖', label: 'Khủng long T-Rex' },
+            { emoji: '🥚', label: 'Trứng khủng long' },
+            { emoji: '🌋', label: 'Núi lửa' },
+            { emoji: '🦴', label: 'Xương hóa thạch' },
+            { emoji: '🐊', label: 'Cá sấu' },
+            { emoji: '🦎', label: 'Thằn lằn' },
+            { emoji: '🐍', label: 'Con rắn' },
+            { emoji: '🐉', label: 'Rồng xanh' },
+            { emoji: '🌴', label: 'Cây cọ' },
+            { emoji: '🌿', label: 'Lá dương xỉ' },
+            { emoji: '⛰️', label: 'Núi đá' }
+          ]
+        },
+        {
+          id: 'hoa-thien-nhien',
+          icon: '🌸',
+          name: 'Hoa & Thiên nhiên',
+          mascot: '🦋',
+          frontIcon: '🌸',
+          front1: '#ffa1bc',
+          front2: '#e85687',
+          items: [
+            { emoji: '🌸', label: 'Hoa anh đào' },
+            { emoji: '🌻', label: 'Hướng dương' },
+            { emoji: '🌷', label: 'Hoa tulip' },
+            { emoji: '🌹', label: 'Hoa hồng' },
+            { emoji: '🌺', label: 'Hoa dâm bụt' },
+            { emoji: '🌼', label: 'Hoa cúc' },
+            { emoji: '🍀', label: 'Cỏ bốn lá' },
+            { emoji: '🍁', label: 'Lá phong' },
+            { emoji: '🍄', label: 'Cây nấm' },
+            { emoji: '🦋', label: 'Con bướm' },
+            { emoji: '🐝', label: 'Con ong' },
+            { emoji: '🐞', label: 'Bọ rùa' }
+          ]
+        },
+        {
+          id: 'do-choi-am-nhac',
+          icon: '🎵',
+          name: 'Đồ chơi & Âm nhạc',
+          mascot: '🧸',
+          frontIcon: '🎵',
+          front1: '#9fb9ff',
+          front2: '#6685f0',
+          items: [
+            { emoji: '🧸', label: 'Gấu bông' },
+            { emoji: '🎈', label: 'Bóng bay' },
+            { emoji: '🪁', label: 'Con diều' },
+            { emoji: '🎨', label: 'Bảng màu' },
+            { emoji: '🧩', label: 'Mảnh ghép' },
+            { emoji: '🥁', label: 'Cái trống' },
+            { emoji: '🎸', label: 'Đàn ghi-ta' },
+            { emoji: '🎹', label: 'Đàn piano' },
+            { emoji: '🎺', label: 'Kèn đồng' },
+            { emoji: '🎻', label: 'Đàn vi-ô-lông' },
+            { emoji: '🎤', label: 'Micro hát' },
+            { emoji: '🎠', label: 'Ngựa gỗ' }
+          ]
+        },
+        {
+          id: 'do-an-ngon',
+          icon: '🍔',
+          name: 'Đồ ăn ngon',
+          mascot: '🍕',
+          frontIcon: '🍽️',
+          front1: '#ffb77d',
+          front2: '#f27c3d',
+          items: [
+            { emoji: '🍔', label: 'Bánh mì kẹp' },
+            { emoji: '🍕', label: 'Bánh pizza' },
+            { emoji: '🍟', label: 'Khoai chiên' },
+            { emoji: '🌭', label: 'Xúc xích kẹp' },
+            { emoji: '🍜', label: 'Mì nóng' },
+            { emoji: '🍙', label: 'Cơm nắm' },
+            { emoji: '🥟', label: 'Bánh bao' },
+            { emoji: '🌮', label: 'Bánh taco' },
+            { emoji: '🥪', label: 'Bánh mì lát' },
+            { emoji: '🍗', label: 'Đùi gà rán' },
+            { emoji: '🍳', label: 'Trứng ốp la' },
+            { emoji: '🍿', label: 'Bắp rang bơ' }
+          ]
+        },
+        {
+          id: 'co-tich',
+          icon: '👑',
+          name: 'Cổ tích & Phép màu',
+          mascot: '🧚',
+          frontIcon: '👑',
+          front1: '#e7a8ff',
+          front2: '#b967e8',
+          items: [
+            { emoji: '👑', label: 'Vương miện' },
+            { emoji: '🏰', label: 'Lâu đài' },
+            { emoji: '🦄', label: 'Kỳ lân' },
+            { emoji: '🧚', label: 'Nàng tiên' },
+            { emoji: '🧙', label: 'Phù thủy' },
+            { emoji: '🧜', label: 'Nàng tiên cá' },
+            { emoji: '🤴', label: 'Hoàng tử' },
+            { emoji: '👸', label: 'Công chúa' },
+            { emoji: '💎', label: 'Kim cương' },
+            { emoji: '🔮', label: 'Quả cầu phép' },
+            { emoji: '🗝️', label: 'Chìa khóa vàng' },
+            { emoji: '🎁', label: 'Hộp quà phép' }
+          ]
+        },
+        {
+          id: 'the-thao',
+          icon: '⚽',
+          name: 'Thể thao vui',
+          mascot: '🏆',
+          frontIcon: '🏅',
+          front1: '#7ce0f5',
+          front2: '#29b3d6',
+          items: [
+            { emoji: '⚽', label: 'Bóng đá' },
+            { emoji: '🏀', label: 'Bóng rổ' },
+            { emoji: '⚾', label: 'Bóng chày' },
+            { emoji: '🎾', label: 'Quần vợt' },
+            { emoji: '🏐', label: 'Bóng chuyền' },
+            { emoji: '🏈', label: 'Bóng bầu dục' },
+            { emoji: '🏓', label: 'Bóng bàn' },
+            { emoji: '🏸', label: 'Cầu lông' },
+            { emoji: '🎳', label: 'Bowling' },
+            { emoji: '🥊', label: 'Đấm bốc' },
+            { emoji: '🛹', label: 'Ván trượt' },
+            { emoji: '🏆', label: 'Cúp vô địch' }
           ]
         },
         {
@@ -752,6 +1017,11 @@
           items: []
         }
       ];
+
+      var THEMED_DECK_COUNT = 0;
+      for (var pIdx = 0; pIdx < PACKS.length; pIdx++) {
+        if (!PACKS[pIdx].mixed) THEMED_DECK_COUNT += 1;
+      }
 
       var LEVELS = [
         { id: 'easy', label: '🌱 Dễ (3×2)', pairs: 3, cols: 3, boardClass: 'board--easy' },
@@ -783,13 +1053,16 @@
       var levelTabsEl = document.getElementById('levelTabs');
       var mascotEl = document.getElementById('mascot');
       var themeBadgeEl = document.getElementById('themeBadge');
+      var progressBadgeEl = document.getElementById('progressBadge');
 
       var currentPackId = 'dong-vat';
       var currentLevelId = 'medium';
+      var completedPacks = {};
       var deck = [];
       var firstCard = null;
       var secondCard = null;
       var lock = false;
+      var roundId = 0;
       var moves = 0;
       var found = 0;
       var pairGoal = 6;
@@ -937,25 +1210,87 @@
         boardEl.className = 'board ' + level.boardClass;
       }
 
+      function getCompletedThemedCount() {
+        var count = 0;
+        for (var i = 0; i < PACKS.length; i++) {
+          if (!PACKS[i].mixed && completedPacks[PACKS[i].id]) {
+            count += 1;
+          }
+        }
+        return count;
+      }
+
+      function updateProgressBadge() {
+        if (!progressBadgeEl) return;
+        var doneCount = getCompletedThemedCount();
+        progressBadgeEl.textContent = '🏆 ' + doneCount + '/' + THEMED_DECK_COUNT + ' bộ';
+        if (doneCount >= THEMED_DECK_COUNT) {
+          progressBadgeEl.classList.add('all-done');
+        } else {
+          progressBadgeEl.classList.remove('all-done');
+        }
+      }
+
+      function scrollActivePackIntoView() {
+        try {
+          var activeBtn = packTabsEl.querySelector('.pill-btn.active');
+          if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+            activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        } catch (e) {
+          // ignore scrollIntoView errors on older browsers
+        }
+      }
+
       function renderSelectors() {
         packTabsEl.innerHTML = '';
         for (var i = 0; i < PACKS.length; i++) {
-          (function (pack) {
+          (function (pack, packIndex) {
+            var isDone = Boolean(completedPacks[pack.id]);
+            var isActive = pack.id === currentPackId;
             var btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'pill-btn' + (pack.id === currentPackId ? ' active' : '');
+            btn.className = 'pill-btn' + (isActive ? ' active' : '') + (isDone ? ' done' : '');
             btn.setAttribute('role', 'tab');
-            btn.setAttribute('aria-selected', pack.id === currentPackId ? 'true' : 'false');
-            btn.textContent = pack.icon + ' ' + pack.name;
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            btn.setAttribute('data-pack-index', String(packIndex));
+            btn.setAttribute('aria-label', pack.name + (isDone ? ', đã hoàn thành' : ''));
+
+            var labelSpan = document.createElement('span');
+            labelSpan.textContent = pack.icon + ' ' + pack.name;
+            btn.appendChild(labelSpan);
+
+            if (isDone) {
+              var mark = document.createElement('span');
+              mark.className = 'done-mark';
+              mark.setAttribute('aria-hidden', 'true');
+              mark.textContent = '✓';
+              btn.appendChild(mark);
+            }
+
             btn.addEventListener('click', function () {
               if (currentPackId === pack.id) return;
               currentPackId = pack.id;
               playSound('pop');
               renderSelectors();
+              scrollActivePackIntoView();
               resetGame();
             });
+            btn.addEventListener('keydown', function (e) {
+              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+              e.preventDefault();
+              var tabs = packTabsEl.querySelectorAll('.pill-btn');
+              if (!tabs.length) return;
+              var next = e.key === 'ArrowRight'
+                ? (packIndex + 1) % tabs.length
+                : (packIndex - 1 + tabs.length) % tabs.length;
+              if (tabs[next]) {
+                tabs[next].focus();
+                tabs[next].click();
+              }
+            });
             packTabsEl.appendChild(btn);
-          })(PACKS[i]);
+          })(PACKS[i], i);
         }
 
         levelTabsEl.innerHTML = '';
@@ -976,6 +1311,8 @@
             levelTabsEl.appendChild(btn);
           })(LEVELS[j]);
         }
+
+        updateProgressBadge();
       }
 
       function switchToNextPack() {
@@ -988,6 +1325,7 @@
         }
         currentPackId = PACKS[(idx + 1) % PACKS.length].id;
         renderSelectors();
+        scrollActivePackIntoView();
         resetGame();
       }
 
@@ -1046,7 +1384,12 @@
         span.className = 'emoji';
         span.setAttribute('aria-hidden', 'true');
         span.textContent = item.emoji;
+        var labelEl = document.createElement('span');
+        labelEl.className = 'card-label';
+        labelEl.setAttribute('aria-hidden', 'true');
+        labelEl.textContent = item.label;
         back.appendChild(span);
+        back.appendChild(labelEl);
 
         inner.appendChild(front);
         inner.appendChild(back);
@@ -1059,7 +1402,7 @@
 
       function onCardKeyDown(e) {
         var key = e.key;
-        if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'ArrowDown' && key !== 'ArrowUp') return;
+        if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'Home' && key !== 'End') return;
         e.preventDefault();
         var cards = boardEl.querySelectorAll('.card');
         var idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
@@ -1070,6 +1413,8 @@
         else if (key === 'ArrowLeft') nextIdx = (idx - 1 + cards.length) % cards.length;
         else if (key === 'ArrowDown') nextIdx = (idx + cols < cards.length) ? (idx + cols) : idx;
         else if (key === 'ArrowUp') nextIdx = (idx - cols >= 0) ? (idx - cols) : idx;
+        else if (key === 'Home') nextIdx = 0;
+        else if (key === 'End') nextIdx = cards.length - 1;
         if (cards[nextIdx]) cards[nextIdx].focus();
       }
 
@@ -1145,15 +1490,18 @@
         lock = true;
         var a = firstCard;
         var b = secondCard;
+        var token = roundId;
         // Chờ thẻ thứ 2 lật xong (~360ms) mới lắc nhẹ rồi giữ ~1050ms cho con kịp nhớ hình
         wrongAnimTimer = setTimeout(function () {
           wrongAnimTimer = null;
+          if (token !== roundId) return;
           if (a) a.classList.add('wrong');
           if (b) b.classList.add('wrong');
           playSound('wrong');
         }, 360);
         mismatchTimer = setTimeout(function () {
           mismatchTimer = null;
+          if (token !== roundId) return;
           if (a) flipClose(a);
           if (b) flipClose(b);
           resetPick();
@@ -1168,9 +1516,15 @@
 
       function win() {
         var pack = getCurrentPack();
+        completedPacks[pack.id] = true;
+        renderSelectors();
+
         winMovesEl.textContent = String(moves);
         if (winPairsEl) winPairsEl.textContent = String(pairGoal);
-        var praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+        var doneCount = getCompletedThemedCount();
+        var praise = doneCount >= THEMED_DECK_COUNT
+          ? 'Con đã chinh phục đủ cả ' + THEMED_DECK_COUNT + ' bộ thẻ! Siêu anh hùng trí nhớ!'
+          : PRAISES[Math.floor(Math.random() * PRAISES.length)];
         var title = winBox.querySelector('h2');
         var sub = winBox.querySelector('.win-sub');
         title.textContent = 'Giỏi quá! ' + pack.icon;
@@ -1179,8 +1533,10 @@
         saveDone();
         playSound('win');
         launchConfetti();
+        var token = roundId;
         winScrollTimer = setTimeout(function () {
           winScrollTimer = null;
+          if (token !== roundId) return;
           try {
             winBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           } catch (e) {
@@ -1216,6 +1572,7 @@
       }
 
       function resetGame() {
+        roundId += 1;
         clearAllTimers();
         confettiEl.innerHTML = '';
         applyThemeVisuals();

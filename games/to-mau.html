@@ -26,8 +26,8 @@
     }
     .app {
       width: 100%;
-      max-width: 1040px;
-      background: rgba(255,255,255,0.82);
+      max-width: 1060px;
+      background: rgba(255,255,255,0.86);
       border-radius: 28px;
       padding: 16px;
       box-shadow: var(--shadow);
@@ -91,17 +91,17 @@
     }
     .subtitle {
       margin: 6px 0 0;
-      font-size: clamp(17px, 2.8vw, 23px);
+      font-size: clamp(16px, 2.6vw, 22px);
       color: #6B5B4B;
       font-weight: 700;
     }
 
-    /* Thanh chọn tranh */
+    /* Thanh chọn chủ đề & chọn tranh */
     .template-bar {
       background: #FFFFFF;
       border: 3px solid #FFE8B5;
       border-radius: 22px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       margin-top: 10px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     }
@@ -109,8 +109,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
     .template-bar-title {
@@ -119,22 +119,96 @@
       color: #FF7A59;
       margin: 0;
     }
-    .progress-pill {
-      background: #F0FFF4;
-      border: 2px solid #9AE6B4;
-      color: #276749;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 15px;
-      font-weight: 800;
+    .template-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
+    .completed-pill {
+      background: #FFF9DB;
+      border: 2px solid #FFD43B;
+      color: #7A4F01;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .next-tpl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #A5D8FF;
+      color: #184E77;
+      border: 3px solid #74C0FC;
+      border-radius: 14px;
+      padding: 7px 14px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #4DABF7;
+      transition: transform 0.08s ease;
+    }
+    .next-tpl-btn:hover { background: #90CEFF; }
+    .next-tpl-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #4DABF7; }
+
+    /* Nhóm chủ đề (4 tab) */
+    .category-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #FFE8B5;
+    }
+    .cat-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFF4F8;
+      color: #6B4759;
+      border: 3px solid #FFCCE0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 46px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #F4B3CE;
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .cat-btn:hover { background: #FFE8F1; transform: translateY(-1px); }
+    .cat-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #F4B3CE; }
+    .cat-btn.active {
+      background: #FF6B9D;
+      color: #FFFFFF;
+      border-color: #E64980;
+      box-shadow: 0 3px 0 #C2255C;
+    }
+    .cat-count {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.68);
+      color: #6B4759;
+    }
+    .cat-btn.active .cat-count {
+      background: rgba(255,255,255,0.28);
+      color: #FFFFFF;
+    }
+
     .template-list {
       display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 6px;
-      scrollbar-width: thin;
-      -webkit-overflow-scrolling: touch;
+      flex-wrap: wrap;
+      padding: 2px 2px 4px;
     }
     .tpl-btn {
       flex: 0 0 auto;
@@ -145,10 +219,10 @@
       color: #5B4A3A;
       border: 3px solid #FFE0A3;
       border-radius: 16px;
-      padding: 9px 14px;
-      min-height: 50px;
+      padding: 8px 13px;
+      min-height: 48px;
       font-family: inherit;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 0 #F5D08A;
@@ -164,7 +238,7 @@
       border-color: #E86A3A;
       box-shadow: 0 4px 0 #C85326;
     }
-    .tpl-btn .tpl-emoji { font-size: 22px; line-height: 1; }
+    .tpl-btn .tpl-emoji { font-size: 21px; line-height: 1; }
     .tpl-btn .tpl-star {
       display: none;
       font-size: 15px;
@@ -174,7 +248,7 @@
 
     .main {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.28fr 0.72fr;
       gap: 16px;
       align-items: stretch;
       margin-top: 12px;
@@ -194,16 +268,35 @@
       min-height: 320px;
       background: linear-gradient(180deg, #EAF9FF 0%, #FFFFFF 100%);
     }
+    .canvas-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
     .hint {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: #5A7D3A;
-      margin: 2px 0 10px;
-      text-align: center;
+      margin: 0;
+      text-align: left;
+    }
+    .progress-pill {
+      background: #F0FFF4;
+      border: 2px solid #9AE6B4;
+      color: #276749;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
     }
     .svg-wrap {
       width: 100%;
-      max-width: 640px;
+      max-width: 650px;
       touch-action: manipulation;
       -webkit-user-select: none;
       user-select: none;
@@ -226,8 +319,8 @@
     .decor { pointer-events: none; }
 
     .palette-card h2 {
-      margin: 2px 0 10px;
-      font-size: 26px;
+      margin: 2px 0 8px;
+      font-size: 25px;
       color: #FF7A59;
       text-align: center;
     }
@@ -236,19 +329,19 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 12px;
-      font-size: 19px;
+      margin-bottom: 10px;
+      font-size: 18px;
       font-weight: 800;
       flex-wrap: wrap;
       background: #FFF9F0;
       border: 2px solid #FFE8C8;
       border-radius: 16px;
-      padding: 8px 12px;
+      padding: 7px 12px;
     }
     .selected-swatch {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       border: 4px solid #5B4A3A;
       box-shadow: 0 3px 0 rgba(0,0,0,0.1);
       background: #FF5D5D;
@@ -256,21 +349,21 @@
     }
     .selected-name {
       color: #FF6B6B;
-      min-width: 70px;
+      min-width: 82px;
     }
     .palette {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 12px;
     }
     .color-btn {
       aspect-ratio: 1 / 1;
-      min-height: 54px;
-      border-radius: 18px;
+      min-height: 48px;
+      border-radius: 16px;
       border: 4px solid rgba(0,0,0,0.08);
       cursor: pointer;
-      box-shadow: 0 5px 0 rgba(0,0,0,0.12);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
       position: relative;
       font-size: 0;
       transition: transform 0.08s;
@@ -278,7 +371,7 @@
     .color-btn.light {
       border-color: #D9CFC1;
     }
-    .color-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 rgba(0,0,0,0.12); }
+    .color-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.12); }
     .color-btn.selected {
       border-color: #3D3D3D;
       outline: 4px solid #FFD93D;
@@ -292,7 +385,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 26px;
       color: rgba(255,255,255,0.95);
       text-shadow: 0 2px 4px rgba(0,0,0,0.4);
     }
@@ -308,11 +401,11 @@
     .action-btn {
       border: none;
       border-radius: 18px;
-      padding: 13px 10px;
-      font-size: 19px;
+      padding: 12px 10px;
+      font-size: 18px;
       font-weight: 900;
       cursor: pointer;
-      min-height: 58px;
+      min-height: 54px;
       box-shadow: 0 5px 0 rgba(0,0,0,0.12);
       font-family: inherit;
     }
@@ -337,8 +430,8 @@
       background: #7ED957;
       color: #1F5A1F;
       border: 3px solid #5CC43A;
-      font-size: 24px;
-      min-height: 64px;
+      font-size: 23px;
+      min-height: 62px;
     }
     .gentle-tip {
       display: none;
@@ -443,7 +536,7 @@
     .footer-note {
       margin-top: 10px;
       text-align: center;
-      font-size: 16px;
+      font-size: 15px;
       color: #7A6A5A;
       font-weight: 700;
     }
@@ -453,18 +546,42 @@
     }
     @media (max-width: 860px) {
       .main { grid-template-columns: 1fr; }
-      .palette { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .palette { grid-template-columns: repeat(8, minmax(0, 1fr)); }
       .app { padding: 12px; }
+    }
+    @media (max-width: 600px) {
+      .template-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+      }
+      .category-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .cat-btn {
+        font-size: 14px;
+        padding: 7px 8px;
+        min-height: 44px;
+        white-space: normal;
+        text-align: center;
+      }
+      .cat-count { display: none; }
     }
     @media (max-width: 520px) {
       .palette { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-      .color-btn { min-height: 50px; border-radius: 14px; }
+      .color-btn { min-height: 48px; border-radius: 14px; }
       .action-btn { font-size: 17px; padding: 11px 8px; min-height: 52px; }
       .btn-done { font-size: 21px; }
       .back-btn { font-size: 16px; padding: 10px 14px; min-height: 46px; }
       .sound-btn { min-width: 46px; min-height: 46px; font-size: 19px; padding: 8px 10px; }
-      .hint { font-size: 17px; }
+      .hint { font-size: 16px; }
       .tpl-btn { font-size: 15px; padding: 8px 11px; min-height: 44px; }
+      .completed-pill { font-size: 14px; padding: 5px 11px; }
+      .next-tpl-btn { font-size: 14px; padding: 6px 11px; min-height: 40px; }
     }
   </style>
 </head>
@@ -474,42 +591,53 @@
       <a class="back-btn" href="../index.html#games" aria-label="Quay lại trò chơi">⬅️ Quay lại</a>
       <div class="title-wrap">
         <h1>🎨 Tô Màu Vui Nhộn</h1>
-        <p class="subtitle">Con hãy chọn tranh, chọn màu rồi chạm vào tranh để tô nhé!</p>
+        <p class="subtitle">Con hãy chọn chủ đề, chọn tranh, chọn màu rồi chạm để tô nhé!</p>
       </div>
       <button class="sound-btn" id="soundBtn" type="button" aria-label="Bật hoặc tắt âm thanh" aria-pressed="true" title="Âm thanh">🔊</button>
     </div>
 
     <section class="template-bar" aria-label="Chọn tranh tô màu">
       <div class="template-bar-head">
-        <p class="template-bar-title">🖼️ Chọn tranh yêu thích (8 mẫu):</p>
-        <span class="progress-pill" id="progressPill">Đã tô: 0 phần</span>
+        <p class="template-bar-title">🖼️ Kho tranh tô màu (20 mẫu):</p>
+        <div class="template-bar-right">
+          <span class="completed-pill" id="completedPill">⭐ Đã tô xong: 0 / 20 tranh</span>
+          <button class="next-tpl-btn" id="nextTplBtn" type="button" aria-label="Chuyển sang tranh tiếp theo">➡️ Tranh tiếp</button>
+        </div>
       </div>
+      <div class="category-list" id="categoryList" role="tablist" aria-label="Chủ đề tranh tô màu"></div>
       <div class="template-list" id="templateList" role="tablist" aria-label="Danh sách tranh tô màu"></div>
     </section>
 
     <div class="main">
       <section class="card canvas-card">
-        <p class="hint" id="canvasHint">🏠 Tranh Ngôi nhà — Chạm vào từng phần để tô màu nha! ✨</p>
+        <div class="canvas-head">
+          <p class="hint" id="canvasHint">🦕 Tranh Khủng long — Chạm vào từng phần để tô màu nha! ✨</p>
+          <span class="progress-pill" id="progressPill">Đã tô: 0 phần</span>
+        </div>
         <div class="svg-wrap" id="svgWrap"></div>
       </section>
 
       <section class="card palette-card">
-        <h2>🎨 Chọn màu</h2>
+        <h2>🎨 Bảng 16 màu</h2>
         <div class="selected-row">
           <span>Màu đang chọn:</span>
           <div class="selected-swatch" id="selectedSwatch" aria-label="Màu đang chọn"></div>
           <span class="selected-name" id="selectedName">Đỏ</span>
         </div>
-        <div class="palette" id="palette" aria-label="Bảng màu">
+        <div class="palette" id="palette" aria-label="Bảng 16 màu">
           <button class="color-btn selected" type="button" data-color="#FF5D5D" data-label="Đỏ" style="background:#FF5D5D" aria-label="Màu đỏ" title="Đỏ"></button>
           <button class="color-btn" type="button" data-color="#FF85C0" data-label="Hồng" style="background:#FF85C0" aria-label="Màu hồng" title="Hồng"></button>
           <button class="color-btn" type="button" data-color="#FFB84D" data-label="Cam" style="background:#FFB84D" aria-label="Màu cam" title="Cam"></button>
           <button class="color-btn light" type="button" data-color="#FFE66D" data-label="Vàng" style="background:#FFE66D" aria-label="Màu vàng" title="Vàng"></button>
+          <button class="color-btn light" type="button" data-color="#B8F28C" data-label="Xanh lá nhạt" style="background:#B8F28C" aria-label="Màu xanh lá nhạt" title="Xanh lá nhạt"></button>
           <button class="color-btn" type="button" data-color="#7ED957" data-label="Xanh lá" style="background:#7ED957" aria-label="Màu xanh lá" title="Xanh lá"></button>
           <button class="color-btn" type="button" data-color="#4DD0C4" data-label="Xanh ngọc" style="background:#4DD0C4" aria-label="Màu xanh ngọc" title="Xanh ngọc"></button>
-          <button class="color-btn" type="button" data-color="#4FC3F7" data-label="Xanh trời" style="background:#4FC3F7" aria-label="Màu xanh da trời" title="Xanh da trời"></button>
+          <button class="color-btn" type="button" data-color="#4FC3F7" data-label="Xanh trời" style="background:#4FC3F7" aria-label="Màu xanh da trời" title="Xanh trời"></button>
           <button class="color-btn" type="button" data-color="#5C7CFA" data-label="Xanh đậm" style="background:#5C7CFA" aria-label="Màu xanh đậm" title="Xanh đậm"></button>
+          <button class="color-btn light" type="button" data-color="#DFC5FF" data-label="Tím nhạt" style="background:#DFC5FF" aria-label="Màu tím nhạt" title="Tím nhạt"></button>
           <button class="color-btn" type="button" data-color="#B884FF" data-label="Tím" style="background:#B884FF" aria-label="Màu tím" title="Tím"></button>
+          <button class="color-btn light" type="button" data-color="#FDE2B8" data-label="Kem" style="background:#FDE2B8" aria-label="Màu kem" title="Kem"></button>
+          <button class="color-btn" type="button" data-color="#C99A6B" data-label="Nâu nhạt" style="background:#C99A6B" aria-label="Màu nâu nhạt" title="Nâu nhạt"></button>
           <button class="color-btn" type="button" data-color="#8D6E63" data-label="Nâu" style="background:#8D6E63" aria-label="Màu nâu" title="Nâu"></button>
           <button class="color-btn" type="button" data-color="#495057" data-label="Xám đậm" style="background:#495057" aria-label="Màu xám đậm" title="Xám đậm"></button>
           <button class="color-btn light" type="button" data-color="#FFFFFF" data-label="Trắng" style="background:#FFFFFF" aria-label="Màu trắng" title="Trắng"></button>
@@ -533,7 +661,7 @@
       <p class="praise-text" id="praiseText">Con tô màu đẹp quá! Cô khen con nè!</p>
       <div class="praise-btns">
         <button class="praise-close" id="closePraise" type="button">🎨 Tô tiếp tranh này</button>
-        <button class="praise-next" id="nextPraise" type="button">➡️ Đổi tranh mới</button>
+        <button class="praise-next" id="nextPraise" type="button">➡️ Tranh tiếp</button>
       </div>
     </div>
   </div>
@@ -543,17 +671,22 @@
       'use strict';
 
       const STORAGE_KEY = 'art-kids-games-v1';
+      const DONE_LIST_KEY = 'art-kids-to-mau-completed-v1';
       let selectedColor = '#FF5D5D';
       let selectedColorLabel = 'Đỏ';
-      let currentTemplateId = 'house';
+      let currentCategoryId = 'animals';
+      let currentTemplateId = 'dino';
 
       const palette = document.getElementById('palette');
       const selectedSwatch = document.getElementById('selectedSwatch');
       const selectedName = document.getElementById('selectedName');
       const svgWrap = document.getElementById('svgWrap');
+      const categoryList = document.getElementById('categoryList');
       const templateList = document.getElementById('templateList');
       const canvasHint = document.getElementById('canvasHint');
       const progressPill = document.getElementById('progressPill');
+      const completedPill = document.getElementById('completedPill');
+      const nextTplBtn = document.getElementById('nextTplBtn');
       const undoBtn = document.getElementById('undoBtn');
       const resetBtn = document.getElementById('resetBtn');
       const doneBtn = document.getElementById('doneBtn');
@@ -579,21 +712,420 @@
         'Ôi, đẹp lắm! Con là họa sĩ nhí tài ba!'
       ];
 
+      const CATEGORIES = [
+        { id: 'animals', emoji: '🐾', name: 'Động vật' },
+        { id: 'vehicles', emoji: '🚗', name: 'Phương tiện' },
+        { id: 'fantasy', emoji: '🏰', name: 'Cổ tích & Nhân vật' },
+        { id: 'food_nature', emoji: '🍦', name: 'Đồ ăn & Thiên nhiên' }
+      ];
+
       const TEMPLATES = [
+        /* ==================== 🐾 ĐỘNG VẬT (6) ==================== */
+        {
+          id: 'dino',
+          category: 'animals',
+          emoji: '🦕',
+          name: 'Khủng long',
+          aria: 'Tranh tô màu chú khủng long cổ dài dễ thương',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú khủng long cổ dài dễ thương">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="400" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Mặt trời" cx="685" cy="105" r="54" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đám mây" d="M405 125 C405 98 428 80 456 85 C470 58 508 55 530 78 C558 75 582 96 582 124 C582 148 560 165 532 165 L452 165 C425 165 405 150 405 125 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Bãi cỏ" x="10" y="410" width="780" height="180" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Bụi cây trái" d="M42 465 C42 420 82 395 118 415 C142 385 190 405 188 455 C208 468 200 495 170 495 L62 495 C44 495 36 480 42 465 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Bụi cây phải" d="M620 470 C622 428 660 404 696 420 C724 395 766 416 762 462 C776 476 768 498 742 498 L638 498 C620 498 614 484 620 470 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Gai lưng" points="355,265 390,222 415,275" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Gai lưng" points="420,262 462,216 488,274" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Gai lưng" points="492,276 538,236 554,300" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Đuôi khủng long" d="M540 345 C615 352 678 395 718 442 C664 468 595 456 525 432 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Chân trước" x="342" y="420" width="64" height="122" rx="22" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Chân sau" x="468" y="420" width="66" height="122" rx="22" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Thân khủng long" cx="445" cy="378" rx="138" ry="96" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Bụng khủng long" cx="430" cy="414" rx="82" ry="52" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Cổ khủng long" d="M312 370 C272 308 264 235 280 185 L345 198 C332 252 346 305 376 340 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse class="paint-area" data-name="Đầu khủng long" cx="255" cy="176" rx="92" ry="62" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle id="dinoSpot1" class="paint-area" data-name="Đốm tròn" cx="435" cy="332" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="hit-proxy" data-for="dinoSpot1" cx="435" cy="332" r="30" fill="transparent"/>
+              <circle id="dinoSpot2" class="paint-area" data-name="Đốm tròn" cx="505" cy="352" r="22" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="hit-proxy" data-for="dinoSpot2" cx="505" cy="352" r="28" fill="transparent"/>
+              <circle class="decor" cx="232" cy="162" r="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="decor" cx="229" cy="162" r="7" fill="#3B2F2A"/>
+              <circle class="decor" cx="226" cy="158" r="2.5" fill="#FFFFFF"/>
+              <ellipse class="decor" cx="252" cy="190" rx="14" ry="8" fill="#FFB3C6" opacity="0.75"/>
+              <path class="decor" d="M180 194 Q210 218 242 200" fill="none" stroke="#6B5A4B" stroke-width="5" stroke-linecap="round"/>
+              <circle class="decor" cx="184" cy="168" r="4" fill="#6B5A4B"/>
+            </svg>`
+        },
+        {
+          id: 'butterfly',
+          category: 'animals',
+          emoji: '🦋',
+          name: 'Bướm hoa',
+          aria: 'Tranh tô màu chú bướm xinh và hoa',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú bướm xinh và hoa">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="425" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Thảm cỏ" x="10" y="435" width="780" height="155" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Cánh trên trái" d="M385 245 C320 95 140 55 110 165 C85 255 190 320 375 290 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh trên phải" d="M415 245 C480 95 660 55 690 165 C715 255 610 320 425 290 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh dưới trái" d="M380 295 C235 280 148 355 192 435 C232 505 345 450 388 355 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh dưới phải" d="M420 295 C565 280 652 355 608 435 C568 505 455 450 412 355 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="paint-area" data-name="Hoa văn cánh" cx="222" cy="182" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Hoa văn cánh" cx="578" cy="182" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Hoa văn cánh" cx="268" cy="382" r="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Hoa văn cánh" cx="532" cy="382" r="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Thân bướm" cx="400" cy="322" rx="32" ry="118" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Đầu bướm" cx="400" cy="182" r="44" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="decor" d="M382 142 Q355 82 325 90" fill="none" stroke="#6B5A4B" stroke-width="6" stroke-linecap="round"/>
+              <circle class="decor" cx="324" cy="90" r="8" fill="#FF85C0" stroke="#6B5A4B" stroke-width="3"/>
+              <path class="decor" d="M418 142 Q445 82 475 90" fill="none" stroke="#6B5A4B" stroke-width="6" stroke-linecap="round"/>
+              <circle class="decor" cx="476" cy="90" r="8" fill="#FF85C0" stroke="#6B5A4B" stroke-width="3"/>
+              <circle class="decor" cx="385" cy="176" r="6" fill="#3B2F2A"/>
+              <circle class="decor" cx="415" cy="176" r="6" fill="#3B2F2A"/>
+              <path class="decor" d="M386 196 Q400 210 414 196" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
+              <line class="decor" x1="110" y1="510" x2="110" y2="585" stroke="#5AA846" stroke-width="7" stroke-linecap="round"/>
+              <circle class="paint-area" data-name="Bông hoa trái" cx="110" cy="485" r="40" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle id="bfFlower1" class="paint-area" data-name="Nhụy hoa trái" cx="110" cy="485" r="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="hit-proxy" data-for="bfFlower1" cx="110" cy="485" r="24" fill="transparent"/>
+              <line class="decor" x1="690" y1="510" x2="690" y2="585" stroke="#5AA846" stroke-width="7" stroke-linecap="round"/>
+              <circle class="paint-area" data-name="Bông hoa phải" cx="690" cy="485" r="40" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle id="bfFlower2" class="paint-area" data-name="Nhụy hoa phải" cx="690" cy="485" r="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="hit-proxy" data-for="bfFlower2" cx="690" cy="485" r="24" fill="transparent"/>
+            </svg>`
+        },
+        {
+          id: 'whale',
+          category: 'animals',
+          emoji: '🐳',
+          name: 'Cá voi',
+          aria: 'Tranh tô màu chú cá voi đại dương',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú cá voi đại dương">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="335" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Mặt trời" cx="112" cy="102" r="50" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đám mây" d="M555 112 C555 86 576 70 602 74 C616 48 652 46 672 68 C698 66 720 84 720 110 C720 132 700 148 674 148 L598 148 C574 148 555 134 555 112 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Nước biển" d="M10 345 Q105 315 200 345 T395 345 T595 345 T790 345 L790 566 Q790 590 766 590 L34 590 Q10 590 10 566 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Tia nước trái" d="M352 218 C345 145 292 102 252 126 C225 144 246 184 282 170 C306 160 326 188 338 222 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Tia nước phải" d="M372 218 C380 142 436 98 474 124 C500 144 478 184 442 168 C418 158 398 188 386 222 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Đuôi cá voi" d="M565 368 C632 342 668 272 650 228 C684 236 706 274 686 322 C730 308 758 338 746 376 C714 405 642 414 568 418 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Thân cá voi" d="M148 368 C148 256 262 204 396 218 C515 230 595 304 595 392 C595 456 520 492 375 492 C230 492 148 450 148 368 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Bụng cá voi" d="M174 416 C230 402 325 408 420 442 C412 478 368 490 296 488 C222 486 180 462 174 416 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Vây cá voi" d="M368 410 C425 405 478 446 462 492 C430 510 374 472 368 410 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cá nhỏ" d="M142 532 C112 505 70 508 54 534 C70 560 112 562 142 536 L168 556 L168 512 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="decor" cx="242" cy="346" r="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="decor" cx="238" cy="346" r="7" fill="#3B2F2A"/>
+              <circle class="decor" cx="235" cy="342" r="2.5" fill="#FFFFFF"/>
+              <ellipse class="decor" cx="268" cy="376" rx="16" ry="9" fill="#FFB3C6" opacity="0.75"/>
+              <path class="decor" d="M168 386 Q205 412 246 396" fill="none" stroke="#6B5A4B" stroke-width="5" stroke-linecap="round"/>
+              <circle class="decor" cx="90" cy="528" r="4" fill="#3B2F2A"/>
+            </svg>`
+        },
+        {
+          id: 'cat',
+          category: 'animals',
+          emoji: '🐱',
+          name: 'Mèo con',
+          aria: 'Tranh tô màu chú mèo con đáng yêu',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú mèo con đáng yêu">
+              <rect class="paint-area" data-name="Tường phòng" x="10" y="10" width="780" height="410" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Sàn nhà" x="10" y="420" width="780" height="170" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Tấm thảm" cx="400" cy="518" rx="305" ry="56" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đuôi mèo" d="M482 448 C565 452 622 396 604 334 C590 290 540 296 544 332 C548 368 522 404 472 410 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse class="paint-area" data-name="Thân mèo" cx="395" cy="396" rx="116" ry="122" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Bụng mèo" cx="395" cy="415" rx="68" ry="82" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Chân trái" cx="335" cy="505" rx="42" ry="26" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Chân phải" cx="455" cy="505" rx="42" ry="26" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon class="paint-area" data-name="Tai trái" points="292,165 272,62 368,120" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Tai trong trái" points="304,148 292,92 346,126" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Tai phải" points="498,165 518,62 422,120" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Tai trong phải" points="486,148 498,92 444,126" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4" stroke-linejoin="round"/>
+              <ellipse class="paint-area" data-name="Đầu mèo" cx="395" cy="205" rx="124" ry="100" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon class="paint-area" data-name="Nơ trái" points="395,305 335,276 335,336" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Nơ phải" points="395,305 455,276 455,336" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle id="catBowCenter" class="paint-area" data-name="Nút nơ" cx="395" cy="305" r="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="catBowCenter" cx="395" cy="305" r="28" fill="transparent"/>
+              <circle class="paint-area" data-name="Cuộn len" cx="165" cy="482" r="52" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="decor" d="M128 456 Q168 480 198 446 M124 495 Q168 518 208 484 M145 524 Q175 496 205 516" fill="none" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+              <path class="paint-area" data-name="Bát sữa" d="M582 478 L710 478 L694 536 L598 536 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="decor" cx="348" cy="194" r="14" fill="#3B2F2A"/>
+              <circle class="decor" cx="343" cy="189" r="4.5" fill="#FFFFFF"/>
+              <circle class="decor" cx="442" cy="194" r="14" fill="#3B2F2A"/>
+              <circle class="decor" cx="437" cy="189" r="4.5" fill="#FFFFFF"/>
+              <polygon class="decor" points="384,218 406,218 395,232" fill="#FF85C0" stroke="#6B5A4B" stroke-width="3" stroke-linejoin="round"/>
+              <path class="decor" d="M395 232 Q382 252 365 242 M395 232 Q408 252 425 242" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
+              <line class="decor" x1="255" y1="210" x2="312" y2="218" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+              <line class="decor" x1="252" y1="234" x2="312" y2="232" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+              <line class="decor" x1="478" y1="218" x2="535" y2="210" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+              <line class="decor" x1="478" y1="232" x2="538" y2="234" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'panda',
+          category: 'animals',
+          emoji: '🐼',
+          name: 'Gấu trúc dễ thương',
+          aria: 'Tranh tô màu chú gấu trúc dễ thương ăn tre',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú gấu trúc dễ thương ăn tre">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="398" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Bãi cỏ" x="10" y="408" width="780" height="182" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Rừng tre hai bên -->
+              <rect class="paint-area" data-name="Thân tre trái" x="68" y="40" width="36" height="392" rx="12" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="68" y1="138" x2="104" y2="138" stroke="#6B5A4B" stroke-width="4.5"/>
+              <line class="decor" x1="68" y1="236" x2="104" y2="236" stroke="#6B5A4B" stroke-width="4.5"/>
+              <line class="decor" x1="68" y1="334" x2="104" y2="334" stroke="#6B5A4B" stroke-width="4.5"/>
+              <path class="paint-area" data-name="Lá tre trái" d="M104 156 C150 112 206 122 208 160 C174 184 130 180 104 156 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Thân tre phải" x="696" y="50" width="36" height="382" rx="12" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="696" y1="148" x2="732" y2="148" stroke="#6B5A4B" stroke-width="4.5"/>
+              <line class="decor" x1="696" y1="246" x2="732" y2="246" stroke="#6B5A4B" stroke-width="4.5"/>
+              <line class="decor" x1="696" y1="344" x2="732" y2="344" stroke="#6B5A4B" stroke-width="4.5"/>
+              <path class="paint-area" data-name="Lá tre phải" d="M696 168 C650 124 594 134 592 172 C626 196 670 192 696 168 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Tai gấu trúc -->
+              <circle class="paint-area" data-name="Tai trái" cx="294" cy="126" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Tai phải" cx="506" cy="126" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Thân, bụng, tay, chân -->
+              <ellipse class="paint-area" data-name="Thân gấu trúc" cx="400" cy="402" rx="134" ry="122" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Bụng gấu trúc" cx="400" cy="422" rx="82" ry="74" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Chân trái" cx="304" cy="510" rx="58" ry="38" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Chân phải" cx="496" cy="510" rx="58" ry="38" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="decor" cx="304" cy="516" rx="18" ry="13" fill="#E6D5C3"/>
+              <circle class="decor" cx="282" cy="496" r="6" fill="#E6D5C3"/>
+              <circle class="decor" cx="304" cy="490" r="6" fill="#E6D5C3"/>
+              <circle class="decor" cx="326" cy="496" r="6" fill="#E6D5C3"/>
+              <ellipse class="decor" cx="496" cy="516" rx="18" ry="13" fill="#E6D5C3"/>
+              <circle class="decor" cx="474" cy="496" r="6" fill="#E6D5C3"/>
+              <circle class="decor" cx="496" cy="490" r="6" fill="#E6D5C3"/>
+              <circle class="decor" cx="518" cy="496" r="6" fill="#E6D5C3"/>
+              <ellipse class="paint-area" data-name="Tay trái" cx="282" cy="368" rx="56" ry="34" transform="rotate(26 282 368)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Tay phải" cx="520" cy="362" rx="56" ry="34" transform="rotate(-28 520 362)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Cành tre cầm tay" x="328" y="374" width="148" height="28" rx="12" transform="rotate(-10 402 388)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Đầu và mảng mắt -->
+              <ellipse class="paint-area" data-name="Đầu gấu trúc" cx="400" cy="222" rx="130" ry="104" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Mảng mắt trái" cx="344" cy="214" rx="34" ry="27" transform="rotate(-14 344 214)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Mảng mắt phải" cx="456" cy="214" rx="34" ry="27" transform="rotate(14 456 214)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Khuôn mặt đáng yêu -->
+              <circle class="decor" cx="346" cy="212" r="11" fill="#3B2F2A"/>
+              <circle class="decor" cx="342" cy="208" r="4" fill="#FFFFFF"/>
+              <circle class="decor" cx="454" cy="212" r="11" fill="#3B2F2A"/>
+              <circle class="decor" cx="450" cy="208" r="4" fill="#FFFFFF"/>
+              <ellipse class="decor" cx="400" cy="242" rx="15" ry="10" fill="#3B2F2A"/>
+              <path class="decor" d="M400 252 Q388 272 372 262 M400 252 Q412 272 428 262" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
+              <ellipse class="decor" cx="322" cy="252" rx="16" ry="9" fill="#FFB3C6" opacity="0.75"/>
+              <ellipse class="decor" cx="478" cy="252" rx="16" ry="9" fill="#FFB3C6" opacity="0.75"/>
+            </svg>`
+        },
+        {
+          id: 'elephant',
+          category: 'animals',
+          emoji: '🐘',
+          name: 'Voi con phun nước',
+          aria: 'Tranh tô màu chú voi con vui vẻ phun nước',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú voi con vui vẻ phun nước">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="405" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Mặt trời" cx="106" cy="96" r="48" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="106" y1="24" x2="106" y2="40" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="106" y1="152" x2="106" y2="168" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="34" y1="96" x2="50" y2="96" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="162" y1="96" x2="178" y2="96" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <path class="paint-area" data-name="Đám mây" d="M510 105 C510 80 532 64 558 68 C572 44 608 42 628 64 C654 62 676 80 676 104 C676 126 656 142 630 142 L554 142 C530 142 510 128 510 105 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Bãi cỏ" x="10" y="415" width="780" height="175" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Vũng nước" cx="638" cy="522" rx="108" ry="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Nước phun và giọt nước -->
+              <path class="paint-area" data-name="Tia nước phun" d="M554 198 C590 128 674 128 708 198 C678 190 654 202 640 226 C624 192 590 186 564 214 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path id="eleDrop1" class="paint-area" data-name="Giọt nước trái" d="M618 258 C598 292 592 314 618 326 C644 314 638 292 618 258 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="eleDrop1" cx="618" cy="296" r="32" fill="transparent"/>
+              <path id="eleDrop2" class="paint-area" data-name="Giọt nước phải" d="M688 248 C668 282 662 304 688 316 C714 304 708 282 688 248 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="eleDrop2" cx="688" cy="286" r="32" fill="transparent"/>
+              <!-- Đuôi và chân voi -->
+              <path class="paint-area" data-name="Đuôi voi" d="M168 355 C118 364 96 402 108 438 C124 446 144 434 142 414 C138 398 152 384 176 382 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Chân sau" x="196" y="400" width="70" height="128" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Chân trước" x="334" y="400" width="70" height="128" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Thân và tấm thảm lưng -->
+              <ellipse class="paint-area" data-name="Thân voi" cx="305" cy="368" rx="140" ry="102" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Tấm thảm lưng" d="M225 276 C272 260 338 260 385 276 L372 360 C330 374 280 374 238 360 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Đầu, vòi và tai voi -->
+              <path class="paint-area" data-name="Đầu và vòi voi" d="M352 254 C352 178 424 148 486 176 C524 192 544 232 536 276 C552 278 574 268 584 236 C590 218 576 206 562 214 C554 192 574 172 600 182 C624 192 630 230 614 274 C598 318 552 342 500 338 C466 364 404 366 368 332 C354 310 352 282 352 254 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Tai voi ngoài" d="M372 204 C312 184 262 222 268 286 C274 344 334 368 386 336 C404 304 402 232 372 204 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Tai voi trong" d="M358 228 C320 218 294 244 298 282 C302 316 336 330 364 312 C374 290 374 246 358 228 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Chi tiết khuôn mặt và móng chân -->
+              <circle class="decor" cx="468" cy="236" r="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="decor" cx="472" cy="236" r="7" fill="#3B2F2A"/>
+              <circle class="decor" cx="475" cy="232" r="2.5" fill="#FFFFFF"/>
+              <ellipse class="decor" cx="490" cy="272" rx="15" ry="9" fill="#FFB3C6" opacity="0.78"/>
+              <path class="decor" d="M446 296 Q476 318 504 298" fill="none" stroke="#6B5A4B" stroke-width="5" stroke-linecap="round"/>
+              <path class="decor" d="M210 526 A10 10 0 0 1 230 526 M236 526 A10 10 0 0 1 256 526 M348 526 A10 10 0 0 1 368 526 M374 526 A10 10 0 0 1 394 526" fill="none" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+            </svg>`
+        },
+
+        /* ==================== 🚗 PHƯƠNG TIỆN (4) ==================== */
+        {
+          id: 'rocket',
+          category: 'vehicles',
+          emoji: '🚀',
+          name: 'Tàu vũ trụ',
+          aria: 'Tranh tô màu tàu vũ trụ và hành tinh',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu tàu vũ trụ và hành tinh">
+              <rect class="paint-area" data-name="Bầu trời vũ trụ" x="10" y="10" width="780" height="580" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Mặt trăng" d="M148 74 C92 84 62 140 82 194 C102 246 164 268 212 240 C166 238 134 202 134 156 C134 122 140 94 148 74 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse class="paint-area" data-name="Vành đai hành tinh" cx="660" cy="148" rx="108" ry="28" transform="rotate(-18 660 148)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Hành tinh" cx="660" cy="148" r="56" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon class="paint-area" data-name="Ngôi sao" points="145,355 158,390 195,392 165,414 176,450 145,428 114,450 125,414 95,392 132,390" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Ngôi sao" points="665,365 678,400 715,402 685,424 696,460 665,438 634,460 645,424 615,402 652,400" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Ngọn lửa ngoài" d="M350 430 C335 495 362 555 400 578 C438 555 465 495 450 430 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Ngọn lửa trong" d="M372 432 C366 476 380 515 400 532 C420 515 434 476 428 432 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh trái" d="M312 315 C255 348 232 415 244 468 L322 428 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh phải" d="M488 315 C545 348 568 415 556 468 L478 428 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Thân tàu" d="M322 175 C300 265 304 360 326 432 L474 432 C496 360 500 265 478 175 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Mũi tàu" d="M400 48 C362 88 336 132 322 175 L478 175 C464 132 438 88 400 48 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Đế tàu" x="328" y="388" width="144" height="44" rx="10" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Khung cửa sổ" cx="400" cy="272" r="56" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Kính cửa sổ" cx="400" cy="272" r="36" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="decor" d="M382 256 A22 22 0 0 1 402 248" fill="none" stroke="#A0AEC0" stroke-width="5" stroke-linecap="round"/>
+              <circle class="decor" cx="255" cy="220" r="6" fill="#FFE082"/>
+              <circle class="decor" cx="560" cy="280" r="6" fill="#FFE082"/>
+            </svg>`
+        },
+        {
+          id: 'firetruck',
+          category: 'vehicles',
+          emoji: '🚒',
+          name: 'Xe cứu hỏa',
+          aria: 'Tranh tô màu xe cứu hỏa mạnh mẽ',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu xe cứu hỏa mạnh mẽ">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="415" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Mặt trời" cx="112" cy="96" r="48" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đám mây" d="M518 112 C518 86 540 70 568 74 C582 48 618 46 638 68 C666 66 688 84 688 110 C688 134 666 150 640 150 L562 150 C538 150 518 136 518 112 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Mặt đường" x="10" y="425" width="780" height="165" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="55" y1="538" x2="145" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
+              <line class="decor" x1="230" y1="538" x2="320" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
+              <line class="decor" x1="405" y1="538" x2="495" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
+              <line class="decor" x1="580" y1="538" x2="670" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
+              <path id="sirenLight" class="paint-area" data-name="Đèn cứu hỏa" d="M532 232 C532 198 588 198 588 232 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="sirenLight" cx="560" cy="215" r="32" fill="transparent"/>
+              <rect class="paint-area" data-name="Thang cứu hỏa" x="102" y="198" width="380" height="44" rx="10" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="158" y1="198" x2="158" y2="242" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="218" y1="198" x2="218" y2="242" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="278" y1="198" x2="278" y2="242" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="338" y1="198" x2="338" y2="242" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="398" y1="198" x2="398" y2="242" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Thân xe" x="112" y="242" width="368" height="218" rx="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Sọc xe" x="112" y="330" width="368" height="40" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đầu xe" d="M480 232 L612 232 C645 232 666 254 676 292 L695 362 L695 460 L480 460 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cửa kính xe" d="M510 258 L602 258 C622 258 636 272 642 296 L652 342 L510 342 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect id="truckHeadlight" class="paint-area" data-name="Đèn pha" x="664" y="378" width="36" height="36" rx="10" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="truckHeadlight" cx="682" cy="396" r="30" fill="transparent"/>
+              <circle class="paint-area" data-name="Lốp xe sau" cx="235" cy="462" r="64" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Vành xe sau" cx="235" cy="462" r="30" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Lốp xe trước" cx="582" cy="462" r="64" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Vành xe trước" cx="582" cy="462" r="30" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+            </svg>`
+        },
+        {
+          id: 'airplane',
+          category: 'vehicles',
+          emoji: '✈️',
+          name: 'Máy bay trên mây',
+          aria: 'Tranh tô màu máy bay vui vẻ bay trên mây',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu máy bay vui vẻ bay trên mây">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="580" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Mặt trời" cx="108" cy="100" r="50" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="108" y1="26" x2="108" y2="42" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="108" y1="158" x2="108" y2="174" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="34" y1="100" x2="50" y2="100" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="166" y1="100" x2="182" y2="100" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <!-- Các đám mây bồng bềnh -->
+              <path class="paint-area" data-name="Đám mây trên" d="M542 104 C542 78 564 62 590 66 C604 42 640 40 660 62 C686 60 708 78 708 102 C708 124 688 140 662 140 L586 140 C562 140 542 126 542 104 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Đám mây trái" d="M68 486 C68 456 94 438 124 442 C140 412 182 410 206 436 C236 434 262 456 262 484 C262 510 238 528 208 528 L120 528 C92 528 68 512 68 486 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Đám mây phải" d="M524 494 C524 466 548 448 576 452 C592 424 632 422 654 446 C684 444 708 464 708 492 C708 516 686 534 658 534 L574 534 C546 534 524 518 524 494 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Cánh trên và đuôi máy bay -->
+              <path class="paint-area" data-name="Cánh trên" d="M358 242 L292 146 C322 132 374 140 408 166 L472 242 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Đuôi máy bay" d="M168 292 L126 178 C154 166 196 176 220 206 L256 278 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Thân máy bay và sọc -->
+              <path class="paint-area" data-name="Thân máy bay" d="M162 308 C164 252 248 228 418 228 C538 228 624 256 648 308 C624 362 538 386 418 386 C250 386 164 362 162 308 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Sọc thân máy bay" x="200" y="324" width="380" height="32" rx="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Mũi máy bay" d="M582 242 C628 256 654 282 658 308 C654 334 628 360 582 374 C596 340 596 276 582 242 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Cánh quạt trước mũi -->
+              <ellipse class="paint-area" data-name="Cánh quạt" cx="678" cy="308" rx="18" ry="88" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle id="planeHub" class="paint-area" data-name="Nút cánh quạt" cx="678" cy="308" r="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="planeHub" cx="678" cy="308" r="30" fill="transparent"/>
+              <!-- Cánh dưới và các cửa sổ -->
+              <path class="paint-area" data-name="Cánh dưới" d="M366 346 L278 474 C318 490 382 478 424 446 L496 346 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cửa kính lái" d="M504 244 C544 244 576 262 586 296 L504 296 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle id="planeWin1" class="paint-area" data-name="Cửa sổ 1" cx="290" cy="282" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="planeWin1" cx="290" cy="282" r="30" fill="transparent"/>
+              <circle id="planeWin2" class="paint-area" data-name="Cửa sổ 2" cx="362" cy="282" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="planeWin2" cx="362" cy="282" r="30" fill="transparent"/>
+              <circle id="planeWin3" class="paint-area" data-name="Cửa sổ 3" cx="434" cy="282" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="planeWin3" cx="434" cy="282" r="30" fill="transparent"/>
+              <!-- Vệt gió bay -->
+              <path class="decor" d="M54 274 Q92 270 116 278 M44 316 Q92 312 130 318 M64 358 Q102 354 134 360" fill="none" stroke="#A5C8E4" stroke-width="6" stroke-linecap="round"/>
+              <path class="decor" d="M604 334 Q624 346 638 332" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'sailboat',
+          category: 'vehicles',
+          emoji: '⛵',
+          name: 'Thuyền buồm trên sóng',
+          aria: 'Tranh tô màu thuyền buồm lướt trên sóng biển',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu thuyền buồm lướt trên sóng biển">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="398" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Mặt trời" cx="678" cy="100" r="50" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="678" y1="26" x2="678" y2="42" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="678" y1="158" x2="678" y2="174" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="604" y1="100" x2="620" y2="100" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="736" y1="100" x2="752" y2="100" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <path class="paint-area" data-name="Đám mây trái" d="M76 122 C76 96 98 80 124 84 C138 58 176 56 196 78 C222 76 244 94 244 118 C244 142 222 158 196 158 L120 158 C96 158 76 144 76 122 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Đám mây nhỏ" d="M472 138 C472 118 488 106 508 108 C518 90 546 88 560 104 C580 102 596 116 596 134 C596 152 580 164 560 164 L506 164 C488 164 472 154 472 138 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Biển xa -->
+              <path class="paint-area" data-name="Biển xa" d="M10 402 Q105 372 200 402 T395 402 T595 402 T790 402 L790 566 Q790 590 766 590 L34 590 Q10 590 10 566 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Cột buồm, cờ và hai cánh buồm -->
+              <rect class="paint-area" data-name="Cột buồm" x="388" y="88" width="24" height="316" rx="8" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon id="boatFlag" class="paint-area" data-name="Cờ đỉnh buồm" points="412,92 508,116 412,140" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="boatFlag" cx="452" cy="116" r="36" fill="transparent"/>
+              <path class="paint-area" data-name="Cánh buồm trái" d="M376 138 C292 202 224 294 200 374 L376 374 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh buồm phải" d="M424 156 C512 204 576 286 604 374 L424 374 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Thân thuyền hai tầng và cửa sổ tròn -->
+              <path class="paint-area" data-name="Thân thuyền trên" d="M168 386 L632 386 L602 444 L198 444 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Thân thuyền dưới" d="M198 444 L602 444 L568 504 L232 504 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle id="boatPort1" class="paint-area" data-name="Cửa sổ trái" cx="294" cy="416" r="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="boatPort1" cx="294" cy="416" r="28" fill="transparent"/>
+              <circle id="boatPort2" class="paint-area" data-name="Cửa sổ giữa" cx="400" cy="416" r="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="boatPort2" cx="400" cy="416" r="28" fill="transparent"/>
+              <circle id="boatPort3" class="paint-area" data-name="Cửa sổ phải" cx="506" cy="416" r="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="boatPort3" cx="506" cy="416" r="28" fill="transparent"/>
+              <!-- Sóng gần trước mũi thuyền -->
+              <path class="paint-area" data-name="Sóng biển gần" d="M10 492 Q105 462 200 492 T395 492 T595 492 T790 492 L790 566 Q790 590 766 590 L34 590 Q10 590 10 566 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Chim hải âu và bọt sóng -->
+              <path class="decor" d="M266 196 Q282 178 298 196 Q314 178 330 196" fill="none" stroke="#6B5A4B" stroke-width="5" stroke-linecap="round"/>
+              <path class="decor" d="M604 238 Q618 224 632 238 Q646 224 660 238" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
+              <path class="decor" d="M90 546 Q135 530 180 546 M355 548 Q400 532 445 548 M615 544 Q660 528 705 544" fill="none" stroke="#A5D8FF" stroke-width="6" stroke-linecap="round"/>
+            </svg>`
+        },
+
+        /* ==================== 🏰 CỔ TÍCH & NHÂN VẬT (5) ==================== */
         {
           id: 'house',
+          category: 'fantasy',
           emoji: '🏠',
           name: 'Ngôi nhà',
           aria: 'Tranh tô màu ngôi nhà, cây và mặt trời',
           svg: `
             <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu ngôi nhà, cây và mặt trời">
               <defs>
-                <filter id="soft" x="-2%" y="-2%" width="104%" height="108%">
+                <filter id="houseSoft" x="-2%" y="-2%" width="104%" height="108%">
                   <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.12"/>
                 </filter>
               </defs>
               <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="360" rx="24" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
-              <g filter="url(#soft)">
+              <g filter="url(#houseSoft)">
                 <circle class="paint-area" data-name="Mặt trời" cx="670" cy="120" r="58" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
                 <line class="decor" x1="670" y1="28" x2="670" y2="52" stroke="#F4A300" stroke-width="8" stroke-linecap="round"/>
                 <line class="decor" x1="670" y1="188" x2="670" y2="212" stroke="#F4A300" stroke-width="8" stroke-linecap="round"/>
@@ -604,18 +1136,18 @@
                 <line class="decor" x1="735" y1="55" x2="718" y2="72" stroke="#F4A300" stroke-width="8" stroke-linecap="round"/>
                 <line class="decor" x1="622" y1="168" x2="605" y2="185" stroke="#F4A300" stroke-width="8" stroke-linecap="round"/>
               </g>
-              <g filter="url(#soft)">
+              <g filter="url(#houseSoft)">
                 <path class="paint-area" data-name="Đám mây" d="M120 150 C120 115 145 95 180 100 C195 70 235 65 260 90 C295 85 320 110 320 145 C320 175 295 195 260 195 L175 195 C145 195 120 180 120 150 Z" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5" stroke-linejoin="round"/>
               </g>
               <rect class="paint-area" data-name="Cỏ" x="10" y="370" width="780" height="220" rx="24" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
               <path class="paint-area" data-name="Con đường" d="M535 480 L605 480 C612 520 628 555 645 590 L495 590 C512 555 528 520 535 480 Z" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5" stroke-linejoin="round"/>
-              <g filter="url(#soft)">
+              <g filter="url(#houseSoft)">
                 <rect class="paint-area" data-name="Thân cây" x="170" y="340" width="70" height="170" rx="10" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
                 <ellipse class="paint-area" data-name="Tán lá" cx="205" cy="280" rx="120" ry="95" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
                 <ellipse class="paint-area" data-name="Tán lá" cx="145" cy="320" rx="70" ry="55" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
                 <ellipse class="paint-area" data-name="Tán lá" cx="270" cy="325" rx="75" ry="58" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
               </g>
-              <g filter="url(#soft)">
+              <g filter="url(#houseSoft)">
                 <rect class="paint-area" data-name="Tường nhà" x="430" y="280" width="250" height="200" rx="8" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
                 <polygon class="paint-area" data-name="Mái nhà" points="400,280 555,150 710,280" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5" stroke-linejoin="round"/>
                 <rect class="paint-area" data-name="Cửa nhà" x="535" y="365" width="70" height="115" rx="8" fill="#FFFFFF" stroke="#7A6A5A" stroke-width="5"/>
@@ -640,288 +1172,425 @@
             </svg>`
         },
         {
-          id: 'dino',
-          emoji: '🦕',
-          name: 'Khủng long',
-          aria: 'Tranh tô màu chú khủng long cổ dài dễ thương',
+          id: 'castle',
+          category: 'fantasy',
+          emoji: '🏰',
+          name: 'Lâu đài cổ tích',
+          aria: 'Tranh tô màu lâu đài cổ tích nguy nga',
           svg: `
-            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú khủng long cổ dài dễ thương">
-              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="400" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Mặt trời" cx="685" cy="105" r="54" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <path class="paint-area" data-name="Đám mây" d="M405 125 C405 98 428 80 456 85 C470 58 508 55 530 78 C558 75 582 96 582 124 C582 148 560 165 532 165 L452 165 C425 165 405 150 405 125 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <rect class="paint-area" data-name="Bãi cỏ" x="10" y="410" width="780" height="180" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <path class="paint-area" data-name="Bụi cây trái" d="M42 465 C42 420 82 395 118 415 C142 385 190 405 188 455 C208 468 200 495 170 495 L62 495 C44 495 36 480 42 465 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <path class="paint-area" data-name="Bụi cây phải" d="M620 470 C622 428 660 404 696 420 C724 395 766 416 762 462 C776 476 768 498 742 498 L638 498 C620 498 614 484 620 470 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Gai lưng -->
-              <polygon class="paint-area" data-name="Gai lưng" points="355,265 390,222 415,275" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <polygon class="paint-area" data-name="Gai lưng" points="420,262 462,216 488,274" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <polygon class="paint-area" data-name="Gai lưng" points="492,276 538,236 554,300" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Đuôi khủng long -->
-              <path class="paint-area" data-name="Đuôi khủng long" d="M540 345 C615 352 678 395 718 442 C664 468 595 456 525 432 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Chân khủng long -->
-              <rect class="paint-area" data-name="Chân trước" x="342" y="420" width="64" height="122" rx="22" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <rect class="paint-area" data-name="Chân sau" x="468" y="420" width="66" height="122" rx="22" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Thân khủng long -->
-              <ellipse class="paint-area" data-name="Thân khủng long" cx="445" cy="378" rx="138" ry="96" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <ellipse class="paint-area" data-name="Bụng khủng long" cx="430" cy="414" rx="82" ry="52" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Cổ dài -->
-              <path class="paint-area" data-name="Cổ khủng long" d="M312 370 C272 308 264 235 280 185 L345 198 C332 252 346 305 376 340 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Đầu khủng long -->
-              <ellipse class="paint-area" data-name="Đầu khủng long" cx="255" cy="176" rx="92" ry="62" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Đốm tròn trên lưng -->
-              <circle id="dinoSpot1" class="paint-area" data-name="Đốm tròn" cx="435" cy="332" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
-              <circle class="hit-proxy" data-for="dinoSpot1" cx="435" cy="332" r="30" fill="transparent"/>
-              <circle id="dinoSpot2" class="paint-area" data-name="Đốm tròn" cx="505" cy="352" r="22" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
-              <circle class="hit-proxy" data-for="dinoSpot2" cx="505" cy="352" r="28" fill="transparent"/>
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu lâu đài cổ tích nguy nga">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="432" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đám mây" d="M54 114 C54 90 74 74 98 78 C110 54 146 52 164 74 C188 72 208 90 208 112 C208 134 188 148 164 148 L96 148 C72 148 54 136 54 114 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Đồi cỏ" d="M10 448 Q200 402 400 432 T790 442 L790 566 Q790 590 766 590 L34 590 Q10 590 10 566 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Con đường đá" d="M358 476 L442 476 C458 518 482 556 508 590 L292 590 C318 556 342 518 358 476 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Tháp giữa cao nhất -->
+              <rect class="paint-area" data-name="Tháp giữa" x="342" y="156" width="116" height="162" rx="6" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon class="paint-area" data-name="Mái tháp giữa" points="324,158 400,54 476,158" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon id="castleFlagC" class="paint-area" data-name="Cờ tháp giữa" points="400,26 458,42 400,58" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="castleFlagC" cx="424" cy="42" r="30" fill="transparent"/>
+              <!-- Tháp trái & phải -->
+              <rect class="paint-area" data-name="Tháp trái" x="166" y="218" width="108" height="258" rx="6" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon class="paint-area" data-name="Mái tháp trái" points="148,220 220,118 292,220" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon id="castleFlagL" class="paint-area" data-name="Cờ tháp trái" points="220,90 274,104 220,120" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="castleFlagL" cx="242" cy="105" r="28" fill="transparent"/>
+              <rect class="paint-area" data-name="Tháp phải" x="526" y="218" width="108" height="258" rx="6" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon class="paint-area" data-name="Mái tháp phải" points="508,220 580,118 652,220" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon id="castleFlagR" class="paint-area" data-name="Cờ tháp phải" points="580,90 634,104 580,120" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="castleFlagR" cx="602" cy="105" r="28" fill="transparent"/>
+              <!-- Tường chính có tường răng cưa -->
+              <path class="paint-area" data-name="Tường lâu đài" d="M274 286 L310 286 L310 314 L348 314 L348 286 L384 286 L384 314 L416 314 L416 286 L452 286 L452 314 L490 314 L490 286 L526 286 L526 476 L274 476 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Cổng và cửa sổ vòm -->
+              <path class="paint-area" data-name="Cổng lâu đài" d="M348 476 L348 402 C348 360 452 360 452 402 L452 476 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <line class="decor" x1="400" y1="370" x2="400" y2="476" stroke="#6B5A4B" stroke-width="4.5"/>
+              <circle class="decor" cx="386" cy="432" r="5" fill="#6B5A4B"/>
+              <circle class="decor" cx="414" cy="432" r="5" fill="#6B5A4B"/>
+              <path id="castleWinL" class="paint-area" data-name="Cửa sổ trái" d="M200 330 L200 286 C200 264 240 264 240 286 L240 330 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="castleWinL" cx="220" cy="300" r="28" fill="transparent"/>
+              <path id="castleWinR" class="paint-area" data-name="Cửa sổ phải" d="M560 330 L560 286 C560 264 600 264 600 286 L600 330 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="castleWinR" cx="580" cy="300" r="28" fill="transparent"/>
+              <path id="castleWinC" class="paint-area" data-name="Cửa sổ giữa" d="M380 256 L380 212 C380 190 420 190 420 212 L420 256 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="castleWinC" cx="400" cy="226" r="28" fill="transparent"/>
+              <!-- Ngôi sao lấp lánh trang trí -->
+              <circle class="decor" cx="282" cy="78" r="7" fill="#FFD93D"/>
+              <circle class="decor" cx="518" cy="84" r="7" fill="#FFD93D"/>
+              <circle class="decor" cx="116" cy="228" r="6" fill="#FF85C0"/>
+              <circle class="decor" cx="688" cy="236" r="6" fill="#FF85C0"/>
+            </svg>`
+        },
+        {
+          id: 'unicorn',
+          category: 'fantasy',
+          emoji: '🦄',
+          name: 'Kỳ lân cầu vồng',
+          aria: 'Tranh tô màu chú kỳ lân dễ thương và cầu vồng',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú kỳ lân dễ thương và cầu vồng">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="430" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Cầu vồng 3 dải lớn -->
+              <path class="paint-area" data-name="Cầu vồng tầng trên" d="M58 440 A342 330 0 0 1 742 440 L688 440 A288 276 0 0 0 112 440 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cầu vồng tầng giữa" d="M112 440 A288 276 0 0 1 688 440 L634 440 A234 222 0 0 0 166 440 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cầu vồng tầng dưới" d="M166 440 A234 222 0 0 1 634 440 L580 440 A180 168 0 0 0 220 440 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Thảm cỏ" x="10" y="440" width="780" height="150" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon class="paint-area" data-name="Ngôi sao phép thuật" points="682,66 694,98 728,100 701,120 711,152 682,133 653,152 663,120 636,100 670,98" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Đuôi, chân, thân và cánh kỳ lân -->
+              <path class="paint-area" data-name="Đuôi kỳ lân" d="M498 364 C566 326 626 364 606 426 C590 472 536 472 518 444 C544 434 552 406 534 396 C518 394 506 402 494 408 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <rect class="paint-area" data-name="Chân sau" x="444" y="424" width="54" height="114" rx="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Chân trước" x="308" y="424" width="54" height="114" rx="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Thân kỳ lân" cx="406" cy="392" rx="118" ry="76" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Cánh tiên" d="M396 346 C434 294 504 282 518 326 C528 358 486 392 426 394 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Bờm, cổ, đầu, tai và sừng -->
+              <path class="paint-area" data-name="Bờm kỳ lân" d="M342 204 C396 202 434 236 424 278 C452 292 448 334 406 348 L352 326 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cổ kỳ lân" d="M292 362 C286 300 296 254 316 226 L378 242 C368 286 376 324 390 352 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon id="uniEar" class="paint-area" data-name="Tai kỳ lân" points="318,162 344,104 368,172" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="uniEar" cx="344" cy="144" r="30" fill="transparent"/>
+              <polygon id="uniHorn" class="paint-area" data-name="Sừng phép thuật" points="244,166 204,72 284,156" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="uniHorn" cx="242" cy="126" r="34" fill="transparent"/>
+              <path class="paint-area" data-name="Đầu kỳ lân" d="M204 240 C196 192 238 152 296 154 C346 156 382 186 382 230 C382 268 350 296 302 294 C264 294 212 282 204 240 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
               <!-- Chi tiết khuôn mặt dễ thương -->
-              <circle class="decor" cx="232" cy="162" r="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
-              <circle class="decor" cx="229" cy="162" r="7" fill="#3B2F2A"/>
-              <circle class="decor" cx="226" cy="158" r="2.5" fill="#FFFFFF"/>
-              <ellipse class="decor" cx="252" cy="190" rx="14" ry="8" fill="#FFB3C6" opacity="0.75"/>
-              <path class="decor" d="M180 194 Q210 218 242 200" fill="none" stroke="#6B5A4B" stroke-width="5" stroke-linecap="round"/>
-              <circle class="decor" cx="184" cy="168" r="4" fill="#6B5A4B"/>
+              <line class="decor" x1="226" y1="118" x2="254" y2="128" stroke="#6B5A4B" stroke-width="3.5" stroke-linecap="round"/>
+              <line class="decor" x1="236" y1="140" x2="268" y2="148" stroke="#6B5A4B" stroke-width="3.5" stroke-linecap="round"/>
+              <circle class="decor" cx="284" cy="218" r="14" fill="#3B2F2A"/>
+              <circle class="decor" cx="280" cy="213" r="5" fill="#FFFFFF"/>
+              <ellipse class="decor" cx="312" cy="248" rx="15" ry="9" fill="#FFB3C6" opacity="0.8"/>
+              <path class="decor" d="M222 254 Q246 274 274 258" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
+              <circle class="decor" cx="228" cy="226" r="4" fill="#6B5A4B"/>
+              <line class="decor" x1="308" y1="510" x2="362" y2="510" stroke="#6B5A4B" stroke-width="4.5"/>
+              <line class="decor" x1="444" y1="510" x2="498" y2="510" stroke="#6B5A4B" stroke-width="4.5"/>
             </svg>`
         },
         {
-          id: 'butterfly',
-          emoji: '🦋',
-          name: 'Bướm hoa',
-          aria: 'Tranh tô màu chú bướm xinh và hoa',
+          id: 'robot',
+          category: 'fantasy',
+          emoji: '🤖',
+          name: 'Chú rô-bốt vui',
+          aria: 'Tranh tô màu chú rô-bốt vui vẻ dễ thương',
           svg: `
-            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú bướm xinh và hoa">
-              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="425" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <rect class="paint-area" data-name="Thảm cỏ" x="10" y="435" width="780" height="155" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Cánh trên trái & phải -->
-              <path class="paint-area" data-name="Cánh trên trái" d="M385 245 C320 95 140 55 110 165 C85 255 190 320 375 290 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <path class="paint-area" data-name="Cánh trên phải" d="M415 245 C480 95 660 55 690 165 C715 255 610 320 425 290 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Cánh dưới trái & phải -->
-              <path class="paint-area" data-name="Cánh dưới trái" d="M380 295 C235 280 148 355 192 435 C232 505 345 450 388 355 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <path class="paint-area" data-name="Cánh dưới phải" d="M420 295 C565 280 652 355 608 435 C568 505 455 450 412 355 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Hoa văn tròn trên cánh -->
-              <circle class="paint-area" data-name="Hoa văn cánh" cx="222" cy="182" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Hoa văn cánh" cx="578" cy="182" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Hoa văn cánh" cx="268" cy="382" r="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Hoa văn cánh" cx="532" cy="382" r="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Thân và đầu bướm -->
-              <ellipse class="paint-area" data-name="Thân bướm" cx="400" cy="322" rx="32" ry="118" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Đầu bướm" cx="400" cy="182" r="44" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Râu & mặt bướm -->
-              <path class="decor" d="M382 142 Q355 82 325 90" fill="none" stroke="#6B5A4B" stroke-width="6" stroke-linecap="round"/>
-              <circle class="decor" cx="324" cy="90" r="8" fill="#FF85C0" stroke="#6B5A4B" stroke-width="3"/>
-              <path class="decor" d="M418 142 Q445 82 475 90" fill="none" stroke="#6B5A4B" stroke-width="6" stroke-linecap="round"/>
-              <circle class="decor" cx="476" cy="90" r="8" fill="#FF85C0" stroke="#6B5A4B" stroke-width="3"/>
-              <circle class="decor" cx="385" cy="176" r="6" fill="#3B2F2A"/>
-              <circle class="decor" cx="415" cy="176" r="6" fill="#3B2F2A"/>
-              <path class="decor" d="M386 196 Q400 210 414 196" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- Hai bông hoa lớn góc dưới -->
-              <line class="decor" x1="110" y1="510" x2="110" y2="585" stroke="#5AA846" stroke-width="7" stroke-linecap="round"/>
-              <circle class="paint-area" data-name="Bông hoa trái" cx="110" cy="485" r="40" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle id="bfFlower1" class="paint-area" data-name="Nhụy hoa trái" cx="110" cy="485" r="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
-              <circle class="hit-proxy" data-for="bfFlower1" cx="110" cy="485" r="24" fill="transparent"/>
-              <line class="decor" x1="690" y1="510" x2="690" y2="585" stroke="#5AA846" stroke-width="7" stroke-linecap="round"/>
-              <circle class="paint-area" data-name="Bông hoa phải" cx="690" cy="485" r="40" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle id="bfFlower2" class="paint-area" data-name="Nhụy hoa phải" cx="690" cy="485" r="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
-              <circle class="hit-proxy" data-for="bfFlower2" cx="690" cy="485" r="24" fill="transparent"/>
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú rô-bốt vui vẻ dễ thương">
+              <rect class="paint-area" data-name="Nền tranh" x="10" y="10" width="780" height="438" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Sàn nhà" x="10" y="448" width="780" height="142" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Ăng-ten trên đầu -->
+              <line class="decor" x1="400" y1="86" x2="400" y2="120" stroke="#6B5A4B" stroke-width="8" stroke-linecap="round"/>
+              <circle id="robotAnt" class="paint-area" data-name="Quả cầu ăng-ten" cx="400" cy="64" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="robotAnt" cx="400" cy="64" r="32" fill="transparent"/>
+              <!-- Tai và đầu rô-bốt -->
+              <rect class="paint-area" data-name="Tai trái" x="240" y="156" width="38" height="62" rx="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Tai phải" x="522" y="156" width="38" height="62" rx="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Đầu rô-bốt" x="278" y="118" width="244" height="136" rx="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Màn hình mặt" x="306" y="142" width="188" height="88" rx="22" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Cổ nối -->
+              <rect class="decor" x="374" y="254" width="52" height="22" fill="#E2E8F0" stroke="#6B5A4B" stroke-width="4"/>
+              <!-- Hai cánh tay -->
+              <path class="paint-area" data-name="Cánh tay trái" d="M266 296 L180 340 C162 348 156 370 166 386 C176 402 198 408 214 398 L266 364 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh tay phải" d="M534 296 L608 232 C622 218 644 220 656 236 C668 250 666 272 652 284 L534 364 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Thân, bảng điều khiển và trái tim -->
+              <rect class="paint-area" data-name="Thân rô-bốt" x="266" y="274" width="268" height="176" rx="28" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Bảng ngực" x="304" y="302" width="192" height="114" rx="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Trái tim năng lượng" d="M400 398 C400 398 352 368 352 340 C352 322 366 312 380 312 C390 312 396 318 400 326 C404 318 410 312 420 312 C434 312 448 322 448 340 C448 368 400 398 400 398 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Chân và giày rô-bốt -->
+              <rect class="paint-area" data-name="Chân trái" x="304" y="450" width="62" height="76" rx="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Chân phải" x="434" y="450" width="62" height="76" rx="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Bàn chân trái" d="M280 518 L372 518 L372 560 C372 568 364 574 354 574 L276 574 C264 574 260 554 270 532 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Bàn chân phải" d="M428 518 L520 518 L530 532 C540 554 536 574 524 574 L446 574 C436 574 428 568 428 560 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Khuôn mặt cười và chi tiết kỹ thuật -->
+              <circle class="decor" cx="358" cy="178" r="14" fill="#3B2F2A"/>
+              <circle class="decor" cx="354" cy="173" r="5" fill="#FFFFFF"/>
+              <circle class="decor" cx="442" cy="178" r="14" fill="#3B2F2A"/>
+              <circle class="decor" cx="438" cy="173" r="5" fill="#FFFFFF"/>
+              <path class="decor" d="M366 204 Q400 226 434 204" fill="none" stroke="#3B2F2A" stroke-width="5.5" stroke-linecap="round"/>
+              <circle class="decor" cx="290" cy="298" r="6" fill="#A0AEC0"/>
+              <circle class="decor" cx="510" cy="298" r="6" fill="#A0AEC0"/>
+              <circle class="decor" cx="290" cy="426" r="6" fill="#A0AEC0"/>
+              <circle class="decor" cx="510" cy="426" r="6" fill="#A0AEC0"/>
+              <circle class="decor" cx="146" cy="148" r="8" fill="#FFD93D"/>
+              <circle class="decor" cx="688" cy="146" r="8" fill="#FFD93D"/>
             </svg>`
         },
         {
-          id: 'rocket',
-          emoji: '🚀',
-          name: 'Tàu vũ trụ',
-          aria: 'Tranh tô màu tàu vũ trụ và hành tinh',
+          id: 'owl',
+          category: 'fantasy',
+          emoji: '🦉',
+          name: 'Cú mèo thông thái',
+          aria: 'Tranh tô màu chú cú mèo thông thái trên cành cây',
           svg: `
-            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu tàu vũ trụ và hành tinh">
-              <rect class="paint-area" data-name="Bầu trời vũ trụ" x="10" y="10" width="780" height="580" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Mặt trăng lưỡi liềm -->
-              <path class="paint-area" data-name="Mặt trăng" d="M148 74 C92 84 62 140 82 194 C102 246 164 268 212 240 C166 238 134 202 134 156 C134 122 140 94 148 74 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Hành tinh có vành đai -->
-              <ellipse class="paint-area" data-name="Vành đai hành tinh" cx="660" cy="148" rx="108" ry="28" transform="rotate(-18 660 148)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Hành tinh" cx="660" cy="148" r="56" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Các ngôi sao -->
-              <polygon class="paint-area" data-name="Ngôi sao" points="145,355 158,390 195,392 165,414 176,450 145,428 114,450 125,414 95,392 132,390" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <polygon class="paint-area" data-name="Ngôi sao" points="665,365 678,400 715,402 685,424 696,460 665,438 634,460 645,424 615,402 652,400" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Lửa đuôi tên lửa -->
-              <path class="paint-area" data-name="Ngọn lửa ngoài" d="M350 430 C335 495 362 555 400 578 C438 555 465 495 450 430 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <path class="paint-area" data-name="Ngọn lửa trong" d="M372 432 C366 476 380 515 400 532 C420 515 434 476 428 432 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4" stroke-linejoin="round"/>
-              <!-- Cánh đuôi tên lửa -->
-              <path class="paint-area" data-name="Cánh trái" d="M312 315 C255 348 232 415 244 468 L322 428 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <path class="paint-area" data-name="Cánh phải" d="M488 315 C545 348 568 415 556 468 L478 428 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Thân tên lửa -->
-              <path class="paint-area" data-name="Thân tàu" d="M322 175 C300 265 304 360 326 432 L474 432 C496 360 500 265 478 175 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Mũi tên lửa -->
-              <path class="paint-area" data-name="Mũi tàu" d="M400 48 C362 88 336 132 322 175 L478 175 C464 132 438 88 400 48 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Viền đáy thân -->
-              <rect class="paint-area" data-name="Đế tàu" x="328" y="388" width="144" height="44" rx="10" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Cửa sổ tròn -->
-              <circle class="paint-area" data-name="Khung cửa sổ" cx="400" cy="272" r="56" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Kính cửa sổ" cx="400" cy="272" r="36" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <path class="decor" d="M382 256 A22 22 0 0 1 402 248" fill="none" stroke="#A0AEC0" stroke-width="5" stroke-linecap="round"/>
-              <circle class="decor" cx="255" cy="220" r="6" fill="#FFE082"/>
-              <circle class="decor" cx="560" cy="280" r="6" fill="#FFE082"/>
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú cú mèo thông thái trên cành cây">
+              <rect class="paint-area" data-name="Bầu trời đêm" x="10" y="10" width="780" height="580" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Mặt trăng" d="M138 64 C88 74 62 124 80 174 C98 220 154 240 198 214 C156 212 128 180 128 138 C128 108 132 84 138 64 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Ngôi sao trái" points="154,312 164,342 196,344 170,362 180,392 154,374 128,392 138,362 112,344 144,342" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Ngôi sao phải" points="668,108 680,142 716,144 687,164 698,198 668,178 638,198 649,164 620,144 656,142" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Cành cây và lá -->
+              <path class="paint-area" data-name="Cành cây" d="M10 478 C180 456 360 452 540 468 C635 476 720 462 790 444 L790 492 C715 512 630 524 536 516 C358 500 182 504 10 526 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Chiếc lá trái" d="M148 470 C112 422 128 368 182 372 C216 394 210 446 148 470 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Chiếc lá phải" d="M648 468 C652 414 698 378 738 408 C736 454 696 476 648 468 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Tai, cánh, thân và bụng cú mèo -->
+              <polygon class="paint-area" data-name="Tai cú trái" points="282,196 270,112 356,158" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Tai cú phải" points="518,196 530,112 444,158" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh trái" d="M266 286 C206 312 198 398 258 446 C284 416 290 342 266 286 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cánh phải" d="M534 286 C594 312 602 398 542 446 C516 416 510 342 534 286 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse class="paint-area" data-name="Thân cú mèo" cx="400" cy="316" rx="142" ry="156" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Bụng cú mèo" cx="400" cy="378" rx="90" ry="82" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Hai vòng mắt to tròn và chiếc mỏ -->
+              <circle class="paint-area" data-name="Vòng mắt trái" cx="346" cy="242" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Vòng mắt phải" cx="454" cy="242" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <polygon id="owlBeak" class="paint-area" data-name="Mỏ cú mèo" points="376,272 424,272 400,312" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="owlBeak" cx="400" cy="290" r="32" fill="transparent"/>
+              <!-- Chi tiết mắt, lông bụng và chân đậu cành -->
+              <circle class="decor" cx="348" cy="242" r="22" fill="#3B2F2A"/>
+              <circle class="decor" cx="341" cy="234" r="7" fill="#FFFFFF"/>
+              <circle class="decor" cx="452" cy="242" r="22" fill="#3B2F2A"/>
+              <circle class="decor" cx="445" cy="234" r="7" fill="#FFFFFF"/>
+              <path class="decor" d="M348 358 Q362 372 376 358 M386 358 Q400 372 414 358 M424 358 Q438 372 452 358 M366 394 Q380 408 394 394 M406 394 Q420 408 434 394" fill="none" stroke="#8D7A6B" stroke-width="4" stroke-linecap="round"/>
+              <path class="decor" d="M350 462 L344 484 M364 462 L364 486 M378 462 L384 484 M422 462 L416 484 M436 462 L436 486 M450 462 L456 484" fill="none" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <circle class="decor" cx="614" cy="292" r="6" fill="#FFE082"/>
+              <circle class="decor" cx="242" cy="112" r="5" fill="#FFE082"/>
             </svg>`
         },
-        {
-          id: 'whale',
-          emoji: '🐳',
-          name: 'Cá voi',
-          aria: 'Tranh tô màu chú cá voi đại dương',
-          svg: `
-            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú cá voi đại dương">
-              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="335" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Mặt trời" cx="112" cy="102" r="50" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <path class="paint-area" data-name="Đám mây" d="M555 112 C555 86 576 70 602 74 C616 48 652 46 672 68 C698 66 720 84 720 110 C720 132 700 148 674 148 L598 148 C574 148 555 134 555 112 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Sóng biển -->
-              <path class="paint-area" data-name="Nước biển" d="M10 345 Q105 315 200 345 T395 345 T595 345 T790 345 L790 566 Q790 590 766 590 L34 590 Q10 590 10 566 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Tia nước phun -->
-              <path class="paint-area" data-name="Tia nước trái" d="M352 218 C345 145 292 102 252 126 C225 144 246 184 282 170 C306 160 326 188 338 222 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <path class="paint-area" data-name="Tia nước phải" d="M372 218 C380 142 436 98 474 124 C500 144 478 184 442 168 C418 158 398 188 386 222 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Đuôi cá voi -->
-              <path class="paint-area" data-name="Đuôi cá voi" d="M565 368 C632 342 668 272 650 228 C684 236 706 274 686 322 C730 308 758 338 746 376 C714 405 642 414 568 418 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Thân cá voi -->
-              <path class="paint-area" data-name="Thân cá voi" d="M148 368 C148 256 262 204 396 218 C515 230 595 304 595 392 C595 456 520 492 375 492 C230 492 148 450 148 368 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Bụng cá voi -->
-              <path class="paint-area" data-name="Bụng cá voi" d="M174 416 C230 402 325 408 420 442 C412 478 368 490 296 488 C222 486 180 462 174 416 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Vây cá voi -->
-              <path class="paint-area" data-name="Vây cá voi" d="M368 410 C425 405 478 446 462 492 C430 510 374 472 368 410 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Bạn cá nhỏ -->
-              <path class="paint-area" data-name="Cá nhỏ" d="M142 532 C112 505 70 508 54 534 C70 560 112 562 142 536 L168 556 L168 512 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
-              <!-- Chi tiết mắt, nụ cười -->
-              <circle class="decor" cx="242" cy="346" r="14" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
-              <circle class="decor" cx="238" cy="346" r="7" fill="#3B2F2A"/>
-              <circle class="decor" cx="235" cy="342" r="2.5" fill="#FFFFFF"/>
-              <ellipse class="decor" cx="268" cy="376" rx="16" ry="9" fill="#FFB3C6" opacity="0.75"/>
-              <path class="decor" d="M168 386 Q205 412 246 396" fill="none" stroke="#6B5A4B" stroke-width="5" stroke-linecap="round"/>
-              <circle class="decor" cx="90" cy="528" r="4" fill="#3B2F2A"/>
-            </svg>`
-        },
-        {
-          id: 'firetruck',
-          emoji: '🚒',
-          name: 'Xe cứu hỏa',
-          aria: 'Tranh tô màu xe cứu hỏa mạnh mẽ',
-          svg: `
-            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu xe cứu hỏa mạnh mẽ">
-              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="415" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Mặt trời" cx="112" cy="96" r="48" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <path class="paint-area" data-name="Đám mây" d="M518 112 C518 86 540 70 568 74 C582 48 618 46 638 68 C666 66 688 84 688 110 C688 134 666 150 640 150 L562 150 C538 150 518 136 518 112 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <rect class="paint-area" data-name="Mặt đường" x="10" y="425" width="780" height="165" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <line class="decor" x1="55" y1="538" x2="145" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
-              <line class="decor" x1="230" y1="538" x2="320" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
-              <line class="decor" x1="405" y1="538" x2="495" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
-              <line class="decor" x1="580" y1="538" x2="670" y2="538" stroke="#CBD5E0" stroke-width="10" stroke-linecap="round"/>
-              <!-- Đèn còi báo động -->
-              <path id="sirenLight" class="paint-area" data-name="Đèn cứu hỏa" d="M532 232 C532 198 588 198 588 232 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <circle class="hit-proxy" data-for="sirenLight" cx="560" cy="215" r="32" fill="transparent"/>
-              <!-- Thang cứu hỏa -->
-              <rect class="paint-area" data-name="Thang cứu hỏa" x="102" y="198" width="380" height="44" rx="10" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <line class="decor" x1="158" y1="198" x2="158" y2="242" stroke="#6B5A4B" stroke-width="5"/>
-              <line class="decor" x1="218" y1="198" x2="218" y2="242" stroke="#6B5A4B" stroke-width="5"/>
-              <line class="decor" x1="278" y1="198" x2="278" y2="242" stroke="#6B5A4B" stroke-width="5"/>
-              <line class="decor" x1="338" y1="198" x2="338" y2="242" stroke="#6B5A4B" stroke-width="5"/>
-              <line class="decor" x1="398" y1="198" x2="398" y2="242" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Thân xe chính -->
-              <rect class="paint-area" data-name="Thân xe" x="112" y="242" width="368" height="218" rx="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Sọc trang trí -->
-              <rect class="paint-area" data-name="Sọc xe" x="112" y="330" width="368" height="40" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Cabin đầu xe -->
-              <path class="paint-area" data-name="Đầu xe" d="M480 232 L612 232 C645 232 666 254 676 292 L695 362 L695 460 L480 460 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Cửa kính cabin -->
-              <path class="paint-area" data-name="Cửa kính xe" d="M510 258 L602 258 C622 258 636 272 642 296 L652 342 L510 342 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Đèn pha -->
-              <rect id="truckHeadlight" class="paint-area" data-name="Đèn pha" x="664" y="378" width="36" height="36" rx="10" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="hit-proxy" data-for="truckHeadlight" cx="682" cy="396" r="30" fill="transparent"/>
-              <!-- Bánh xe sau & trước -->
-              <circle class="paint-area" data-name="Lốp xe sau" cx="235" cy="462" r="64" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Vành xe sau" cx="235" cy="462" r="30" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Lốp xe trước" cx="582" cy="462" r="64" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="paint-area" data-name="Vành xe trước" cx="582" cy="462" r="30" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-            </svg>`
-        },
-        {
-          id: 'cat',
-          emoji: '🐱',
-          name: 'Mèo con',
-          aria: 'Tranh tô màu chú mèo con đáng yêu',
-          svg: `
-            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú mèo con đáng yêu">
-              <rect class="paint-area" data-name="Tường phòng" x="10" y="10" width="780" height="410" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <rect class="paint-area" data-name="Sàn nhà" x="10" y="420" width="780" height="170" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <ellipse class="paint-area" data-name="Tấm thảm" cx="400" cy="518" rx="305" ry="56" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Đuôi mèo -->
-              <path class="paint-area" data-name="Đuôi mèo" d="M482 448 C565 452 622 396 604 334 C590 290 540 296 544 332 C548 368 522 404 472 410 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Thân mèo -->
-              <ellipse class="paint-area" data-name="Thân mèo" cx="395" cy="396" rx="116" ry="122" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <ellipse class="paint-area" data-name="Bụng mèo" cx="395" cy="415" rx="68" ry="82" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Hai bàn chân -->
-              <ellipse class="paint-area" data-name="Chân trái" cx="335" cy="505" rx="42" ry="26" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <ellipse class="paint-area" data-name="Chân phải" cx="455" cy="505" rx="42" ry="26" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Tai mèo -->
-              <polygon class="paint-area" data-name="Tai trái" points="292,165 272,62 368,120" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <polygon class="paint-area" data-name="Tai trong trái" points="304,148 292,92 346,126" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4" stroke-linejoin="round"/>
-              <polygon class="paint-area" data-name="Tai phải" points="498,165 518,62 422,120" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <polygon class="paint-area" data-name="Tai trong phải" points="486,148 498,92 444,126" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4" stroke-linejoin="round"/>
-              <!-- Đầu mèo -->
-              <ellipse class="paint-area" data-name="Đầu mèo" cx="395" cy="205" rx="124" ry="100" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Nơ cổ -->
-              <polygon class="paint-area" data-name="Nơ trái" points="395,305 335,276 335,336" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <polygon class="paint-area" data-name="Nơ phải" points="395,305 455,276 455,336" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <circle id="catBowCenter" class="paint-area" data-name="Nút nơ" cx="395" cy="305" r="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <circle class="hit-proxy" data-for="catBowCenter" cx="395" cy="305" r="28" fill="transparent"/>
-              <!-- Cuộn len & Bát sữa -->
-              <circle class="paint-area" data-name="Cuộn len" cx="165" cy="482" r="52" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <path class="decor" d="M128 456 Q168 480 198 446 M124 495 Q168 518 208 484 M145 524 Q175 496 205 516" fill="none" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
-              <path class="paint-area" data-name="Bát sữa" d="M582 478 L710 478 L694 536 L598 536 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Chi tiết khuôn mặt mèo -->
-              <circle class="decor" cx="348" cy="194" r="14" fill="#3B2F2A"/>
-              <circle class="decor" cx="343" cy="189" r="4.5" fill="#FFFFFF"/>
-              <circle class="decor" cx="442" cy="194" r="14" fill="#3B2F2A"/>
-              <circle class="decor" cx="437" cy="189" r="4.5" fill="#FFFFFF"/>
-              <polygon class="decor" points="384,218 406,218 395,232" fill="#FF85C0" stroke="#6B5A4B" stroke-width="3" stroke-linejoin="round"/>
-              <path class="decor" d="M395 232 Q382 252 365 242 M395 232 Q408 252 425 242" fill="none" stroke="#6B5A4B" stroke-width="4.5" stroke-linecap="round"/>
-              <line class="decor" x1="255" y1="210" x2="312" y2="218" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
-              <line class="decor" x1="252" y1="234" x2="312" y2="232" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
-              <line class="decor" x1="478" y1="218" x2="535" y2="210" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
-              <line class="decor" x1="478" y1="232" x2="538" y2="234" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
-            </svg>`
-        },
+
+        /* ==================== 🍦 ĐỒ ĂN & THIÊN NHIÊN (5) ==================== */
         {
           id: 'icecream',
+          category: 'food_nature',
           emoji: '🍦',
           name: 'Kem ốc quế',
           aria: 'Tranh tô màu cây kem ốc quế ngọt ngào',
           svg: `
             <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu cây kem ốc quế ngọt ngào">
               <rect class="paint-area" data-name="Nền tranh" x="10" y="10" width="780" height="580" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Ngôi sao & Trái tim trang trí tô được -->
               <polygon class="paint-area" data-name="Ngôi sao trái" points="140,120 154,158 194,160 162,184 174,224 140,200 106,224 118,184 86,160 126,158" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
               <polygon class="paint-area" data-name="Ngôi sao phải" points="665,375 679,413 719,415 687,439 699,479 665,455 631,479 643,439 611,415 651,413" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
               <path class="paint-area" data-name="Trái tim trái" d="M145 482 C145 482 82 440 82 396 C82 368 104 352 126 352 C137 352 142 360 145 368 C148 360 153 352 164 352 C186 352 208 368 208 396 C208 440 145 482 145 482 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
               <path class="paint-area" data-name="Trái tim phải" d="M660 220 C660 220 597 178 597 134 C597 106 619 90 641 90 C652 90 657 98 660 106 C663 98 668 90 679 90 C701 90 723 106 723 134 C723 178 660 220 660 220 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Thanh bánh quế -->
               <rect class="paint-area" data-name="Bánh quế" x="455" y="102" width="42" height="145" rx="14" transform="rotate(28 476 174)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Ốc quế -->
               <polygon class="paint-area" data-name="Vỏ ốc quế" points="282,340 518,340 400,568" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
               <line class="decor" x1="316" y1="342" x2="424" y2="518" stroke="#A68B6B" stroke-width="4" opacity="0.65"/>
               <line class="decor" x1="368" y1="342" x2="452" y2="466" stroke="#A68B6B" stroke-width="4" opacity="0.65"/>
               <line class="decor" x1="484" y1="342" x2="376" y2="518" stroke="#A68B6B" stroke-width="4" opacity="0.65"/>
               <line class="decor" x1="432" y1="342" x2="348" y2="466" stroke="#A68B6B" stroke-width="4" opacity="0.65"/>
-              <!-- 3 viên kem -->
               <circle class="paint-area" data-name="Viên kem trái" cx="332" cy="306" r="78" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
               <circle class="paint-area" data-name="Viên kem phải" cx="468" cy="306" r="78" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
               <circle class="paint-area" data-name="Viên kem trên" cx="400" cy="196" r="88" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
-              <!-- Sốt phủ trên viên kem đỉnh -->
               <path class="paint-area" data-name="Sốt kem" d="M316 178 C326 128 362 108 400 108 C438 108 474 128 484 178 C472 204 452 202 444 182 C432 216 404 218 394 186 C380 212 356 212 346 184 C334 202 322 198 316 178 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
-              <!-- Quả cherry trên đỉnh -->
               <path class="decor" d="M402 68 Q418 32 442 36" fill="none" stroke="#5AA846" stroke-width="6" stroke-linecap="round"/>
               <circle id="cherryTop" class="paint-area" data-name="Quả cherry" cx="400" cy="92" r="30" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
               <circle class="hit-proxy" data-for="cherryTop" cx="400" cy="92" r="36" fill="transparent"/>
-              <!-- Khuôn mặt dễ thương trên vỏ ốc quế -->
               <circle class="decor" cx="372" cy="408" r="8" fill="#4A3B2F"/>
               <circle class="decor" cx="428" cy="408" r="8" fill="#4A3B2F"/>
               <path class="decor" d="M384 426 Q400 442 416 426" fill="none" stroke="#4A3B2F" stroke-width="5" stroke-linecap="round"/>
             </svg>`
+        },
+        {
+          id: 'cake',
+          category: 'food_nature',
+          emoji: '🎂',
+          name: 'Bánh sinh nhật nhiều tầng',
+          aria: 'Tranh tô màu bánh sinh nhật nhiều tầng có nến và bóng bay',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu bánh sinh nhật nhiều tầng có nến và bóng bay">
+              <rect class="paint-area" data-name="Nền tiệc" x="10" y="10" width="780" height="466" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Mặt bàn" x="10" y="476" width="780" height="114" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Bóng bay hai bên -->
+              <path class="decor" d="M122 256 Q104 316 128 386" fill="none" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+              <ellipse class="paint-area" data-name="Bóng bay trái" cx="122" cy="186" rx="56" ry="70" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="decor" d="M98 156 A26 36 0 0 1 118 134" fill="none" stroke="#CBD5E0" stroke-width="5" stroke-linecap="round"/>
+              <path class="decor" d="M678 256 Q696 316 672 386" fill="none" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+              <ellipse class="paint-area" data-name="Bóng bay phải" cx="678" cy="186" rx="56" ry="70" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="decor" d="M654 156 A26 36 0 0 1 674 134" fill="none" stroke="#CBD5E0" stroke-width="5" stroke-linecap="round"/>
+              <!-- Đế đĩa bánh -->
+              <path class="paint-area" data-name="Đế đĩa bánh" d="M188 476 L612 476 L584 504 L444 504 L458 552 L506 566 L294 566 L342 552 L356 504 L216 504 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Tầng bánh dưới và kem phủ -->
+              <rect class="paint-area" data-name="Tầng bánh dưới" x="216" y="346" width="368" height="130" rx="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Kem tầng dưới" d="M216 366 C216 350 226 346 240 346 L560 346 C574 346 584 350 584 366 L584 390 C568 412 544 412 532 390 C518 416 492 416 478 390 C464 414 438 414 424 390 C410 416 384 416 370 390 C356 414 330 414 316 390 C302 416 276 416 262 390 C248 412 228 412 216 390 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path id="cakeHeart" class="paint-area" data-name="Trái tim trên bánh" d="M400 462 C400 462 362 438 362 418 C362 404 374 396 386 396 C393 396 397 401 400 407 C403 401 407 396 414 396 C426 396 438 404 438 418 C438 438 400 462 400 462 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="cakeHeart" cx="400" cy="428" r="34" fill="transparent"/>
+              <!-- Tầng bánh trên và kem phủ -->
+              <rect class="paint-area" data-name="Tầng bánh trên" x="276" y="218" width="248" height="128" rx="20" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Kem tầng trên" d="M276 238 C276 224 286 218 298 218 L502 218 C514 218 524 224 524 238 L524 262 C508 284 484 284 472 262 C456 286 432 286 418 262 C402 286 378 286 364 262 C348 284 324 284 312 262 C298 282 284 282 276 262 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- 3 cây nến và ngọn lửa -->
+              <rect class="paint-area" data-name="Nến trái" x="322" y="138" width="28" height="80" rx="8" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Nến giữa" x="386" y="120" width="28" height="98" rx="8" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Nến phải" x="450" y="138" width="28" height="80" rx="8" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path id="cakeFlame1" class="paint-area" data-name="Ngọn lửa trái" d="M336 82 C316 106 316 132 336 138 C356 132 356 106 336 82 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="cakeFlame1" cx="336" cy="112" r="30" fill="transparent"/>
+              <path id="cakeFlame2" class="paint-area" data-name="Ngọn lửa giữa" d="M400 64 C380 88 380 114 400 120 C420 114 420 88 400 64 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="cakeFlame2" cx="400" cy="94" r="30" fill="transparent"/>
+              <path id="cakeFlame3" class="paint-area" data-name="Ngọn lửa phải" d="M464 82 C444 106 444 132 464 138 C484 132 484 106 464 82 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="cakeFlame3" cx="464" cy="112" r="30" fill="transparent"/>
+              <!-- Hạt kẹo cốm trang trí -->
+              <circle class="decor" cx="332" cy="308" r="7" fill="#FF85C0"/>
+              <circle class="decor" cx="400" cy="316" r="7" fill="#FFD93D"/>
+              <circle class="decor" cx="468" cy="308" r="7" fill="#4FC3F7"/>
+              <circle class="decor" cx="286" cy="436" r="7" fill="#7ED957"/>
+              <circle class="decor" cx="514" cy="436" r="7" fill="#FFB84D"/>
+            </svg>`
+        },
+        {
+          id: 'sunflower',
+          category: 'food_nature',
+          emoji: '🌻',
+          name: 'Hoa hướng dương & ong',
+          aria: 'Tranh tô màu hoa hướng dương cười tươi và chú ong chăm chỉ',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu hoa hướng dương cười tươi và chú ong chăm chỉ">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="432" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <rect class="paint-area" data-name="Bãi cỏ" x="10" y="442" width="780" height="148" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đám mây" d="M52 108 C52 84 72 68 96 72 C108 48 142 46 160 68 C184 66 204 84 204 106 C204 128 184 142 160 142 L94 142 C70 142 52 130 52 108 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Thân, lá và chậu hoa -->
+              <rect class="paint-area" data-name="Thân hoa" x="342" y="330" width="34" height="154" rx="12" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Lá trái" d="M342 418 C274 374 208 390 202 434 C244 468 308 462 342 440 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Lá phải" d="M376 412 C444 368 510 384 516 428 C474 462 410 456 376 434 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Chậu hoa" d="M274 474 L444 474 L444 504 L430 504 L412 576 L306 576 L288 504 L274 504 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <line class="decor" x1="286" y1="504" x2="432" y2="504" stroke="#6B5A4B" stroke-width="4.5"/>
+              <!-- 8 cánh hoa hướng dương to tròn dễ chạm -->
+              <ellipse class="paint-area" data-name="Cánh hoa 1" cx="359" cy="108" rx="34" ry="56" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Cánh hoa 2" cx="359" cy="108" rx="34" ry="56" transform="rotate(45 359 224)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Cánh hoa 3" cx="359" cy="108" rx="34" ry="56" transform="rotate(90 359 224)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Cánh hoa 4" cx="359" cy="108" rx="34" ry="56" transform="rotate(135 359 224)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Cánh hoa 5" cx="359" cy="108" rx="34" ry="56" transform="rotate(180 359 224)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Cánh hoa 6" cx="359" cy="108" rx="34" ry="56" transform="rotate(225 359 224)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Cánh hoa 7" cx="359" cy="108" rx="34" ry="56" transform="rotate(270 359 224)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Cánh hoa 8" cx="359" cy="108" rx="34" ry="56" transform="rotate(315 359 224)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Nhụy hoa cười tươi -->
+              <circle class="paint-area" data-name="Nhụy hoa" cx="359" cy="224" r="78" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="decor" cx="332" cy="212" r="10" fill="#3B2F2A"/>
+              <circle class="decor" cx="329" cy="208" r="3.5" fill="#FFFFFF"/>
+              <circle class="decor" cx="386" cy="212" r="10" fill="#3B2F2A"/>
+              <circle class="decor" cx="383" cy="208" r="3.5" fill="#FFFFFF"/>
+              <ellipse class="decor" cx="318" cy="236" rx="12" ry="7" fill="#FFB3C6" opacity="0.8"/>
+              <ellipse class="decor" cx="400" cy="236" rx="12" ry="7" fill="#FFB3C6" opacity="0.8"/>
+              <path class="decor" d="M336 244 Q359 266 382 244" fill="none" stroke="#3B2F2A" stroke-width="5" stroke-linecap="round"/>
+              <!-- Chú ong nhỏ bay bên cạnh -->
+              <path class="decor" d="M708 228 Q748 258 724 302 Q694 334 650 326" fill="none" stroke="#A0AEC0" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/>
+              <ellipse class="paint-area" data-name="Cánh chú ong" cx="634" cy="150" rx="28" ry="38" transform="rotate(-18 634 150)" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <ellipse class="paint-area" data-name="Thân chú ong" cx="644" cy="206" rx="58" ry="42" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="636" y1="166" x2="636" y2="246" stroke="#4A3B2F" stroke-width="8"/>
+              <line class="decor" x1="664" y1="168" x2="664" y2="244" stroke="#4A3B2F" stroke-width="8"/>
+              <path class="decor" d="M604 172 Q592 146 576 150 M616 168 Q610 142 598 142" fill="none" stroke="#6B5A4B" stroke-width="4" stroke-linecap="round"/>
+              <circle class="decor" cx="606" cy="200" r="6" fill="#3B2F2A"/>
+              <path class="decor" d="M598 218 Q608 228 620 218" fill="none" stroke="#3B2F2A" stroke-width="4" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'mushroom',
+          category: 'food_nature',
+          emoji: '🍄',
+          name: 'Cây nấm rừng thần tiên',
+          aria: 'Tranh tô màu ngôi nhà cây nấm rừng thần tiên',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu ngôi nhà cây nấm rừng thần tiên">
+              <rect class="paint-area" data-name="Bầu trời" x="10" y="10" width="780" height="418" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Mặt trời" cx="106" cy="96" r="46" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="106" y1="26" x2="106" y2="42" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="106" y1="150" x2="106" y2="166" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="36" y1="96" x2="52" y2="96" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <line class="decor" x1="160" y1="96" x2="176" y2="96" stroke="#F4A300" stroke-width="7" stroke-linecap="round"/>
+              <path class="paint-area" data-name="Đám mây" d="M554 110 C554 84 576 68 602 72 C616 46 652 44 672 66 C698 64 720 82 720 106 C720 128 700 144 674 144 L598 144 C574 144 554 130 554 110 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Thảm cỏ rừng" d="M10 434 Q205 398 400 426 T790 428 L790 566 Q790 590 766 590 L34 590 Q10 590 10 566 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Bụi cây trái" d="M44 472 C46 426 86 402 122 422 C146 392 194 412 190 462 C206 476 198 502 170 502 L64 502 C46 502 38 486 44 472 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Ngôi nhà cây nấm lớn -->
+              <path class="paint-area" data-name="Thân nấm lớn" d="M306 286 L494 286 C512 368 532 456 508 524 L292 524 C268 456 288 368 306 286 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Cửa nhà nấm" d="M360 524 L360 434 C360 394 440 394 440 434 L440 524 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="decor" cx="422" cy="472" r="6" fill="#6B5A4B"/>
+              <circle id="mushWin" class="paint-area" data-name="Cửa sổ tròn" cx="400" cy="348" r="32" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <line class="decor" x1="400" y1="316" x2="400" y2="380" stroke="#6B5A4B" stroke-width="4"/>
+              <line class="decor" x1="368" y1="348" x2="432" y2="348" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="hit-proxy" data-for="mushWin" cx="400" cy="348" r="36" fill="transparent"/>
+              <path class="paint-area" data-name="Mũ nấm lớn" d="M162 296 C172 152 276 86 400 86 C524 86 628 152 638 296 C560 320 240 320 162 296 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="paint-area" data-name="Đốm nấm trái" cx="272" cy="224" r="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Đốm nấm trên" cx="400" cy="158" r="38" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="paint-area" data-name="Đốm nấm phải" cx="528" cy="224" r="34" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Cây nấm nhỏ đáng yêu bên phải -->
+              <path class="paint-area" data-name="Thân nấm nhỏ" d="M630 424 L676 424 L684 522 L622 522 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Mũ nấm nhỏ" d="M582 430 C588 368 620 348 653 348 C686 348 718 368 724 430 C686 444 620 444 582 430 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Bông hoa nhỏ trên cỏ -->
+              <line class="decor" x1="152" y1="546" x2="152" y2="584" stroke="#5AA846" stroke-width="6" stroke-linecap="round"/>
+              <circle id="mushFlower" class="paint-area" data-name="Bông hoa rừng" cx="152" cy="524" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4.5"/>
+              <circle class="decor" cx="152" cy="524" r="8" fill="#FFD93D" stroke="#6B5A4B" stroke-width="2"/>
+              <circle class="hit-proxy" data-for="mushFlower" cx="152" cy="524" r="32" fill="transparent"/>
+              <!-- Đốm sáng thần tiên -->
+              <circle class="decor" cx="222" cy="112" r="7" fill="#FFD93D"/>
+              <circle class="decor" cx="690" cy="252" r="7" fill="#FFD93D"/>
+              <circle class="decor" cx="122" cy="272" r="6" fill="#FF85C0"/>
+            </svg>`
+        },
+        {
+          id: 'octopus',
+          category: 'food_nature',
+          emoji: '🐙',
+          name: 'Bạch tuộc đại dương',
+          aria: 'Tranh tô màu chú bạch tuộc đại dương vui vẻ',
+          svg: `
+            <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tô màu chú bạch tuộc đại dương vui vẻ">
+              <rect class="paint-area" data-name="Nước đại dương" x="10" y="10" width="780" height="460" rx="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="paint-area" data-name="Đáy cát biển" d="M10 472 Q195 436 400 468 T790 462 L790 566 Q790 590 766 590 L34 590 Q10 590 10 566 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- San hô, rong biển, sao biển và bong bóng -->
+              <path class="paint-area" data-name="San hô trái" d="M74 520 L74 440 C60 412 68 380 90 384 C104 388 106 410 102 428 C112 394 128 370 148 378 C164 384 162 414 146 442 C164 426 184 432 184 452 C184 474 152 490 132 520 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Rong biển phải" d="M686 524 C664 468 708 424 680 366 C668 340 698 318 716 346 C740 390 704 446 728 524 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <polygon class="paint-area" data-name="Sao biển" points="196,496 208,526 240,528 214,546 224,576 196,558 168,576 178,546 152,528 184,526" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="paint-area" data-name="Bong bóng 1" cx="148" cy="144" r="38" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="decor" d="M130 132 A20 20 0 0 1 146 120" fill="none" stroke="#A0AEC0" stroke-width="4.5" stroke-linecap="round"/>
+              <circle id="octBub2" class="paint-area" data-name="Bong bóng 2" cx="214" cy="84" r="24" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <circle class="hit-proxy" data-for="octBub2" cx="214" cy="84" r="32" fill="transparent"/>
+              <circle class="paint-area" data-name="Bong bóng 3" cx="654" cy="148" r="36" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <path class="decor" d="M638 136 A18 18 0 0 1 652 126" fill="none" stroke="#A0AEC0" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- 6 xúc tu uốn lượn mềm mại -->
+              <path class="paint-area" data-name="Xúc tu trái ngoài" d="M294 316 C220 308 162 344 176 392 C188 430 238 426 240 392 C216 396 208 376 226 364 C248 352 280 356 308 354 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Xúc tu trái trong" d="M322 336 C268 378 232 444 264 484 C290 512 332 492 322 458 C302 468 290 452 302 432 C318 406 342 384 358 360 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Xúc tu giữa trái" d="M358 348 C338 408 330 476 356 510 C376 530 398 510 390 480 C376 486 370 468 376 444 C382 416 388 384 392 356 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Xúc tu giữa phải" d="M442 348 C462 408 470 476 444 510 C424 530 402 510 410 480 C424 486 430 468 424 444 C418 416 412 384 408 356 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Xúc tu phải trong" d="M478 336 C532 378 568 444 536 484 C510 512 468 492 478 458 C498 468 510 452 498 432 C482 406 458 384 442 360 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <path class="paint-area" data-name="Xúc tu phải ngoài" d="M506 316 C580 308 638 344 624 392 C612 430 562 426 560 392 C584 396 592 376 574 364 C552 352 520 356 492 354 Z" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Vương miện biển nhỏ và đầu bạch tuộc -->
+              <polygon id="octCrown" class="paint-area" data-name="Vương miện biển" points="354,132 364,78 388,108 400,72 412,108 436,78 446,132" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5" stroke-linejoin="round"/>
+              <circle class="hit-proxy" data-for="octCrown" cx="400" cy="102" r="36" fill="transparent"/>
+              <ellipse class="paint-area" data-name="Đầu bạch tuộc" cx="400" cy="240" rx="134" ry="120" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="5"/>
+              <!-- Khuôn mặt cười vui vẻ -->
+              <circle class="decor" cx="352" cy="236" r="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="decor" cx="354" cy="236" r="10" fill="#3B2F2A"/>
+              <circle class="decor" cx="350" cy="231" r="3.5" fill="#FFFFFF"/>
+              <circle class="decor" cx="448" cy="236" r="18" fill="#FFFFFF" stroke="#6B5A4B" stroke-width="4"/>
+              <circle class="decor" cx="446" cy="236" r="10" fill="#3B2F2A"/>
+              <circle class="decor" cx="442" cy="231" r="3.5" fill="#FFFFFF"/>
+              <ellipse class="decor" cx="320" cy="270" rx="16" ry="9" fill="#FFB3C6" opacity="0.8"/>
+              <ellipse class="decor" cx="480" cy="270" rx="16" ry="9" fill="#FFB3C6" opacity="0.8"/>
+              <path class="decor" d="M368 278 Q400 308 432 278" fill="none" stroke="#6B5A4B" stroke-width="5.5" stroke-linecap="round"/>
+            </svg>`
         }
       ];
+
+      function loadCompletedTemplates() {
+        try {
+          const raw = localStorage.getItem(DONE_LIST_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
+          TEMPLATES.forEach(function (tpl) {
+            if (parsed[tpl.id]) completedTemplates[tpl.id] = true;
+          });
+        } catch (e) {
+          // Bỏ qua lỗi đọc bộ nhớ nếu trình duyệt hạn chế
+        }
+      }
+
+      function saveCompletedTemplates() {
+        try {
+          localStorage.setItem(DONE_LIST_KEY, JSON.stringify(completedTemplates));
+        } catch (e) {
+          // Bỏ qua lỗi lưu nếu bộ nhớ bị chặn
+        }
+      }
+
+      function getCompletedCount() {
+        let count = 0;
+        for (let i = 0; i < TEMPLATES.length; i++) {
+          if (completedTemplates[TEMPLATES[i].id]) count++;
+        }
+        return count;
+      }
+
+      function updateCompletedPill() {
+        if (completedPill) {
+          completedPill.textContent = '⭐ Đã tô xong: ' + getCompletedCount() + ' / ' + TEMPLATES.length + ' tranh';
+        }
+      }
 
       function getAudioCtx() {
         try {
@@ -1001,7 +1670,7 @@
         const areas = getPaintAreas();
         const painted = areas.filter(isPainted).length;
         if (progressPill) {
-          progressPill.textContent = 'Đã tô: ' + painted + ' / ' + areas.length + ' phần';
+          progressPill.textContent = '🎨 Đã tô: ' + painted + ' / ' + areas.length + ' phần';
         }
       }
 
@@ -1088,9 +1757,36 @@
         if (area) paintTarget(area);
       });
 
+      function getTemplatesByCategory(catId) {
+        return TEMPLATES.filter(function (tpl) {
+          return tpl.category === catId;
+        });
+      }
+
+      function renderCategoryTabs() {
+        if (!categoryList) return;
+        categoryList.innerHTML = '';
+        CATEGORIES.forEach(function (cat) {
+          const catTemplates = getTemplatesByCategory(cat.id);
+          const doneInCat = catTemplates.filter(function (t) { return !!completedTemplates[t.id]; }).length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-btn' + (cat.id === currentCategoryId ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', cat.id === currentCategoryId ? 'true' : 'false');
+          btn.dataset.cat = cat.id;
+          btn.innerHTML = '<span aria-hidden="true">' + cat.emoji + '</span>' +
+            '<span>' + cat.name + '</span>' +
+            '<span class="cat-count">' + doneInCat + '/' + catTemplates.length + '</span>';
+          categoryList.appendChild(btn);
+        });
+      }
+
       function renderTemplateTabs() {
         templateList.innerHTML = '';
-        TEMPLATES.forEach(function (tpl) {
+        const list = getTemplatesByCategory(currentCategoryId);
+        let activeBtn = null;
+        list.forEach(function (tpl) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'tpl-btn' + (tpl.id === currentTemplateId ? ' active' : '') + (completedTemplates[tpl.id] ? ' done' : '');
@@ -1101,24 +1797,54 @@
             '<span>' + tpl.name + '</span>' +
             '<span class="tpl-star" aria-label="Đã hoàn thành">⭐</span>';
           templateList.appendChild(btn);
+          if (tpl.id === currentTemplateId) activeBtn = btn;
         });
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+          try {
+            activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+          } catch (e) {
+            // Bỏ qua nếu trình duyệt cũ không hỗ trợ options
+          }
+        }
       }
 
       function selectTemplate(id, playSfx) {
         const tpl = TEMPLATES.find(function (t) { return t.id === id; }) || TEMPLATES[0];
         currentTemplateId = tpl.id;
+        currentCategoryId = tpl.category;
         svgWrap.innerHTML = tpl.svg.trim();
         history = [];
         updateUndoButton();
         updateProgress();
+        updateCompletedPill();
         hideGentleTip();
         clearConfetti();
         hidePraise();
         if (canvasHint) {
           canvasHint.textContent = tpl.emoji + ' Tranh ' + tpl.name + ' — Chạm vào từng phần để tô màu nha! ✨';
         }
+        renderCategoryTabs();
         renderTemplateTabs();
         if (playSfx) playSound('pop');
+      }
+
+      function selectNextTemplate() {
+        const idx = TEMPLATES.findIndex(function (t) { return t.id === currentTemplateId; });
+        const nextTpl = TEMPLATES[(idx + 1) % TEMPLATES.length];
+        selectTemplate(nextTpl.id, true);
+      }
+
+      if (categoryList) {
+        categoryList.addEventListener('click', function (e) {
+          const btn = e.target.closest('.cat-btn');
+          if (!btn) return;
+          const catId = btn.dataset.cat;
+          if (!catId || catId === currentCategoryId) return;
+          currentCategoryId = catId;
+          renderCategoryTabs();
+          renderTemplateTabs();
+          playSound('pop');
+        });
       }
 
       templateList.addEventListener('click', function (e) {
@@ -1128,6 +1854,10 @@
         if (!id || id === currentTemplateId) return;
         selectTemplate(id, true);
       });
+
+      if (nextTplBtn) {
+        nextTplBtn.addEventListener('click', selectNextTemplate);
+      }
 
       function undoLastPaint() {
         if (history.length === 0) return;
@@ -1218,6 +1948,9 @@
         }
         hideGentleTip();
         completedTemplates[currentTemplateId] = true;
+        saveCompletedTemplates();
+        updateCompletedPill();
+        renderCategoryTabs();
         renderTemplateTabs();
         saveDone();
         showPraise();
@@ -1228,11 +1961,7 @@
         hidePraise();
       });
 
-      nextPraise.addEventListener('click', function () {
-        const idx = TEMPLATES.findIndex(function (t) { return t.id === currentTemplateId; });
-        const nextTpl = TEMPLATES[(idx + 1) % TEMPLATES.length];
-        selectTemplate(nextTpl.id, true);
-      });
+      nextPraise.addEventListener('click', selectNextTemplate);
 
       praise.addEventListener('click', function (e) {
         if (e.target === praise) hidePraise();
@@ -1245,9 +1974,10 @@
       });
 
       // Khởi tạo mặc định
+      loadCompletedTemplates();
       selectedSwatch.style.background = selectedColor;
       if (selectedName) selectedName.textContent = selectedColorLabel;
-      selectTemplate('house', false);
+      selectTemplate('dino', false);
     })();
   </script>
 </body>

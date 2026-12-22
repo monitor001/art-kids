@@ -11,7 +11,7 @@
       categoryLabel: "Vẽ & Tô màu",
       icon: "🎨",
       name: "Tô màu",
-      desc: "8 tranh dễ thương & 12 màu tươi sáng",
+      desc: "20 tranh dễ thương (4 chủ đề) & 16 màu sắc",
       color: "#FFB7CE"
     },
     {
@@ -21,7 +21,7 @@
       categoryLabel: "Vẽ & Tô màu",
       icon: "🖌️",
       name: "Vẽ tự do",
-      desc: "6 giấy nền, 7 nét mẫu, bút cầu vồng & con dấu",
+      desc: "12 giấy nền, 16 nét mẫu, 16 màu & 24 con dấu",
       color: "#BDE7FF"
     },
     {
@@ -31,7 +31,7 @@
       categoryLabel: "Vẽ & Tô màu",
       icon: "✏️",
       name: "Vẽ theo nét",
-      desc: "10 mẫu nét chấm vui nhộn để bé tập vẽ",
+      desc: "24 mẫu nét chấm (4 chủ đề) & bút cầu vồng",
       color: "#FFD2A6"
     },
     {
@@ -41,7 +41,7 @@
       categoryLabel: "Vẽ & Tô màu",
       icon: "🌟",
       name: "Dán sticker",
-      desc: "8 cảnh nền rực rỡ & 50 sticker trang trí",
+      desc: "14 cảnh nền rực rỡ & 96 sticker (8 chủ đề)",
       color: "#FFCFD9"
     },
     {
@@ -51,7 +51,7 @@
       categoryLabel: "Ghép & Xếp",
       icon: "🧩",
       name: "Ghép tranh",
-      desc: "8 tranh minh họa & 3 mức độ khó",
+      desc: "20 tranh minh họa (4 chủ đề) & 3 độ khó",
       color: "#FFE08A"
     },
     {
@@ -61,7 +61,7 @@
       categoryLabel: "Ghép & Xếp",
       icon: "🔷",
       name: "Xếp hình",
-      desc: "6 bộ chủ đề với 36 hình xếp vào bóng",
+      desc: "12 bộ chủ đề với 72 hình SVG xếp vào bóng",
       color: "#AEE9F7"
     },
     {
@@ -71,7 +71,7 @@
       categoryLabel: "Trí nhớ & Màu",
       icon: "🔗",
       name: "Nối cặp",
-      desc: "7 chủ đề phong phú & 3 mức số cặp",
+      desc: "12 chủ đề (144 hình) + Hỗn hợp & 3 mức cặp",
       color: "#CDECC2"
     },
     {
@@ -81,7 +81,7 @@
       categoryLabel: "Trí nhớ & Màu",
       icon: "🃏",
       name: "Lật thẻ",
-      desc: "7 bộ thẻ hình & 3 độ khó rèn trí nhớ",
+      desc: "12 bộ thẻ (144 hình) + Hỗn hợp & 3 độ khó",
       color: "#D9CCFF"
     },
     {
@@ -91,7 +91,7 @@
       categoryLabel: "Trí nhớ & Màu",
       icon: "🌈",
       name: "Chọn màu đúng",
-      desc: "12 màu sắc & 4 kiểu chơi kèm giọng đọc",
+      desc: "12 màu, 95 đồ vật, 12 hình SVG & Pha màu",
       color: "#FFF0A6"
     }
   ];
