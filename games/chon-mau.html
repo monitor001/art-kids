@@ -1095,7 +1095,21 @@
         }
       }
 
+      // Giọng đọc VieNeu-TTS sinh sẵn (games/audio/chon-mau/<slug>.mp3); thiếu file thì lùi về giọng trình duyệt.
+      var currentClip = null;
+      function speechSlug(text) {
+        return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+          .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      }
+      function stopClip() {
+        if (currentClip) {
+          try { currentClip.onerror = null; currentClip.pause(); } catch (e) {}
+          currentClip = null;
+        }
+      }
+
       function stopSpeech() {
+        stopClip();
         try {
           if (window.speechSynthesis && window.speechSynthesis.cancel) {
             window.speechSynthesis.cancel();
@@ -1150,11 +1164,28 @@
       function speakPrompt(roundObj, force) {
         if (!roundObj || !roundObj.target) return;
         if (!soundOn && !force) return;
+        var text = buildSpokenText(roundObj);
+        if (!text) return;
+        stopSpeech();
+        try {
+          var clip = new Audio('audio/chon-mau/' + speechSlug(text) + '.mp3');
+          currentClip = clip;
+          clip.onerror = function () {
+            if (currentClip === clip) { currentClip = null; speakWithBrowser(text); }
+          };
+          var played = clip.play();
+          if (played && played.catch) {
+            played.catch(function () {
+              if (currentClip === clip) { currentClip = null; speakWithBrowser(text); }
+            });
+          }
+        } catch (e) { speakWithBrowser(text); }
+      }
+
+      function speakWithBrowser(text) {
         try {
           if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
           window.speechSynthesis.cancel();
-          var text = buildSpokenText(roundObj);
-          if (!text) return;
           var utter = new SpeechSynthesisUtterance(text);
           utter.lang = 'vi-VN';
           utter.rate = 0.92;
