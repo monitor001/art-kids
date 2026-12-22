@@ -82,8 +82,8 @@
     }
     .bg-btn{
       appearance:none;flex:0 0 auto;border:2.5px solid #f2d7a5;background:#fff;color:#6a4a2a;
-      border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:800;
-      cursor:pointer;min-height:40px;touch-action:manipulation;white-space:nowrap;
+      border-radius:999px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:800;
+      cursor:pointer;min-height:44px;touch-action:manipulation;white-space:nowrap;
       scroll-snap-align:start;display:inline-flex;align-items:center;gap:5px;
       transition:transform .08s, border-color .15s, background .15s;
     }
@@ -164,8 +164,8 @@
     .size-label{font-size:12px;font-weight:800;color:#8a6a4a;padding:0 4px;}
     .size-btn{
       appearance:none;border:0;background:transparent;color:#6a4a2a;
-      border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:800;
-      cursor:pointer;min-height:30px;touch-action:manipulation;
+      border-radius:999px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:800;
+      cursor:pointer;min-height:44px;touch-action:manipulation;
     }
     .size-btn[aria-pressed="true"]{
       background:#ff8fb1;color:#fff;
@@ -182,8 +182,8 @@
     }
     .pack-tab{
       appearance:none;flex:0 0 auto;border:2.5px solid #f5d0de;background:#fff;color:#6a4a68;
-      border-radius:14px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:800;
-      cursor:pointer;min-height:40px;white-space:nowrap;scroll-snap-align:start;
+      border-radius:14px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:800;
+      cursor:pointer;min-height:44px;white-space:nowrap;scroll-snap-align:start;
       display:inline-flex;align-items:center;gap:5px;touch-action:manipulation;
     }
     .pack-tab:active{transform:scale(.96)}
@@ -241,9 +241,9 @@
     .btn-clear{background:#ffe3e3;color:#b04a4a;border:3px solid #ffbcbc;}
     .btn-save{background:#e3f6ff;color:#1b6ca8;border:3px solid #9fdcff;}
     .btn-done{
-      background:linear-gradient(180deg,#7ee68f,#45c463);color:#fff;
-      border:3px solid #3ab058;font-size:19px;padding:12px 22px;
-      text-shadow:0 1px 0 rgba(0,0,0,.15);
+      background:linear-gradient(180deg,#1f823e,#176830);color:#fff;
+      border:3px solid #125426;font-size:19px;padding:12px 22px;
+      text-shadow:0 1px 0 rgba(0,0,0,.18);
     }
     .status{
       text-align:center;margin-top:10px;font-size:15px;font-weight:800;color:#7a6a8a;min-height:22px;
@@ -266,6 +266,11 @@
     .modal p{margin:0 0 18px;font-size:19px;color:#6a5a7a;font-weight:700;line-height:1.45;}
     .modal-actions{display:flex;flex-direction:column;gap:10px;}
     .modal .btn{width:100%;justify-content:center;}
+    .save-preview{
+      display:block;width:100%;max-height:44vh;object-fit:contain;
+      border-radius:16px;border:3px solid #ffd98a;background:#fff;margin:0 auto 14px;
+    }
+    a.btn{text-decoration:none;}
 
     @media (min-width:700px){
       .tray{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:8px;padding:6px 2px 8px;}
@@ -278,7 +283,7 @@
       .board{padding:10px;border-radius:20px;}
       .btn{font-size:14px;padding:10px 12px;min-height:44px;flex:1 1 calc(50% - 6px);}
       .btn-done{flex:1 1 100%;font-size:18px;}
-      .bg-btn,.pack-tab{font-size:12.5px;padding:6px 10px;min-height:36px;}
+      .bg-btn,.pack-tab{font-size:12.5px;padding:8px 11px;min-height:44px;}
     }
   </style>
 </head>
@@ -340,6 +345,18 @@
       <div class="modal-actions">
         <button class="btn btn-save" id="btnModalSave" type="button">💾 Lưu tranh về máy</button>
         <button class="btn btn-done" id="btnPlayMore" type="button">Dán thêm nữa!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="saveOverlay" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+    <div class="modal">
+      <h2 id="saveTitle">🖼️ Bức tranh của con!</h2>
+      <p id="saveDesc">Nhấn giữ vào bức tranh để lưu về máy hoặc chụp màn hình nhé!</p>
+      <img class="save-preview" id="savePreviewImg" alt="Bức tranh sticker của con" />
+      <div class="modal-actions">
+        <a class="btn btn-done" id="saveDownloadLink" href="#" download="tranh-sticker.png">💾 Tải file PNG</a>
+        <button class="btn btn-save" id="btnCloseSave" type="button">Đóng</button>
       </div>
     </div>
   </div>
@@ -616,7 +633,11 @@
         soundBtn.textContent = soundOn ? '🔊' : '🔇';
         soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
         soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
-        if (soundOn) playTone(620, 0.07, 'sine', 0.11);
+        if (!soundOn) {
+          clearSoundTimers();
+        } else {
+          playTone(620, 0.07, 'sine', 0.11);
+        }
       }
 
       // ================================================================
@@ -2626,15 +2647,44 @@
           ctx.restore();
 
           var dataUrl = c.toDataURL('image/png');
-          var link = document.createElement('a');
-          link.download = 'tranh-sticker-' + currentTheme + '.png';
-          link.href = dataUrl;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+          var fileName = 'tranh-sticker-' + currentTheme + '.png';
+          var inIframe = false;
+          try { inIframe = window.self !== window.top; } catch (err) { inIframe = true; }
+          var ua = navigator.userAgent || '';
+          var isWebView = Boolean(
+            window.Capacitor ||
+            /; wv\)/i.test(ua) ||
+            (inIframe && /Android.*Version\/\d/i.test(ua))
+          );
+
+          if (!isWebView) {
+            var link = document.createElement('a');
+            link.download = fileName;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          }
 
           playTone(784, 0.12, 'triangle', 0.14);
-          status.textContent = 'Đã tải bức tranh về máy rồi nè! 💾';
+          if (isWebView || inIframe) {
+            var saveOverlay = document.getElementById('saveOverlay');
+            var saveDesc = document.getElementById('saveDesc');
+            var savePreviewImg = document.getElementById('savePreviewImg');
+            var saveDownloadLink = document.getElementById('saveDownloadLink');
+            if (saveOverlay && savePreviewImg && saveDownloadLink) {
+              saveDesc.textContent = isWebView
+                ? 'Nhấn giữ vào bức tranh để lưu về máy hoặc chụp màn hình nhé!'
+                : 'Nếu máy chưa tự tải, con bấm Tải file PNG hoặc nhấn giữ vào tranh nhé!';
+              savePreviewImg.src = dataUrl;
+              saveDownloadLink.href = dataUrl;
+              saveDownloadLink.download = fileName;
+              saveOverlay.classList.add('show');
+            }
+            status.textContent = 'Bức tranh đã sẵn sàng để lưu nè! 🖼️';
+          } else {
+            status.textContent = 'Đã tải bức tranh về máy rồi nè! 💾';
+          }
         } catch (err) {
           status.textContent = 'Trình duyệt không cho tải ảnh lúc này, con thử chụp màn hình nhé!';
         }
@@ -2645,6 +2695,7 @@
         if (window.PointerEvent) {
           scene.addEventListener('pointerdown', function (ev) {
             if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+            if (dragState) return;
             ensureAudio();
             var stickerEl = ev.target && ev.target.closest ? ev.target.closest('.placed') : null;
             if (stickerEl && scene.contains(stickerEl)) {
@@ -2706,6 +2757,7 @@
 
           scene.addEventListener('pointerup', endDrag);
           scene.addEventListener('pointercancel', endDrag);
+          scene.addEventListener('lostpointercapture', endDrag, true);
         } else {
           scene.addEventListener('click', function (ev) {
             var stickerEl = ev.target && ev.target.closest ? ev.target.closest('.placed') : null;
@@ -2738,7 +2790,23 @@
       });
 
       // Keyboard shortcuts (Delete/Backspace for selected sticker, Escape to close modal)
+      var saveOverlayEl = document.getElementById('saveOverlay');
+      var btnCloseSave = document.getElementById('btnCloseSave');
+      function hideSaveOverlay() {
+        if (saveOverlayEl) saveOverlayEl.classList.remove('show');
+      }
+      if (btnCloseSave) btnCloseSave.addEventListener('click', hideSaveOverlay);
+      if (saveOverlayEl) {
+        saveOverlayEl.addEventListener('click', function (e) {
+          if (e.target === saveOverlayEl) hideSaveOverlay();
+        });
+      }
+
       document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && saveOverlayEl && saveOverlayEl.classList.contains('show')) {
+          hideSaveOverlay();
+          return;
+        }
         if (e.key === 'Escape' && overlay.classList.contains('show')) {
           hidePraise();
           return;

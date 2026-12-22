@@ -484,19 +484,19 @@
     }
     .btn:active { transform: translateY(3px); }
     .btn-next {
-      background: linear-gradient(180deg, #ff9e6d, #ff7a45);
+      background: linear-gradient(180deg, #c9460c, #b03a06);
       color: #fff;
-      box-shadow: 0 6px 0 #d95b2b, 0 12px 20px rgba(255, 122, 69, 0.28);
-      text-shadow: 0 1px 0 rgba(0,0,0,0.12);
+      box-shadow: 0 6px 0 #8a2b04, 0 12px 20px rgba(176, 58, 6, 0.28);
+      text-shadow: 0 1px 0 rgba(0,0,0,0.18);
     }
-    .btn-next:active { box-shadow: 0 2px 0 #d95b2b; }
+    .btn-next:active { box-shadow: 0 2px 0 #8a2b04; }
     .btn-replay {
-      background: linear-gradient(180deg, #7fd9a8, #58c28a);
+      background: linear-gradient(180deg, #1f823e, #176830);
       color: #fff;
-      box-shadow: 0 6px 0 #3fa972, 0 12px 20px rgba(88, 194, 138, 0.28);
-      text-shadow: 0 1px 0 rgba(0,0,0,0.12);
+      box-shadow: 0 6px 0 #115225, 0 12px 20px rgba(23, 104, 48, 0.28);
+      text-shadow: 0 1px 0 rgba(0,0,0,0.18);
     }
-    .btn-replay:active { box-shadow: 0 2px 0 #3fa972; }
+    .btn-replay:active { box-shadow: 0 2px 0 #115225; }
     .btn-home {
       background: linear-gradient(180deg, #ffd27a, #ffbe4f);
       color: #6a4a1a;
@@ -932,12 +932,23 @@
         }
       }
 
+      function clearSoundTimers() {
+        for (var j = 0; j < soundTimers.length; j++) {
+          clearTimeout(soundTimers[j]);
+        }
+        soundTimers = [];
+      }
+
       function toggleSound() {
         soundOn = !soundOn;
         soundBtn.textContent = soundOn ? '🔊' : '🔇';
         soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
         soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
-        if (soundOn) playTone(660, 0.08, 'sine', 0.12);
+        if (!soundOn) {
+          clearSoundTimers();
+        } else {
+          playTone(660, 0.08, 'sine', 0.12);
+        }
       }
 
       function escapeHtml(str) {
@@ -2213,10 +2224,7 @@
           clearTimeout(confettiTimers[i]);
         }
         confettiTimers = [];
-        for (var j = 0; j < soundTimers.length; j++) {
-          clearTimeout(soundTimers[j]);
-        }
-        soundTimers = [];
+        clearSoundTimers();
         var oldConfetti = document.querySelectorAll('.confetti');
         for (var k = 0; k < oldConfetti.length; k++) {
           if (oldConfetti[k].parentNode) oldConfetti[k].parentNode.removeChild(oldConfetti[k]);

@@ -272,13 +272,67 @@
       target.click();
     });
 
+    function openResetConfirmModal(onConfirm) {
+      let overlay = $("#resetConfirmOverlay");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "resetConfirmOverlay";
+        overlay.className = "confirm-overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-labelledby", "resetConfirmTitle");
+        overlay.innerHTML =
+          '<div class="confirm-modal">' +
+            '<div class="confirm-icon" aria-hidden="true">🎨</div>' +
+            '<h2 class="confirm-title" id="resetConfirmTitle">Chơi lại từ đầu nhé?</h2>' +
+            '<p class="confirm-msg">Con muốn xóa dấu đã chơi để chơi lại các trò chơi từ đầu hả?</p>' +
+            '<div class="confirm-actions">' +
+              '<button type="button" class="confirm-btn confirm-btn--cancel" id="resetConfirmCancel">Để sau</button>' +
+              '<button type="button" class="confirm-btn confirm-btn--ok" id="resetConfirmOk">Chơi lại</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(overlay);
+      }
+
+      const cancelBtn = $("#resetConfirmCancel");
+      const okBtn = $("#resetConfirmOk");
+
+      function closeModal() {
+        overlay.classList.remove("show");
+        document.removeEventListener("keydown", onKeyDown);
+        overlay.onclick = null;
+        if (cancelBtn) cancelBtn.onclick = null;
+        if (okBtn) okBtn.onclick = null;
+      }
+
+      function onKeyDown(e) {
+        if (e.key === "Escape") {
+          closeModal();
+        }
+      }
+
+      overlay.onclick = (e) => {
+        if (e.target === overlay) closeModal();
+      };
+      if (cancelBtn) cancelBtn.onclick = closeModal;
+      if (okBtn) {
+        okBtn.onclick = () => {
+          closeModal();
+          onConfirm();
+        };
+      }
+      document.addEventListener("keydown", onKeyDown);
+      overlay.classList.add("show");
+      if (cancelBtn) cancelBtn.focus();
+    }
+
     const resetGamesBtn = $("#btnResetGames");
     if (resetGamesBtn) {
       resetGamesBtn.addEventListener("click", () => {
-        if (confirm("Con muốn xóa dấu đã chơi để chơi lại các trò chơi từ đầu hả?")) {
+        openResetConfirmModal(() => {
           removeStore(GAMES_STORE);
           refreshAll();
-        }
+        });
       });
     }
 

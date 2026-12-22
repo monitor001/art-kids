@@ -72,7 +72,7 @@
       appearance:none;display:flex;align-items:center;justify-content:space-between;gap:4px;
       padding:7px 9px;border-radius:14px;border:2.5px solid #f0dcc8;background:#fffaf4;
       color:#6b4c3b;font:inherit;font-weight:800;font-size:13px;line-height:1.15;cursor:pointer;
-      min-height:42px;text-align:left;touch-action:manipulation;
+      min-height:44px;text-align:left;touch-action:manipulation;
       transition:transform .1s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
     }
     .cat-btn:hover{transform:translateY(-1px)}
@@ -97,7 +97,7 @@
         display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;margin-bottom:8px;
         -webkit-overflow-scrolling:touch;scrollbar-width:thin;
       }
-      .cat-btn{flex:0 0 auto;min-height:38px;padding:6px 10px;font-size:13px}
+      .cat-btn{flex:0 0 auto;min-height:44px;padding:8px 12px;font-size:13px}
       .shapes{
         display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;
         -webkit-overflow-scrolling:touch;scrollbar-width:thin;
@@ -167,7 +167,7 @@
       background:#fff;border:2px solid #f2dfc8;border-radius:18px;padding:6px 8px;
     }
     .swatch{
-      appearance:none;width:32px;height:32px;border-radius:50%;border:3px solid #fff;
+      appearance:none;width:44px;height:44px;border-radius:50%;border:3px solid #fff;
       cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .12s ease, box-shadow .12s ease;
       touch-action:manipulation;padding:0;display:inline-flex;align-items:center;justify-content:center;
       font-size:15px;line-height:1;
@@ -211,7 +211,7 @@
     .btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.08)}
     .btn-clear{background:#fff;color:#6b5a52;border:3px solid #ecdaca}
     .btn-next{background:#FFF4D6;color:#8a5600;border:3px solid #ffd57a}
-    .btn-done{background:linear-gradient(180deg,#8BE28B,#58C86A);color:#fff;border:3px solid #57b868;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+    .btn-done{background:linear-gradient(180deg,#1F823E,#176830);color:#fff;border:3px solid #125426;text-shadow:0 1px 0 rgba(0,0,0,.18)}
     .btn:hover{filter:saturate(1.05)}
 
     .praise{
@@ -247,8 +247,8 @@
       .stage-top{gap:6px;margin-bottom:8px}
       .skill-wrap{flex:1 1 100%;padding:6px 10px}
       .palette{width:100%;justify-content:center;gap:5px;padding:5px 6px}
-      .swatch{width:30px;height:30px}
-      .cat-btn{font-size:12.5px;padding:5px 9px;min-height:36px}
+      .swatch{width:44px;height:44px}
+      .cat-btn{font-size:12.5px;padding:8px 11px;min-height:44px}
       .shape-btn{flex:0 0 84px;min-height:72px;font-size:13px;padding:6px 4px}
       .btn{min-width:0;flex:1 1 30%;font-size:15px;padding:11px 6px;min-height:48px}
       .praise{font-size:16.5px}
@@ -429,7 +429,11 @@
         soundBtn.textContent = soundOn ? '🔊' : '🔇';
         soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
         soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
-        if (soundOn) playTone(640, 0.08, 'sine', 0.12);
+        if (!soundOn) {
+          clearSoundTimers();
+        } else {
+          playTone(640, 0.08, 'sine', 0.12);
+        }
       }
 
       function samplePolygon(pts, samplesPerEdge, closed) {

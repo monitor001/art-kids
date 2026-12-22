@@ -668,7 +668,7 @@
       .question-box { padding: 12px 10px; }
       .listen-btn { font-size: 15px; padding: 8px 13px; }
       .mode-bar { gap: 6px; }
-      .mode-tab { font-size: 13px; padding: 6px 10px; min-height: 38px; }
+      .mode-tab { font-size: 13px; padding: 8px 12px; min-height: 44px; }
       .mix-equation { gap: 5px; }
       .mix-chip { min-width: 64px; padding: 5px 8px 6px; border-radius: 16px; }
       .mix-drop { width: 34px; height: 34px; }
@@ -1095,26 +1095,72 @@
         }
       }
 
-      // Giọng đọc VieNeu-TTS sinh sẵn (games/audio/chon-mau/<slug>.mp3); thiếu file thì lùi về giọng trình duyệt.
-      var currentClip = null;
+      // Giọng đọc VieNeu-TTS sinh sẵn (games/audio/chon-mau/<slug>.mp3), tái sử dụng một Audio đã unlock.
+      var SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      var speechAudio = null;
+      var speechUnlocked = false;
+      var speechBusy = false;
+
+      function getSpeechAudio() {
+        if (!speechAudio && typeof Audio === 'function') {
+          speechAudio = new Audio();
+          speechAudio.preload = 'auto';
+        }
+        return speechAudio;
+      }
+
+      function unlockSpeechAudio() {
+        if (speechUnlocked || speechBusy) return;
+        try {
+          var audio = getSpeechAudio();
+          if (!audio) return;
+          speechBusy = true;
+          audio.onended = null;
+          audio.onerror = null;
+          audio.src = SILENT_WAV;
+          var p = audio.play();
+          if (p && p.then) {
+            p.then(function () {
+              speechUnlocked = true;
+              speechBusy = false;
+            }).catch(function () {
+              speechBusy = false;
+            });
+          } else {
+            speechUnlocked = true;
+            speechBusy = false;
+          }
+        } catch (e) {
+          speechBusy = false;
+        }
+      }
+
       function speechSlug(text) {
         return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
           .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
       }
+
+      function clearSoundTimers() {
+        for (var k = 0; k < soundTimers.length; k++) {
+          clearTimeout(soundTimers[k]);
+        }
+        soundTimers = [];
+      }
+
       function stopClip() {
-        if (currentClip) {
-          try { currentClip.onerror = null; currentClip.pause(); } catch (e) {}
-          currentClip = null;
+        speechBusy = false;
+        if (speechAudio) {
+          try {
+            speechAudio.onended = null;
+            speechAudio.onerror = null;
+            speechAudio.pause();
+            speechAudio.currentTime = 0;
+          } catch (e) {}
         }
       }
 
       function stopSpeech() {
         stopClip();
-        try {
-          if (window.speechSynthesis && window.speechSynthesis.cancel) {
-            window.speechSynthesis.cancel();
-          }
-        } catch (e) {}
       }
 
       function getPromptConfig(styleId) {
@@ -1168,39 +1214,29 @@
         if (!text) return;
         stopSpeech();
         try {
-          var clip = new Audio('audio/chon-mau/' + speechSlug(text) + '.mp3');
-          currentClip = clip;
-          clip.onerror = function () {
-            if (currentClip === clip) { currentClip = null; speakWithBrowser(text); }
+          var clip = getSpeechAudio();
+          if (!clip) return;
+          speechBusy = true;
+          clip.onended = function () {
+            speechBusy = false;
           };
+          clip.onerror = function () {
+            speechBusy = false;
+          };
+          clip.src = 'audio/chon-mau/' + speechSlug(text) + '.mp3';
           var played = clip.play();
-          if (played && played.catch) {
-            played.catch(function () {
-              if (currentClip === clip) { currentClip = null; speakWithBrowser(text); }
+          if (played && played.then) {
+            played.then(function () {
+              speechUnlocked = true;
+            }).catch(function () {
+              speechBusy = false;
             });
+          } else {
+            speechUnlocked = true;
           }
-        } catch (e) { speakWithBrowser(text); }
-      }
-
-      function speakWithBrowser(text) {
-        try {
-          if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
-          window.speechSynthesis.cancel();
-          var utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'vi-VN';
-          utter.rate = 0.92;
-          utter.pitch = 1.08;
-          try {
-            var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-            for (var i = 0; i < voices.length; i++) {
-              if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('vi') === 0) {
-                utter.voice = voices[i];
-                break;
-              }
-            }
-          } catch (vErr) {}
-          window.speechSynthesis.speak(utter);
-        } catch (e) {}
+        } catch (e) {
+          speechBusy = false;
+        }
       }
 
       function toggleSound() {
@@ -1209,11 +1245,15 @@
         soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
         soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
         if (!soundOn) {
+          clearSoundTimers();
           stopSpeech();
         } else {
-          playTone(640, 0.08, 'sine', 0.12);
+          ensureAudio();
           if (state.currentRound && !overlayEl.classList.contains('show')) {
             speakPrompt(state.currentRound, false);
+          } else {
+            unlockSpeechAudio();
+            playTone(640, 0.08, 'sine', 0.12);
           }
         }
       }
@@ -1249,8 +1289,8 @@
             btn.title = m.fullLabel;
             btn.addEventListener('click', function () {
               if (state.mode === m.id) return;
+              ensureAudio();
               state.mode = m.id;
-              playTone(540, 0.07, 'sine', 0.11);
               renderModeTabs();
               resetGame(true);
             });
@@ -1973,7 +2013,9 @@
         ensureAudio();
         if (color.id === state.target.id) {
           handleCorrect(btn, chosenMeta);
+          unlockSpeechAudio();
         } else {
+          unlockSpeechAudio();
           handleWrong(btn);
         }
       }
@@ -1992,6 +2034,8 @@
 
       function handleCorrect(btn, chosenMeta) {
         state.locked = true;
+        stopSpeech();
+        clearSoundTimers();
         state.score += 1;
         btn.classList.add('correct');
         updateHeader();
@@ -2095,8 +2139,7 @@
         confettiTimers = [];
         for (var j = 0; j < starTimers.length; j++) clearTimeout(starTimers[j]);
         starTimers = [];
-        for (var k = 0; k < soundTimers.length; k++) clearTimeout(soundTimers[k]);
-        soundTimers = [];
+        clearSoundTimers();
 
         var oldFx = document.querySelectorAll('.confetti, .burst-star');
         for (var c = 0; c < oldFx.length; c++) {
@@ -2185,7 +2228,6 @@
           soundBtn.setAttribute('aria-pressed', 'true');
           soundBtn.setAttribute('aria-label', 'Tắt âm thanh');
         }
-        playTone(620, 0.06, 'sine', 0.1);
         speakPrompt(state.currentRound, true);
       }
 
@@ -2194,19 +2236,19 @@
       soundBtn.addEventListener('click', toggleSound);
 
       replayBtn.addEventListener('click', function () {
-        playTone(520, 0.07, 'sine', 0.11);
+        ensureAudio();
         resetGame(true);
       });
       nextModeBtn.addEventListener('click', function () {
-        playTone(540, 0.07, 'sine', 0.11);
+        ensureAudio();
         switchToNextMode();
       });
       playAgainBtn.addEventListener('click', function () {
-        playTone(520, 0.07, 'sine', 0.11);
+        ensureAudio();
         resetGame(true);
       });
       winNextModeBtn.addEventListener('click', function () {
-        playTone(540, 0.07, 'sine', 0.11);
+        ensureAudio();
         switchToNextMode();
       });
 

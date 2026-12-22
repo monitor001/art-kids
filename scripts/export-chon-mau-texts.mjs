@@ -21,7 +21,10 @@ const texts = new Set();
 for (const spoken of Object.values(colors)) {
   for (const prefix of ['Con tìm ô màu ', 'Con tìm đồ vật màu ', 'Con tìm hình vẽ màu ']) texts.add(`${prefix}${spoken} nhé!`);
 }
-for (const [, a, b] of recipes) texts.add(`${cap(colors[a])} pha với ${colors[b]} ra màu gì?`);
+for (const [, a, b] of recipes) {
+  texts.add(`${cap(colors[a])} pha với ${colors[b]} ra màu gì?`);
+  texts.add(`${cap(colors[b])} pha với ${colors[a]} ra màu gì?`);
+}
 
 const items = [...texts].map((text) => ({ key: speechSlug(text), text }));
 const outDir = path.join(root, '.tmp-audio');
