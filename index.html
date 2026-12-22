@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nghệ Thuật Cho Bé</title>
-  <meta name="description" content="Bé tự chọn bài, tự làm, nhận sao vui!" />
+  <title>Nghệ Thuật Cho Bé — Trò Chơi Sáng Tạo</title>
+  <meta name="description" content="9 trò chơi vẽ, tô màu, ghép tranh và sáng tạo tương tác cho bé!" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -17,198 +17,65 @@
   </div>
 
   <header class="topbar">
-    <div class="brand" data-go="home" role="button" tabindex="0" aria-label="Về trang chủ Nghệ Thuật Cho Bé">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Về đầu trang Nghệ Thuật Cho Bé">
       <span class="brand-mascot" aria-hidden="true">🎨</span>
       <span class="brand-name">Nghệ Thuật Cho Bé</span>
     </div>
-    <div class="star-pill" data-go="stars" role="button" tabindex="0" title="Sao của con" aria-label="Xem sao của con">
-      <span class="star-pill-icon" aria-hidden="true">⭐</span>
-      <span class="star-pill-num" id="starCount">0</span>
+    <div class="star-pill" id="progressPill" role="button" tabindex="0" title="Số trò chơi con đã hoàn thành" aria-label="Xem tiến độ trò chơi">
+      <span class="star-pill-icon" aria-hidden="true">🏆</span>
+      <span class="star-pill-num"><span id="topDoneCount">0</span>/<span id="topTotalCount">9</span></span>
     </div>
   </header>
 
-  <main class="app">
-    <!-- HOME -->
-    <section class="page active" id="page-home">
-      <div class="hero-kid">
-        <div class="hero-bubble">
-          <p class="hello">Chào con! 👋</p>
-          <h1>Hôm nay con muốn <span class="pop">làm gì nè?</span></h1>
-          <p class="sub">Chọn một bài, làm theo từng bước, rồi nhận sao!</p>
-          <div class="hero-actions">
-            <button class="btn-big btn-go" id="btnStart" type="button">🎨 Chọn bài học!</button>
-            <button class="btn-big btn-game" id="btnGames" type="button">🎮 Chơi trò chơi</button>
+  <main class="app" id="games">
+    <section class="hero-kid" aria-label="Giới thiệu trò chơi">
+      <div class="hero-bubble">
+        <p class="hello">Chào con! 👋</p>
+        <h1>Hôm nay con muốn <span class="pop">chơi gì nè?</span></h1>
+        <p class="sub">9 trò chơi vẽ, tô màu, ghép tranh và sáng tạo tương tác vui nhộn dành riêng cho bé!</p>
+        <div class="games-progress-card">
+          <span class="games-progress-icon" aria-hidden="true">🏆</span>
+          <div class="games-progress-text">
+            <p class="games-progress-title">Con đã hoàn thành</p>
+            <p class="games-progress-num"><span id="gameDoneCount">0</span> / <span id="gameTotalCount">9</span> trò</p>
           </div>
-        </div>
-        <div class="hero-mascot">
-          <div class="mascot-card">
-            <div class="mascot-face">🦊</div>
-            <div class="mascot-paint">
-              <span class="paint p-red"></span>
-              <span class="paint p-yellow"></span>
-              <span class="paint p-blue"></span>
-              <span class="paint p-green"></span>
-            </div>
-            <p class="mascot-say">Mình là Cọ Cọ!<br>Làm cùng mình nha!</p>
-          </div>
+          <p class="games-progress-msg" id="gameProgressMsg" aria-live="polite">Chơi một trò để hoàn thành trò đầu tiên nhé!</p>
         </div>
       </div>
-
-      <h2 class="section-title">Con muốn thử gì?</h2>
-      <div class="big-cats">
-        <button class="cat-card" data-filter="ve" type="button">
-          <span class="cat-emoji" aria-hidden="true">✏️</span>
-          <span class="cat-text">
-            <span class="cat-name">Vẽ</span>
-            <span class="cat-desc">Vẽ hình vui</span>
-          </span>
-        </button>
-        <button class="cat-card" data-filter="to" type="button">
-          <span class="cat-emoji" aria-hidden="true">🖍️</span>
-          <span class="cat-text">
-            <span class="cat-name">Tô màu</span>
-            <span class="cat-desc">Màu lung linh</span>
-          </span>
-        </button>
-        <button class="cat-card" data-filter="lam" type="button">
-          <span class="cat-emoji" aria-hidden="true">✂️</span>
-          <span class="cat-text">
-            <span class="cat-name">Cắt dán</span>
-            <span class="cat-desc">Làm đồ xinh</span>
-          </span>
-        </button>
-      </div>
-
-      <div class="home-games-cta" data-go="games" role="button" tabindex="0" aria-label="Mở góc trò chơi">
-        <div class="home-games-cta-left">
-          <span class="home-games-cta-icon" aria-hidden="true">🎮</span>
-          <div>
-            <h2 class="home-games-cta-title">Góc trò chơi</h2>
-            <p class="home-games-cta-sub">9 trò vui để con chơi và sáng tạo!</p>
+      <div class="hero-mascot">
+        <div class="mascot-card">
+          <div class="mascot-face" aria-hidden="true">🦊</div>
+          <div class="mascot-paint" aria-hidden="true">
+            <span class="paint p-red"></span>
+            <span class="paint p-yellow"></span>
+            <span class="paint p-blue"></span>
+            <span class="paint p-green"></span>
           </div>
-        </div>
-        <div class="home-games-cta-right">
-          <span class="home-games-progress"><span id="homeGameDone">0</span>/<span id="homeGameTotal">9</span> trò đã xong</span>
-          <span class="go-pill">Chơi!</span>
+          <p class="mascot-say">Mình là Cọ Cọ!<br>Chơi cùng mình nha!</p>
         </div>
       </div>
-
-      <h2 class="section-title">Bài vui cho con</h2>
-      <div class="lesson-grid" id="homeGrid"></div>
     </section>
 
-    <!-- CHOOSE -->
-    <section class="page" id="page-choose">
-      <div class="page-top">
-        <h1 class="page-title">🎨 Chọn bài học</h1>
-        <p class="page-sub">Con thích bài nào? Bấm vào để làm nhé!</p>
-      </div>
-      <div class="filter-bar" role="group" aria-label="Lọc bài học theo chủ đề">
-        <button class="filter-btn active" data-pick="all" type="button" aria-pressed="true"><span class="fi" aria-hidden="true">✨</span> Tất cả</button>
-        <button class="filter-btn" data-pick="ve" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">✏️</span> Vẽ</button>
-        <button class="filter-btn" data-pick="to" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">🖍️</span> Tô màu</button>
-        <button class="filter-btn" data-pick="lam" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">✂️</span> Cắt dán</button>
-      </div>
-      <div class="lesson-grid" id="chooseGrid"></div>
-    </section>
-
-    <!-- GAMES -->
-    <section class="page" id="page-games">
-      <div class="page-top">
-        <h1 class="page-title">🎮 Trò chơi cho bé</h1>
-        <p class="page-sub">Chọn một trò rồi chơi thôi! Bấm thẻ nào cũng được.</p>
-      </div>
-      <div class="games-progress-card">
-        <span class="games-progress-icon" aria-hidden="true">🏆</span>
-        <div class="games-progress-text">
-          <p class="games-progress-title">Con đã hoàn thành</p>
-          <p class="games-progress-num"><span id="gameDoneCount">0</span> / <span id="gameTotalCount">9</span> trò</p>
+    <section class="games-section" aria-label="Danh sách trò chơi">
+      <div class="games-head">
+        <h2 class="section-title">🎮 Góc trò chơi cho bé</h2>
+        <div class="filter-bar" role="group" aria-label="Lọc trò chơi theo nhóm">
+          <button class="filter-btn active" data-pick="all" type="button" aria-pressed="true"><span class="fi" aria-hidden="true">✨</span> Tất cả (<span data-count="all">9</span>)</button>
+          <button class="filter-btn" data-pick="draw" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">🎨</span> Vẽ &amp; Tô màu (<span data-count="draw">4</span>)</button>
+          <button class="filter-btn" data-pick="puzzle" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">🧩</span> Ghép &amp; Xếp (<span data-count="puzzle">2</span>)</button>
+          <button class="filter-btn" data-pick="brain" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">🧠</span> Trí nhớ &amp; Màu (<span data-count="brain">3</span>)</button>
         </div>
-        <p class="games-progress-msg" id="gameProgressMsg" aria-live="polite">Chơi một trò để hoàn thành trò đầu tiên nhé!</p>
       </div>
+
       <div class="game-grid" id="gameGrid"></div>
+
       <div class="games-reset">
         <button class="btn-small-ghost" id="btnResetGames" type="button">Chơi lại các trò chơi</button>
       </div>
     </section>
-
-    <!-- LESSON -->
-    <section class="page" id="page-lesson">
-      <div class="lesson-top-bar">
-        <button class="back-btn" id="backToChoose" type="button">← Quay lại</button>
-        <button class="speak-btn hidden" id="btnSpeak" type="button" aria-pressed="false">🔊 Đọc bài cho con nghe</button>
-      </div>
-      <div class="lesson-head">
-        <div class="lesson-icon-big" id="lIcon">🎨</div>
-        <div class="lesson-head-text">
-          <p class="lesson-age" id="lAge"></p>
-          <h1 class="lesson-title" id="lTitle"></h1>
-          <p class="lesson-tag" id="lTag"></p>
-        </div>
-      </div>
-      <p class="lesson-intro" id="lIntro"></p>
-
-      <div class="need-box">
-        <h2 class="box-title">🧰 Con cần</h2>
-        <div class="materials" id="lMaterials"></div>
-      </div>
-
-      <div class="steps-box">
-        <h2 class="box-title">👣 Làm theo nha</h2>
-        <div class="step-list" id="lSteps"></div>
-      </div>
-
-      <div class="try-box">
-        <h2 class="box-title">💡 Thử thêm vui hơn</h2>
-        <ul class="try-list" id="lTry"></ul>
-      </div>
-
-      <div class="done-area" id="doneArea">
-        <button class="btn-big btn-done" id="btnDone" type="button">Con xong rồi! 🎉</button>
-        <p class="done-hint">Bấm nút khi con làm xong nha!</p>
-      </div>
-
-      <div class="reward-area hidden" id="rewardArea" aria-live="polite">
-        <div class="reward-card">
-          <div class="reward-stars" aria-hidden="true">⭐ 🌟 ⭐</div>
-          <h2 class="reward-title">Giỏi lắm!</h2>
-          <p class="reward-cheer" id="rewardCheer"></p>
-          <div class="reward-sticker" id="rewardSticker" aria-hidden="true">🌈</div>
-          <p class="reward-sub">Con nhận được 1 sao!</p>
-        </div>
-        <div class="next-actions">
-          <button class="btn-big btn-next" id="btnNext" type="button">Bài tiếp theo →</button>
-          <button class="btn-big btn-alt" id="btnChoose" type="button">Chọn bài khác</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STARS -->
-    <section class="page" id="page-stars">
-      <div class="page-top">
-        <h1 class="page-title">⭐ Sao của con</h1>
-        <p class="page-sub">Mỗi bài xong là một sao. Con giỏi quá!</p>
-      </div>
-      <div class="stars-summary">
-        <div class="stars-big-num"><span id="starsBig">0</span> / <span id="starsTotal">6</span></div>
-        <p class="stars-msg" id="starsMsg" aria-live="polite"></p>
-      </div>
-      <div class="stars-grid" id="starsGrid"></div>
-      <div class="stars-reset">
-        <button class="btn-small-ghost" id="btnReset" type="button">Xóa sao bài học</button>
-      </div>
-    </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="Điều hướng">
-    <button class="nav-btn active" data-go="home" type="button" aria-current="page"><span class="nav-ico" aria-hidden="true">🏠</span><span class="nav-txt">Trang chủ</span></button>
-    <button class="nav-btn" data-go="choose" type="button"><span class="nav-ico" aria-hidden="true">🎨</span><span class="nav-txt">Chọn bài</span></button>
-    <button class="nav-btn" data-go="games" type="button"><span class="nav-ico" aria-hidden="true">🎮</span><span class="nav-txt">Trò chơi</span></button>
-    <button class="nav-btn" data-go="stars" type="button"><span class="nav-ico" aria-hidden="true">⭐</span><span class="nav-txt">Sao của con</span></button>
-  </nav>
-
   <div id="confetti" class="confetti" aria-hidden="true"></div>
-  <script src="./lessons.js?v=3"></script>
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
