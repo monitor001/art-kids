@@ -1,6 +1,7 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script>if(window.self!==window.top)document.documentElement.classList.add('is-embedded');</script>
   <script id="sieu-app-audio-rate-sync">(function(){var K='sieu-app-audio-rate',S='sieu-app-hoc-tap-settings-v1';function getRate(){try{var r=Number(localStorage.getItem(K));if(r>=0.5&&r<=1.8)return r;var o=JSON.parse(localStorage.getItem(S)||'null');var r2=Number(o&&o.audioRate);if(r2>=0.5&&r2<=1.8)return r2;}catch(e){}return 1;}var cur=getRate();window.__sieuAppAudioRate=cur;function skipUrl(u){return /instruments\/|\/beat\/|\/sfx\/|lullaby|music-box/i.test(String(u||''));}var OP=window.HTMLMediaElement&&HTMLMediaElement.prototype.play;if(OP){HTMLMediaElement.prototype.play=function(){try{var src=this.currentSrc||this.src||'';if(!skipUrl(src)){var r=getRate();if('preservesPitch'in this)this.preservesPitch=true;this.defaultPlaybackRate=r;this.playbackRate=r;}}catch(e){}return OP.apply(this,arguments);};}if(window.SpeechSynthesis&&SpeechSynthesis.prototype.speak){var OS=SpeechSynthesis.prototype.speak;SpeechSynthesis.prototype.speak=function(u){try{if(u&&typeof u==='object'){u.rate=getRate();}}catch(e){}return OS.apply(this,arguments);};}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='sieu-app-audio-rate'){var r=Number(ev.data.rate);if(r>=0.5&&r<=1.8){cur=r;window.__sieuAppAudioRate=r;try{localStorage.setItem(K,String(r));}catch(e){}}}});window.addEventListener('storage',function(ev){if(!ev||ev.key===K||ev.key===S){cur=getRate();window.__sieuAppAudioRate=cur;}});})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -677,6 +678,50 @@
       .picker-row { width: 100%; }
       .chip-btn { font-size: 0.86rem; padding: 8px 11px; min-height: 44px; }
       .stamp-tab { font-size: 0.78rem; }
+    }
+
+    /* ==== Tối ưu không gian trình bày (bổ sung) ==== */
+    html.is-embedded .subtitle,
+    html.is-embedded .badge { display: none; }
+    html.is-embedded .topbar { margin-bottom: 8px; }
+    html.is-embedded .app { padding-top: 8px; }
+
+    /* Tablet/desktop: ô màu luôn >= 44px */
+    @media (min-width: 920px) {
+      .colors { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+      .color-btn { min-width: 44px; min-height: 44px; }
+    }
+
+    @media (max-width: 600px) {
+      .app { padding: 6px 8px 18px; }
+      .topbar { flex-wrap: nowrap; gap: 6px; margin-bottom: 8px; }
+      .title-wrap { order: 0; flex: 1 1 auto; min-width: 0; text-align: left; }
+      .title-wrap h1 { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: none; }
+      .subtitle { display: none; }
+      .topbar-right { gap: 6px; }
+      .back-btn { flex: 0 0 auto; white-space: nowrap; padding: 8px 10px; min-height: 44px; font-size: 0.86rem; border-radius: 14px; box-shadow: 0 3px 0 #f2c24f; gap: 4px; }
+      .sound-btn { min-width: 44px; min-height: 44px; padding: 6px; border-radius: 14px; box-shadow: 0 3px 0 #f2c24f; }
+      .badge { display: none; }
+      .creative-bar { padding: 6px 8px; gap: 6px; margin-bottom: 8px; border-radius: 18px; }
+      .picker-line { flex-wrap: nowrap; align-items: center; gap: 6px; }
+      .picker-head { width: auto; gap: 4px; }
+      .picker-label { display: none; }
+      .count-pill { display: none; }
+      .expand-btn { min-height: 44px; padding: 6px 7px; font-size: 0.72rem; border-radius: 10px; }
+      .picker-row { width: auto; flex: 1 1 auto; min-width: 0; }
+      .chip-btn { font-size: 0.82rem; padding: 7px 9px; min-height: 44px; }
+      .workspace { gap: 8px; }
+      .panel { padding: 8px; border-radius: 20px; }
+      .canvas-wrap { padding: 6px; border-radius: 18px; }
+      .canvas-frame { padding: 3px; border-radius: 12px; }
+      .canvas-stack { height: min(58vh, 560px); height: clamp(300px, calc(100svh - 250px), 600px); min-height: 280px; }
+      .hint { display: none; }
+      .tools { gap: 8px; }
+      .tool-group { padding: 8px; border-radius: 18px; }
+      .group-title { margin-bottom: 6px; font-size: 0.98rem; }
+      .colors { gap: 6px; }
+      .color-btn { min-width: 44px; min-height: 44px; }
+      .finish-area { padding: 8px; }
     }
   </style>
 </head>

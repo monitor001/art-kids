@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script>if(window.self!==window.top)document.documentElement.classList.add('is-embedded');</script>
   <script id="sieu-app-audio-rate-sync">(function(){var K='sieu-app-audio-rate',S='sieu-app-hoc-tap-settings-v1';function getRate(){try{var r=Number(localStorage.getItem(K));if(r>=0.5&&r<=1.8)return r;var o=JSON.parse(localStorage.getItem(S)||'null');var r2=Number(o&&o.audioRate);if(r2>=0.5&&r2<=1.8)return r2;}catch(e){}return 1;}var cur=getRate();window.__sieuAppAudioRate=cur;function skipUrl(u){return /instruments\/|\/beat\/|\/sfx\/|lullaby|music-box/i.test(String(u||''));}var OP=window.HTMLMediaElement&&HTMLMediaElement.prototype.play;if(OP){HTMLMediaElement.prototype.play=function(){try{var src=this.currentSrc||this.src||'';if(!skipUrl(src)){var r=getRate();if('preservesPitch'in this)this.preservesPitch=true;this.defaultPlaybackRate=r;this.playbackRate=r;}}catch(e){}return OP.apply(this,arguments);};}if(window.SpeechSynthesis&&SpeechSynthesis.prototype.speak){var OS=SpeechSynthesis.prototype.speak;SpeechSynthesis.prototype.speak=function(u){try{if(u&&typeof u==='object'){u.rate=getRate();}}catch(e){}return OS.apply(this,arguments);};}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='sieu-app-audio-rate'){var r=Number(ev.data.rate);if(r>=0.5&&r<=1.8){cur=r;window.__sieuAppAudioRate=r;try{localStorage.setItem(K,String(r));}catch(e){}}}});window.addEventListener('storage',function(ev){if(!ev||ev.key===K||ev.key===S){cur=getRate();window.__sieuAppAudioRate=cur;}});})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -583,6 +584,48 @@
       .tpl-btn { font-size: 15px; padding: 8px 11px; min-height: 44px; }
       .completed-pill { font-size: 14px; padding: 5px 11px; }
       .next-tpl-btn { font-size: 14px; padding: 6px 11px; min-height: 40px; }
+    }
+
+    /* ==== Tối ưu không gian trình bày (bổ sung) ==== */
+    html.is-embedded .subtitle { display: none; }
+    /* Chặn card phình theo min-content (SVG/bảng màu) làm cắt nội dung trên màn nhỏ */
+    .main { min-width: 0; }
+    .main > .card { min-width: 0; max-width: 100%; }
+    .svg-wrap { min-width: 0; }
+
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .app { padding: 8px; border-radius: 20px; }
+      .topbar { flex-wrap: nowrap; gap: 6px; margin-bottom: 6px; }
+      .title-wrap { flex: 1 1 auto; min-width: 0; text-align: left; }
+      .title-wrap h1 { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: none; }
+      .subtitle { display: none; }
+      .back-btn { font-size: 0.86rem; padding: 8px 10px; min-height: 44px; border-radius: 14px; gap: 4px; }
+      .sound-btn { min-width: 44px; min-height: 44px; padding: 6px; font-size: 18px; border-radius: 14px; }
+      .template-bar { padding: 6px 8px; margin-top: 6px; border-radius: 16px; }
+      .template-bar-head { margin-bottom: 6px; gap: 6px; justify-content: flex-end; }
+      .template-bar-title { display: none; }
+      .completed-pill { display: none; }
+      /* Chủ đề: 1 hàng cuộn ngang thay vì lưới 2 cột nhiều dòng */
+      .category-list { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      .cat-btn { flex: 0 0 auto; font-size: 0.85rem; padding: 6px 10px; min-height: 44px; white-space: nowrap; text-align: center; }
+      .main { gap: 8px; margin-top: 8px; }
+      .card { padding: 8px; border-radius: 18px; }
+      .canvas-card { min-height: 0; }
+      .canvas-head { margin-bottom: 6px; flex-wrap: nowrap; }
+      .hint { flex: 1 1 auto; min-width: 0; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .progress-pill { flex: 0 0 auto; font-size: 0.75rem; padding: 3px 8px; }
+      .svg-wrap { max-width: 760px; }
+      .palette-card h2 { font-size: 1.05rem; margin: 0 0 6px; }
+      .selected-row { font-size: 0.85rem; margin-bottom: 6px; padding: 4px 8px; }
+      .selected-swatch { width: 32px; height: 32px; }
+      /* Bảng màu: ô >=44px, nhiều cột hơn để giảm chiều cao */
+      .palette { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; margin-bottom: 8px; }
+      .action-btn { min-height: 48px; font-size: 0.9rem; padding: 8px 6px; }
+      .footer-note, .gentle-tip { font-size: 0.8rem; }
+    }
+    @media (min-width: 861px) {
+      .svg-wrap { max-width: 760px; }
     }
   </style>
 </head>
